@@ -14,7 +14,7 @@ function component() {
   return {
     ...s.loadRange(),
     ...table,
-    changing: '', // the center being enabled or disabled
+    changing: '', // the workspace being enabled or disabled
     centers: [],
     rows: [],
     busy: true,
@@ -57,7 +57,7 @@ function component() {
         this.render();
       } catch (err) {
         if (seq !== this.seq) return;
-        u.toast(`Couldn't load the centers (${err.message}). Try reloading the page.`, 'error');
+        u.toast(`Couldn't load the workspaces (${err.message}). Try reloading the page.`, 'error');
       } finally {
         if (seq === this.seq) this.busy = false;
       }

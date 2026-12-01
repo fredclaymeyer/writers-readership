@@ -795,7 +795,7 @@ func (a *App) TestCampaign(c echo.Context) error {
 
 	// Exclude subscribers from lists that the user doesn't have access to.
 	user := auth.GetUser(c)
-	ownPreview := req.DenmaTestList == 0 && isOwnPreview(user.Email.String, req.SubscriberEmails)
+	ownPreview := req.Messenger == emailMsgr && req.DenmaTestList == 0 && isOwnPreview(user.Email.String, req.SubscriberEmails)
 	if ownPreview && len(subs) == 0 {
 		subs = append(subs, models.Subscriber{UUID: dummyUUID, Email: req.SubscriberEmails[0], Name: user.Name, Attribs: models.JSON{}})
 	} else {

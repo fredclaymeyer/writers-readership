@@ -13,7 +13,7 @@ export function denmaImportPreview() {
     denmaPrevAbort: null, // cancels the request in flight
     denmaPrevToken: '', // the server's kept copy of the file ...
     denmaPrevTokenFile: '', // ... and which file it is
-    denmaAddTags: {}, // tag: true to add it to the center before importing
+    denmaAddTags: {}, // tag: true to add it to the workspace before importing
 
     denmaInitPreview() {
       this.form.denmaRunAutos = false;
@@ -130,7 +130,7 @@ export function denmaImportPreview() {
         case 'unsubscribed':
           return 'Recorded as their own unsubscribe: only they can subscribe again, by signing up and confirming. Dated by unsubscribed_at in the attributes, if given.';
         case 'bounced':
-          return 'Marked as bounced in this center (not others), as a bounce is: an admin can still enable one on purpose. Dated by bounced_at in the attributes, if given.';
+          return 'Marked as bounced in this workspace (not others), as a bounce is: an admin can still enable one on purpose. Dated by bounced_at in the attributes, if given.';
         default:
           return 'An admin can enable them again.';
       }
@@ -194,7 +194,7 @@ export function denmaImportPreview() {
       const w = [];
       const dropped = (p.attribs || []).filter((a) => a.dropped).map((a) => a.key);
       if (dropped.length) {
-        w.push(`The file gives ${dropped.join(', ')}, which the center keeps itself (its consent record and the like): they're left out.`);
+        w.push(`The file gives ${dropped.join(', ')}, which the workspace keeps itself (its consent record and the like): they're left out.`);
         if (f.mode === 'subscribe' && dropped.some((k) => k === 'consent_at' || k === 'consent_source')) {
           w.push('To keep the file\'s consent_at and consent_source as their consent record, turn on "Keep the consent dates in the file".');
         }
@@ -211,15 +211,15 @@ export function denmaImportPreview() {
         if (f.denmaBlockReason === 'unsubscribed') {
           w.push(`These are recorded as having unsubscribed themselves: only they can subscribe again, by signing up and confirming.${dated}`);
           if (d && d.kept) {
-            w.push(`${n(d.kept)} already in the center consented here after that date: they're left as they are.`);
+            w.push(`${n(d.kept)} already in the workspace consented here after that date: they're left as they are.`);
           }
         } else if (f.denmaBlockReason === 'bounced') {
-          w.push(`These are marked as bounced in this center only: an admin can still enable one on purpose.${dated}`);
+          w.push(`These are marked as bounced in this workspace only: an admin can still enable one on purpose.${dated}`);
         } else {
           w.push('These are blocklisted as an admin\'s blocklisting is: an admin can undo it. It isn\'t recorded as their own unsubscribe.');
         }
         if (p.existing) {
-          w.push(`${n(p.existing)} already in the center are only blocklisted: their names, attributes and tags aren't changed.`);
+          w.push(`${n(p.existing)} already in the workspace are only blocklisted: their names, attributes and tags aren't changed.`);
         }
         return w;
       }
@@ -227,10 +227,10 @@ export function denmaImportPreview() {
         w.push(`"Start automations" is on: ${p.automations.join(', ')} start for up to ${n(p.addresses)} people. Their e-mails count towards the daily limit.`);
       }
       if (p.existing_with_tags && !f.overwriteUserInfo) {
-        w.push(`${n(p.existing_with_tags)} already in the center have tags in the file, but won't get them: their details aren't changed unless "Update names and attributes" is on.`);
+        w.push(`${n(p.existing_with_tags)} already in the workspace have tags in the file, but won't get them: their details aren't changed unless "Update names and attributes" is on.`);
       }
       if (p.existing && f.overwriteUserInfo) {
-        w.push(`"Update names and attributes" is on: ${n(p.existing)} already in the center get the file's name and attributes in place of theirs (they keep their tags and consent record).`);
+        w.push(`"Update names and attributes" is on: ${n(p.existing)} already in the workspace get the file's name and attributes in place of theirs (they keep their tags and consent record).`);
       }
       (p.lists || []).forEach((l) => {
         if (l.optin === 'double' && f.subStatus === 'unconfirmed') {

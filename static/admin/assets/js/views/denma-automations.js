@@ -331,7 +331,7 @@ function denmaAutoSchedule() {
     selected: '',
     days: [],
     later: 0,
-    hours: '', // the center's sending hours, if on
+    hours: '', // the workspace's sending hours, if on
     groups: [],
     open: {},
     canSeePeople: !!window._denmaSchedPeople,

@@ -107,7 +107,7 @@ export function denmaStartConfirm() {
         return s.replyTo;
       }
       if (s.check?.reply_to) {
-        return `${s.check.reply_to} (the center's)`;
+        return `${s.check.reply_to} (the workspace's)`;
       }
       return s.check ? 'The From address' : '…';
     },

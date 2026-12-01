@@ -49,7 +49,7 @@ function component() {
 
   return {
     ...s.loadRange(),
-    ...centerPicker([{ slug: '', name: 'All centers' }]),
+    ...centerPicker([{ slug: '', name: 'All workspaces' }]),
     ...centerTable(),
     center: saved,
     centers: [],

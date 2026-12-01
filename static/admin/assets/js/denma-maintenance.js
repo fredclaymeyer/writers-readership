@@ -4,7 +4,7 @@ import { centerPicker } from './denma-hub-ui.js';
 export function denmaMaintenance() {
   const centers = window._denmaCenters || [];
   return {
-    ...centerPicker([{ slug: '', name: 'All centers' }]),
+    ...centerPicker([{ slug: '', name: 'All workspaces' }]),
     centers,
     center: '',
 

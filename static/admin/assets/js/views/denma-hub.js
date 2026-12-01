@@ -17,7 +17,7 @@ const METRICS = [
 const KEYS = ['campaigns', 'sends', 'camp_bounces', 'tracked_delivered', 'opens', 'clicks', 'unlinked', 'unsubs', 'hard', 'soft', 'complaint', 'feedback_sends', 'feedback_complaint', 'new_subscribers'];
 
 // The SES account's figure, shown for all centers (cmd/denma_ses_reputation.go).
-const SES_HELP = "Amazon SES's own figure for all centers together, as it stands now (not for this period): complaints over recent emails to providers that report them (Gmail doesn't). SES reviews accounts at 0.1% and can pause sending at 0.5%.";
+const SES_HELP = "Amazon SES's own figure for all workspaces together, as it stands now (not for this period): complaints over recent emails to providers that report them (Gmail doesn't). SES reviews accounts at 0.1% and can pause sending at 0.5%.";
 const SES_STATUS = { HEALTHY: 'Healthy', PROBATION: 'Under review', SHUTDOWN: 'Sending paused' };
 
 // sesNote says how the SES account stands, and whether it's sending.
@@ -26,7 +26,7 @@ function sesNote(r) {
     return '';
   }
   if (!r.available) {
-    return `Amazon SES's own figures aren't shown${r.reason ? ` (${r.reason.replace(/\.$/, '')})` : ''}; the complaint rate is worked out from the centers' emails, as SES counts them.`;
+    return `Amazon SES's own figures aren't shown${r.reason ? ` (${r.reason.replace(/\.$/, '')})` : ''}; the complaint rate is worked out from the workspaces' emails, as SES counts them.`;
   }
   let t = `Amazon SES account: ${SES_STATUS[r.status] || r.status || 'status not given'}${r.sending_enabled ? '' : ', sending paused'}.`;
   if (r.at) {
@@ -62,7 +62,7 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 function component() {
   return {
     ...s.loadRange(),
-    ...centerPicker([{ slug: '', name: 'All centers' }]),
+    ...centerPicker([{ slug: '', name: 'All workspaces' }]),
     center: savedCenter(),
     centers: [],
     perf: { cells: placeholders(METRICS) },
@@ -162,7 +162,7 @@ function component() {
           label: 'Complaint rate (Amazon SES)',
           help: SES_HELP,
           value: s.fmt(r.complaint_rate, 'pct2'),
-          change: { cls: '', arrow: '', text: 'now, all centers', title: SES_HELP },
+          change: { cls: '', arrow: '', text: 'now, all workspaces', title: SES_HELP },
           health: s.health(r.complaint_rate, s.BOUNCE_METRICS[4][4]),
         });
       }

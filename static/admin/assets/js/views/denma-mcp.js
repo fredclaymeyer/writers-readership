@@ -91,7 +91,7 @@ function denmaMCPKeys() {
 
     userText(k) {
       if (!k.username) {
-        return 'A user no longer in the center';
+        return 'A user no longer in the workspace';
       }
       return k.user_name && k.user_name !== k.username ? `${k.user_name} (${k.username})` : k.username;
     },

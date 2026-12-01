@@ -62,7 +62,7 @@ function denmaCenter() {
       const res = await api('center', '/denma/center', 'PUT', data);
       this.denmaSaved();
       if (!res.reloading) {
-        u.toast('Saved. The center is sending a campaign; the changes apply when it has finished.', 'success');
+        u.toast('Saved. The workspace is sending a campaign; the changes apply when it has finished.', 'success');
         return;
       }
 
@@ -287,7 +287,7 @@ function denmaSignupHooks() {
 
     async onDelete(h) {
       if (h.hub_hook_id) {
-        if (!(await u.confirm(`Turn off ${h.name} here? It can't sign anyone up in this center until it's turned on again.`))) {
+        if (!(await u.confirm(`Turn off ${h.name} here? It can't sign anyone up in this workspace until it's turned on again.`))) {
           return;
         }
         await api('hooks', `/denma/center/signup-hooks/${h.id}`, 'DELETE');
@@ -637,7 +637,7 @@ function denmaAPIDocs(specVar = '_denmaAPISpec', secretVar = 'KEY') {
 
     needs(o) {
       if (this.isWebhook(o)) {
-        return 'none: the center sends this to the key\'s webhook, signed with its secret.';
+        return 'none: the workspace sends this to the key\'s webhook, signed with its secret.';
       }
       const c = o.op['x-denma-can'];
       if (c) {

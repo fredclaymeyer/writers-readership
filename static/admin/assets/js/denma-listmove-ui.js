@@ -146,7 +146,7 @@ export function denmaListMoves() {
     },
 
     async onDeleteForGood(id, email) {
-      const msg = `Delete ${email} from the center? This takes them off every list and erases their record and history. To take them off one list, use Remove from list.`;
+      const msg = `Delete ${email} from the workspace? This takes them off every list and erases their record and history. To take them off one list, use Remove from list.`;
       if (!(await u.confirm(msg))) {
         return;
       }

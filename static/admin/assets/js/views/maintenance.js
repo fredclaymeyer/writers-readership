@@ -6,7 +6,7 @@ import {
   urls,
 } from '../main.js';
 import * as u from '../utils.js';
-import { denmaMaintenance } from '../denma-maintenance.js'; // denma: one center or all
+import { denmaMaintenance } from '../denma-maintenance.js'; // denma: one workspace or all
 
 // Returns a 'YYYY-MM-DD' string for (today - n days), for <input type="date"> defaults.
 function daysAgo(n) {

@@ -10,10 +10,10 @@ const HEALTH_CLASS = { warning: 'denma-rate-watch', danger: 'denma-rate-risk' };
 
 // [key, label, format, description, bands]
 const CELLS = [
-  ['sent', 'Emails sent', 'count', 'Emails the center sent in this period, by UTC day.'],
-  ['complaints', 'Complaints', 'count', "People who marked the center's mail as spam, as reported to Amazon SES. Gmail doesn't report them."],
-  ['sesRate', 'Complaint rate (Amazon SES)', 'pct2', "Amazon SES's own complaint rate for the center's domain over this period. It should be under 0.1%.", SES_BANDS],
-  ['gmailAvg', 'Complaint rate (Gmail)', 'pct2', "Gmail users who reported the center's mail as spam, as a share of its mail in their inboxes, averaged over this period's days. Postmaster Tools can be 2 to 4 days behind. It should be under 0.1%.", GMAIL_BANDS],
+  ['sent', 'Emails sent', 'count', 'Emails the workspace sent in this period, by UTC day.'],
+  ['complaints', 'Complaints', 'count', "People who marked the workspace's mail as spam, as reported to Amazon SES. Gmail doesn't report them."],
+  ['sesRate', 'Complaint rate (Amazon SES)', 'pct2', "Amazon SES's own complaint rate for the workspace's domain over this period. It should be under 0.1%.", SES_BANDS],
+  ['gmailAvg', 'Complaint rate (Gmail)', 'pct2', "Gmail users who reported the workspace's mail as spam, as a share of its mail in their inboxes, averaged over this period's days. Postmaster Tools can be 2 to 4 days behind. It should be under 0.1%.", GMAIL_BANDS],
   ['gmailWorst', "Gmail's worst day", 'pct2', "Gmail's highest daily complaint rate in this period. Postmaster Tools can be 2 to 4 days behind.", GMAIL_BANDS],
 ];
 
@@ -187,7 +187,7 @@ function component() {
 
       const notes = [];
       if (!data.domains) {
-        notes.push("Amazon SES's and Gmail's own figures are by sending domain, and this center has no domain of its own yet, so only its complaints are shown.");
+        notes.push("Amazon SES's and Gmail's own figures are by sending domain, and this workspace has no domain of its own yet, so only its complaints are shown.");
       } else {
         notes.push(`Days are UTC days, as Amazon SES and Gmail count them. SES's daily rate is drawn for days with at least ${SES_MIN} of its deliveries; Gmail gives a rate only for days with enough mail to Gmail users, and its Postmaster Tools can be 2 to 4 days behind.`);
       }

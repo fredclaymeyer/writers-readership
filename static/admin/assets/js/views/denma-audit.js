@@ -8,7 +8,7 @@ const PAGE = 50;
 // centers: the hub's filter ([{ slug, name }]).
 function denmaAudit(hub = false, centers = []) {
   return {
-    ...centerPicker([{ slug: '', name: 'All centers and the hub' }, { slug: 'hub', name: 'The hub' }]),
+    ...centerPicker([{ slug: '', name: 'All workspaces and the hub' }, { slug: 'hub', name: 'The hub' }]),
     hub,
     centers: centers || [],
     rows: [],

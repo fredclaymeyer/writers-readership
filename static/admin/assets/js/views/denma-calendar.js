@@ -38,7 +38,7 @@ function component() {
     campaigns: null,
     cursor: startOfMonth(new Date()),
     drafts: true,
-    hours: '', // the center's sending hours, if on
+    hours: '', // the workspace's sending hours, if on
     tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
 
     async init() {

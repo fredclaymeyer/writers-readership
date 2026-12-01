@@ -32,7 +32,7 @@ const TAGS = [
   },
   {
     tag: '{{ UnsubscribeURL }}', types: CAMPAIGN,
-    what: "The address of the link to unsubscribe from the center's e-mails, for a link's href.",
+    what: "The address of the link to unsubscribe from the workspace's e-mails, for a link's href.",
     need: (t) => t.has('CenterFooter') || t.has('UnsubscribeURL'),
   },
   {
@@ -42,20 +42,20 @@ const TAGS = [
   },
   {
     tag: '{{ CenterAddress }}',
-    what: "The center's postal address (Config → General), a line for each of its lines.",
+    what: "The workspace's postal address (Config → General), a line for each of its lines.",
     need: (t) => t.has('CenterAddress') || t.shows('address'),
   },
   {
-    tag: '{{ CenterWebsite }}',
-    what: "The center's website (Config → General), as a link.",
+    tag: '{{ CenterWebsite }}', whenConfigured: 'Website',
+    what: "The workspace's website (Config → General), as a link.",
     need: (t) => t.has('CenterWebsite') || t.shows('website'),
   },
   {
-    tag: '{{ CenterEmail }}',
-    what: "The center's contact e-mail (Config → General), as a link.",
+    tag: '{{ CenterEmail }}', whenConfigured: 'Email',
+    what: "The workspace's contact e-mail (Config → General), as a link.",
     need: (t) => t.has('CenterEmail') || t.shows('email'),
   },
-  { tag: '{{ CenterName }}', what: "The center's name (Config → General)." },
+  { tag: '{{ CenterName }}', what: "The workspace's name (Config → General)." },
   {
     tag: '{{ ManageURL }}', types: CAMPAIGN,
     what: 'The address of the page where they choose which lists they get, for a link\'s href.',
@@ -120,7 +120,7 @@ export function denmaTemplateTags(contact) {
       const required = this.denmaTagsRequired();
       return TAGS.filter((r) => !r.types || r.types.includes(this.form.type)).map((r) => {
         let badge = null;
-        if (required && r.need) {
+        if (required && r.need && (!r.whenConfigured || c[r.whenConfigured])) {
           badge = r.need(t) ? { text: 'Required · in it', variant: 'success', missing: false } : { text: 'Required · missing', variant: 'danger', missing: true };
         } else if (required && r.gives) {
           badge = { text: 'Both links', variant: '' };

@@ -157,7 +157,7 @@ function denmaDomains() {
       this.$refs.addDialog.close();
       const toast = data.warning
         ? { message: data.warning, variant: 'danger' }
-        : { message: `Added ${data.domain.domain}. Send its DNS records to the center.`, variant: 'success' };
+        : { message: `Added ${data.domain.domain}. Send its DNS records to the workspace.`, variant: 'success' };
       u.redirect(domainURL(data.domain.domain), toast);
     },
   };
@@ -166,7 +166,7 @@ function denmaDomains() {
 // One domain.
 function denmaDomain() {
   return {
-    ...centerPicker([{ slug: '', name: 'Choose a center' }]),
+    ...centerPicker([{ slug: '', name: 'Choose a workspace' }]),
     d: window._denmaDomain,
     ref: window._denmaDomainRef || {},
     centers: [],
@@ -282,7 +282,7 @@ function denmaDomain() {
       const data = await api('domain', `/denma/domains/${encodeURIComponent(this.d.domain)}/fix`, 'POST', { action: 'mail_from', mail_from: this.mailFrom });
       this.$refs.mailFromDialog.close();
       this.update(data);
-      u.toast(`The bounce subdomain is ${this.d.mail_from}. Send its records to the center.`, 'success');
+      u.toast(`The bounce subdomain is ${this.d.mail_from}. Send its records to the workspace.`, 'success');
     },
 
     // Adding a center from the picker.

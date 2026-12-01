@@ -4,7 +4,7 @@
 {{- if and DenmaHubURL (not DenmaIsHub) (eq .UserRole.ID 1) }}
 <div class="denma-superadmin-notice" role="status" data-testid="superadmin-notice">
 	{{ Icon "star" }}
-	<span class="denma-superadmin-who">Logged in as <strong>{{ $.SiteName }}</strong></span>
+	<span class="denma-superadmin-who">Workspace <strong>{{ $.SiteName }}</strong></span>
 	<a href="{{ DenmaHubURL }}" title="Back to the superadmin dashboard">{{ Icon "chevron-left" }}<span class="denma-superadmin-long"> Back to the superadmin dashboard</span><span class="denma-superadmin-short"> Superadmin</span></a>
 </div>
 {{- end }}
