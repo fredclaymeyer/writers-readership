@@ -487,7 +487,7 @@ func (a *App) DenmaCreateSignupHook(c echo.Context) error {
 		return denmaInternal(err)
 	}
 	if n >= denmaSignupMaxHooks {
-		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("A center can have at most %d webhooks.", denmaSignupMaxHooks))
+		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("A workspace can have at most %d webhooks.", denmaSignupMaxHooks))
 	}
 	if kind == denmaSignupServer && sharedID > 0 {
 		id, err := a.signupTurnOnShared(c, sharedID, f)

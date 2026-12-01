@@ -91,7 +91,7 @@ func (c *Core) GetSubscribersByEmail(emails []string) (models.Subscribers, error
 			c.i18n.Ts("globals.messages.errorFetching", "name", "{globals.terms.subscriber}", "error", pqErrMsg(err)))
 	}
 	if len(out) == 0 {
-		return nil, echo.NewHTTPError(http.StatusBadRequest, c.i18n.T("campaigns.noKnownSubsToTest"))
+		return out, nil
 	}
 
 	if err := out.LoadLists(c.q.GetSubscriberListsLazy); err != nil {

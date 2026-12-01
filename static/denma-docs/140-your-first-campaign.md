@@ -10,9 +10,9 @@ This walks through one campaign from start to finish. Each step links to the pag
 
 ## Before you start
 
-- Your center's postal address, website and contact e-mail are on [[go /admin/center Config → General]]. Every campaign needs them in its footer. If they're missing, a notice says so: ask your center's admins. See [your center's details](/docs/center-details).
+- Your workspace's postal address, website and contact e-mail are on [[go /admin/center Config → General]]. Every campaign needs them in its footer. If they're missing, a notice says so: ask your workspace's admins. See [your workspace's details](/docs/center-details).
 - You have a list with people on it. See [lists](/docs/lists).
-- You're a contact of your center yourself, on a list you can see, for the test: add yourself if not. See [adding a contact](/docs/adding-a-contact).
+- You're a contact of your workspace yourself, on a list you can see, for the test: add yourself if not. See [adding a contact](/docs/adding-a-contact).
 
 ## 1. Make the draft
 
@@ -25,7 +25,7 @@ The draft is saved, and its content opens. See [writing a campaign](/docs/writin
 
 ## 2. Write it
 
-The e-mail starts from your center's default template, with its look and footer. Click a block to change its text and settings. To add a block, hover between two blocks and choose **+**. Keep the footer: a campaign can't be sent without it. See [the visual builder](/docs/the-visual-builder).
+The e-mail starts from your workspace's default template, with its look and footer. Click a block to change its text and settings. To add a block, hover between two blocks and choose **+**. Keep the footer: a campaign can't be sent without it. See [the visual builder](/docs/the-visual-builder).
 
 To greet each person by name, use **Insert their name** on a text block's toolbar. See [personalising e-mails](/docs/personalising-emails) for what someone with no name gets.
 

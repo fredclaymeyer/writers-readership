@@ -17,7 +17,7 @@ To add many people at once, [import them](/docs/importing-contacts) instead. To 
 4. Add any tags, and any other details under [[ui globals.terms.attribs]], written as JSON, such as `{"city": "Halifax"}`.
 5. Choose [[ui globals.buttons.save]].
 
-The names are shown together as the contact's name. With both left blank, the name is made from the address. If the address is already in your center, the page says so.
+The names are shown together as the contact's name. With both left blank, the name is made from the address. If the address is already in your workspace, the page says so.
 
 ::: note
 Adding a contact never sends them an e-mail, even to a double opt-in list. They stay unconfirmed on it until they confirm. See opt-in e-mails.
@@ -33,7 +33,7 @@ Someone who unsubscribed is blocklisted when you add them again, even if you del
 
 Someone who marked your e-mail as spam is blocklisted for good in your center: nobody can bring them back, not even themselves.
 
-An address that has bounced hard, in any center, or whose domain can't receive mail, is blocklisted soon after you add it. See [bounces](/docs/bounces).
+An address that has bounced hard, in any workspace, or whose domain can't receive mail, is blocklisted soon after you add it. See [bounces](/docs/bounces).
 
 Someone the sending API added for one of its campaigns can't be put on your lists until they sign up themselves. Their page says so.
 
@@ -60,7 +60,7 @@ Unsubscribing someone from one list, here or with Manage, unsubscribes them from
 :::
 
 ::: note
-Your center sets the consent details, such as `consent_at` and `consent_source`, when someone consents. They show under Attributes, but you can't add or change them: anything you type there is ignored.
+Your workspace sets the consent details, such as `consent_at` and `consent_source`, when someone consents. They show under Attributes, but you can't add or change them: anything you type there is ignored.
 :::
 
 ## Sending the opt-in e-mail
@@ -73,12 +73,12 @@ If someone has asked to confirm a double opt-in list, you can send them the e-ma
 The e-mail asks them to confirm the double opt-in lists they haven't confirmed yet. Blocklisted contacts can't be sent it. Send it only to someone who asked: an e-mail asking for consent is itself an e-mail they must want.
 
 ::: warn
-Your center's admins can send at most [[limit admin_optin_per_day]] of these a day in all, and no address gets more than [[limit optin_per_day]] a day. Its link works for [[limit resubscribe_days]] days.
+Your workspace's admins can send at most [[limit admin_optin_per_day]] of these a day in all, and no address gets more than [[limit optin_per_day]] a day. Its link works for [[limit resubscribe_days]] days.
 :::
 
 ## What they've been sent
 
-The [[ui subscribers.activity]] tab shows the campaigns they've opened and the links they've clicked. Under E-mails sent it lists the latest e-mails your center sent them, kept for [[limit message_days]] days, and what the mail server answered: sent, not sent (with the error), or may have been delivered. That includes campaigns, tests, automations, confirmations and other messages. It also shows what your automations did for them.
+The [[ui subscribers.activity]] tab shows the campaigns they've opened and the links they've clicked. Under E-mails sent it lists the latest e-mails your workspace sent them, kept for [[limit message_days]] days, and what the mail server answered: sent, not sent (with the error), or may have been delivered. That includes campaigns, tests, automations, confirmations and other messages. It also shows what your automations did for them.
 
 ## Deleting a contact
 
@@ -87,7 +87,7 @@ The [[ui subscribers.activity]] tab shows the campaigns they've opened and the l
 
 This takes them off every list and erases their record and history. To take them off one list only, choose [[ui "Remove from list…"]] in the same menu, or [[ui "Remove from this list"]] when you're looking at a list.
 
-Deleting doesn't undo an unsubscribe. Your center remembers that they opted out, so adding them again blocklists them.
+Deleting doesn't undo an unsubscribe. Your workspace remembers that they opted out, so adding them again blocklists them.
 
 ::: warn
 Deleting can't be undone. To delete several contacts at once, see [changing many contacts](/docs/changing-many-contacts).

@@ -26,7 +26,7 @@ A name on [campaign and automation reports](/docs/reports) or [audience](/docs/a
 
 With several chosen, the opens and clicks charts stack them in colours, and a ring beside each chart shows how they compare. The **?** beside each heading says what it counts.
 
-A range of a week or more is shown by day, a shorter one by hour, in your center's time zone.
+A range of a week or more is shown by day, a shorter one by hour, in your workspace's time zone.
 
 ::: note
 Opens are approximate: e-mail apps that block images aren't counted, and Apple Mail opens most e-mails by itself. If the hub doesn't track each person, opens and clicks count every one, and the page says so.

@@ -584,7 +584,7 @@ func (a *App) DenmaCreateAPIKey(c echo.Context) error {
 		return denmaInternal(err)
 	}
 	if n >= denmaAPIMaxKeys {
-		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("A center can have at most %d keys.", denmaAPIMaxKeys))
+		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("A workspace can have at most %d keys.", denmaAPIMaxKeys))
 	}
 	key, hash, hint, err := denmaNewAPIKey()
 	if err != nil {
@@ -821,7 +821,7 @@ func (a *App) DenmaRestoreAPIKey(c echo.Context) error {
 		return denmaInternal(err)
 	}
 	if n >= denmaAPIMaxKeys {
-		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("A center can have at most %d keys: delete another first.", denmaAPIMaxKeys))
+		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("A workspace can have at most %d keys: delete another first.", denmaAPIMaxKeys))
 	}
 	key, hash, hint := "", "", ""
 	if k.Leaked {
@@ -1188,7 +1188,7 @@ func (a *App) DenmaResumeAPI(c echo.Context) error {
 		return err
 	}
 	if auth.GetUser(c).UserRole.ID != auth.SuperAdminRoleID {
-		return echo.NewHTTPError(http.StatusForbidden, "Only a superadmin can resume the center's sending.")
+		return echo.NewHTTPError(http.StatusForbidden, "Only a superadmin can resume the workspace's sending.")
 	}
 	if _, err := a.db.Exec(`UPDATE denma_api_state SET paused_at = NULL, paused_reason = '', resumed_at = NOW()`); err != nil {
 		return denmaInternal(err)

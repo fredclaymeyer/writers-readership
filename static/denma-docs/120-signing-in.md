@@ -2,24 +2,24 @@
 title: Signing in
 section: Getting started
 level: basics
-summary: How to sign in, switch between centers, set up two-factor sign-in, reset a forgotten password and keep your profile up to date.
+summary: How to sign in, switch between workspaces, set up two-factor sign-in, reset a forgotten password and keep your profile up to date.
 where: /admin/user/profile Your picture → Profile
 covers: users.profile
 ---
 
-You have one account, whichever centers you work in. One sign-in, one password and one two-factor sign-in cover them all.
+You have one account, whichever workspaces you work in. One sign-in, one password and one two-factor sign-in cover them all.
 
 ## Signing in
 
 1. Open the sign-in page, `/login` on the same website as the admin. Opening an admin page while signed out brings you to it.
 2. Type your username or e-mail address and your password, and choose [[ui users.login]].
 3. If you've set up two-factor sign-in, type the 6-digit code from your authenticator app and choose [[ui globals.buttons.continue]].
-4. If you work in more than one center, choose the one to open. If you were heading for a page in one of them, you go straight there.
+4. If you work in more than one workspace, choose the one to open. If you were heading for a page in one of them, you go straight there.
 
 After too many wrong passwords or codes you have to wait a while. The page says when you can try again.
 
 ::: note
-Someone who adds you as a user e-mails you a link to set your password. If you have an account already, the e-mail says you can now sign in to that center with it.
+Someone who adds you as a user e-mails you a link to set your password. If you have an account already, the e-mail says you can now sign in to that workspace with it.
 :::
 
 ## If you forget your password
@@ -31,15 +31,15 @@ Someone who adds you as a user e-mails you a link to set your password. If you h
 
 The page says the same whether or not the address has an account, so check your spam folder before asking again. A few requests an hour are allowed for each address.
 
-Your center's admins can also send you the link: they open you under [[go /admin/users Users → Users]] and choose [[ui "Send a password reset link"]]. Your password stays as it is until you use it.
+Your workspace's admins can also send you the link: they open you under [[go /admin/users Users → Users]] and choose [[ui "Send a password reset link"]]. Your password stays as it is until you use it.
 
-## Several centers
+## Several workspaces
 
-The menu under your picture lists your other centers under [[ui "Switch to"]]. Choosing one opens it, with the role you have there.
+The menu under your picture lists your other workspaces under [[ui "Switch to"]]. Choosing one opens it, with the role you have there.
 
 ## Signing out
 
-Choose [[ui users.logout]] in the menu under your picture. It signs you out of every center in that browser.
+Choose [[ui users.logout]] in the menu under your picture. It signs you out of every workspace in that browser.
 
 ## Two-factor sign-in
 
@@ -58,7 +58,7 @@ If you lose your phone and can't sign in, the hub's superadmins can turn two-fac
 
 ## Your profile
 
-Your [[ui users.profile]] is under your picture. It holds your name, your e-mail address and your password. They are the same in every center you work in.
+Your [[ui users.profile]] is under your picture. It holds your name, your e-mail address and your password. They are the same in every workspace you work in.
 
 1. Open [[go /admin/user/profile Your picture → Profile]].
 2. Change your [[ui globals.fields.name]], [[ui subscribers.email]] or password. For a new password, type it in both password boxes.

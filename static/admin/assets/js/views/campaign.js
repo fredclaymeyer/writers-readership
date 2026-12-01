@@ -375,7 +375,15 @@ function component(camp, sel) {
       u.reload();
     },
 
+    async sendSelfPreview(email) {
+      return this.sendTestTo([email], 0);
+    },
+
     async onTest() {
+      return this.sendTestTo(this.form.testEmails, this.testList || 0);
+    },
+
+    async sendTestTo(emails, list) {
       if (this.isNew) {
         return;
       }
@@ -388,8 +396,8 @@ function component(camp, sel) {
       await api('campaigns.test', `/campaigns/${this.form.id}/test`, 'POST', {
         ...p,
         id: this.form.id,
-        subscribers: this.form.testEmails,
-        test_list: this.testList || 0, // denma: cmd/denma_testlist.go
+        subscribers: emails,
+        test_list: list, // denma: cmd/denma_testlist.go
       });
       u.toast(i18n.t('campaigns.testSent'));
     },

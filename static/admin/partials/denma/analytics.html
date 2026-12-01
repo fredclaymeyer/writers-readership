@@ -270,7 +270,7 @@
 		{{- else if eq .Key "bounces" }}
 			<p>E-mails that couldn't be delivered: hard bounces (the address doesn't exist; it's blocklisted) and soft bounces (a passing failure, such as a full mailbox). Each one recorded counts. Complaints are in their own card.</p>
 		{{- else if eq .Key "complaints" }}
-			<p>People who marked the e-mail as spam. A complaint is final: they can't be subscribed in this center again. Complaints should be under 0.1% of what's sent.</p>
+			<p>People who marked the e-mail as spam. A complaint is final: they can't be subscribed in this workspace again. Complaints should be under 0.1% of what's sent.</p>
 		{{- else if eq .Key "links" }}
 			{{- if .Individual }}
 			<p>Each link in the e-mail, with how many people clicked it. Someone who clicked it more than once, or in more than one of these campaigns, counts once.</p>
@@ -326,7 +326,7 @@
 		</table>
 	</div>
 	{{- if gt $d.ComplaintCount (len $d.Complaints) }}<small data-hint>The latest {{ len $d.Complaints }} are shown.</small>{{ end }}
-	{{- if not $d.ComplaintsWho }}<small data-hint>Who complained is shown to those who can see the center's bounces.</small>{{ end }}
+	{{- if not $d.ComplaintsWho }}<small data-hint>Who complained is shown to those who can see the workspace's bounces.</small>{{ end }}
 	{{- else }}
 		<p class="text-light">No complaints between these dates.</p>
 	{{- end }}

@@ -275,7 +275,7 @@ func (a *App) DenmaUpdateCenter(c echo.Context) error {
 
 	bad := func(msg string) error { return echo.NewHTTPError(http.StatusBadRequest, msg) }
 	if !strHasLen(f.SiteName, 1, 200) {
-		return bad("Enter the center's name.")
+		return bad("Enter the workspace's name.")
 	}
 	var err error
 	if f.PostalAddress, err = denmaCheckAddressInput(f.PostalAddress); err != nil { // cmd/denma_address.go

@@ -70,7 +70,7 @@ func denmaCenterSettingsPath(p string) bool {
 }
 
 // denmaCenterAdminRole is the role a center's own admins get: everything but settings and raw SQL.
-const denmaCenterAdminRole = "Center Admin"
+const denmaCenterAdminRole = "Workspace Admin"
 
 var denmaCenterAdminExcluded = map[string]bool{
 	"settings:get": true, "settings:manage": true, "settings:maintain": true,
@@ -127,7 +127,7 @@ var denmaNoExit func(error) any
 
 type denmaLoadError struct{ err error }
 
-var errDenmaStarting = errors.New("the center is still starting up; try again in a moment")
+var errDenmaStarting = errors.New("the workspace is still starting up; try again in a moment")
 
 // isStarting reports whether a center is still loading after a start.
 func (d *denmaCenters) isStarting(slug string) bool {
@@ -254,7 +254,7 @@ func initDenmaCenters(srv *echo.Echo, base *App) {
 						if d.isStarting(slug) {
 							return denmaStartingPage(c)
 						}
-						return echo.NewHTTPError(http.StatusNotFound, "center not found")
+						return echo.NewHTTPError(http.StatusNotFound, "workspace not found")
 					}
 					if pl := denmaPlace(c); pl != "" && ((d.get(pl) == nil && !d.isStarting(pl)) ||
 						(c.Request().Method == http.MethodGet && strings.HasPrefix(p, uriAdmin))) {
@@ -281,7 +281,7 @@ func initDenmaCenters(srv *echo.Echo, base *App) {
 				return denmaStartingPage(c)
 			}
 			if ctr == nil {
-				return echo.NewHTTPError(http.StatusNotFound, "center not found")
+				return echo.NewHTTPError(http.StatusNotFound, "workspace not found")
 			}
 			// Bounce webhooks are the hub's, recorded in their center (cmd/denma_bounces.go).
 			if strings.HasPrefix(rest, "webhooks/service/") {
@@ -370,7 +370,7 @@ func denmaStartingPage(c echo.Context) error {
 background:#fff;color:#333}@media (prefers-color-scheme:dark){body{background:#111;color:#ddd}}p{max-width:30em;padding:0 16px;text-align:center}</style>
 </head><body><p>This site is starting up. The page will reload in a few seconds.</p></body></html>`)
 	}
-	return echo.NewHTTPError(http.StatusServiceUnavailable, "This center is starting up. Try again in a few seconds.")
+	return echo.NewHTTPError(http.StatusServiceUnavailable, "This workspace is starting up. Try again in a few seconds.")
 }
 
 // DenmaHealthCenters is the hub's /health/centers: OK if every enabled center runs, else 503.
@@ -590,7 +590,7 @@ func (d *denmaCenters) load(c *denmaCenter) (err error) {
 		}
 	}()
 	if c.Schema == d.baseSchema {
-		return fmt.Errorf("the center's schema (%s) is the hub's", c.Schema)
+		return fmt.Errorf("the workspace's schema (%s) is the hub's", c.Schema)
 	}
 	t := time.Now()
 	cdb, ck, err := d.setup(c)
@@ -782,7 +782,7 @@ func (d *denmaCenters) provision(c *denmaCenter, db *sqlx.DB) (err error) {
 			return err
 		}
 		if subs > 2 { // more than the samples: not to be removed
-			return fmt.Errorf("center %s stopped part-way through being made, and has %d subscribers: look at it by hand", c.Slug, subs)
+			return fmt.Errorf("workspace %s stopped part-way through being made, and has %d subscribers: look at it by hand", c.Slug, subs)
 		}
 		lo.Printf("denma: center %s stopped part-way through being made: making it again", c.Slug)
 		if _, err := db.Exec(`DROP SCHEMA "` + c.Schema + `" CASCADE`); err != nil {
@@ -870,6 +870,11 @@ func (d *denmaCenters) provisionRoles(db *sqlx.DB) error {
 		AND NOT (permissions @> $1::TEXT[])`, pq.Array(all)); err != nil {
 		return fmt.Errorf("updating the Super Admin role: %v", err)
 	}
+	// Keep assignments to the original built-in role when upgrading an existing workspace.
+	if _, err := db.Exec(`UPDATE roles SET name = $1 WHERE name = 'Center Admin' AND type = 'user'
+ AND NOT EXISTS (SELECT 1 FROM roles WHERE name = $1 AND type = 'user')`, denmaCenterAdminRole); err != nil {
+		return fmt.Errorf("renaming the workspace admin role: %w", err)
+	}
 	if _, err := db.Exec(`INSERT INTO roles (name, type, permissions) SELECT $1, 'user', $2
 		WHERE NOT EXISTS (SELECT 1 FROM roles WHERE name = $1 AND type = 'user')`, denmaCenterAdminRole, pq.Array(admin)); err != nil {
 		return fmt.Errorf("creating the %s role: %v", denmaCenterAdminRole, err)
@@ -955,7 +960,7 @@ func denmaPrepareHub(db *sqlx.DB) {
 	install(migList[len(migList)-1].version, db, fs, false, false)
 
 	if _, err := db.Exec(`DELETE FROM campaigns; DELETE FROM subscribers; DELETE FROM lists;
-		UPDATE settings SET value = '"Lungta Sender"', updated_at = NOW() WHERE key = 'app.site_name';`); err != nil {
+		UPDATE settings SET value = '"Readership"', updated_at = NOW() WHERE key = 'app.site_name';`); err != nil {
 		lo.Fatalf("denma: error setting up the hub: %v", err)
 	}
 }

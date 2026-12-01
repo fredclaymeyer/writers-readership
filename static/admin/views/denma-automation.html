@@ -183,7 +183,7 @@
 							<a :href="form.template_id ? `{{ URI "/admin/templates" }}/${form.template_id}` : null" x-show="form.template_id" target="_blank" class="button ghost small text-nowrap">{{ Icon "edit-2" }} Edit</a>
 							<a href="{{ URI "/admin/templates/new" }}" target="_blank" class="button ghost small text-nowrap">{{ Icon "plus" }} New template</a>
 						</div>
-						<small data-hint>A visual template from Campaigns &rarr; Templates, with the center's footer. <code>{{ "{{ .Subscriber.FirstName }}" }}</code> puts in their first name.</small>
+						<small data-hint>A visual template from Campaigns &rarr; Templates, with the workspace's footer. <code>{{ "{{ .Subscriber.FirstName }}" }}</code> puts in their first name.</small>
 					</div>
 					<label data-field>
 						Subject
@@ -192,13 +192,13 @@
 					<label data-field>
 						Sender
 						<input name="from_email" maxlength="300" x-model="form.from_email" placeholder="{{ $d.FromEmail }}" />
-						<small data-hint>Empty for the center's sender.</small>
+						<small data-hint>Empty for the workspace's sender.</small>
 					</label>
 					<div data-field data-testid="auto-quiet">
 						<div class="hstack gap-2 denma-auto-quiet">
 							<label class="hstack gap-1">
 								<input type="checkbox" role="switch" x-model="quietOn" data-testid="switch-quiet" />
-								Only if they've had no other e-mail from the center in the last
+								Only if they've had no other e-mail from the workspace in the last
 							</label>
 							<input type="number" min="1" max="30" required x-model.number="quietDays" :disabled="!quietOn" aria-label="Days" data-testid="quiet-days" />
 							<span>days</span>

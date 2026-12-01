@@ -16,7 +16,7 @@
 	</header>
 
 	<div class="page-content vstack gap-4">
-		<p class="text-light denma-domains-intro">Every center sends through Amazon SES, which only sends from domains it has verified. Add a center's domain for it, then send the DNS records on the domain's page to whoever manages the center's DNS. SES finds them on its own, usually within an hour; until then the center's campaigns can't start. A center's senders have to be at its domains.</p>
+		<p class="text-light denma-domains-intro">Every workspace sends through Amazon SES, which only sends from domains it has verified. Add a workspace's domain for it, then send the DNS records on the domain's page to whoever manages the workspace's DNS. SES finds them on its own, usually within an hour; until then the workspace's campaigns can't start. A workspace's senders have to be at its domains.</p>
 
 		{{- if $d.Off }}
 		<p class="denma-note" role="note" data-testid="domains-off">{{ Icon "info" }} {{ $d.Off }}</p>
@@ -38,7 +38,7 @@
 
 		<div class="card has-table">
 			<div class="hstack gap-2 denma-table-tools mb-4">
-				<input type="search" class="denma-find" x-model="tbl.q" @input="tblFind()" placeholder="Find a domain or center" aria-label="Find a domain or center" data-testid="table-find" />
+				<input type="search" class="denma-find" x-model="tbl.q" @input="tblFind()" placeholder="Find a domain or workspace" aria-label="Find a domain or workspace" data-testid="table-find" />
 				<select x-model="tbl.status" @change="tblFind()" aria-label="Status" data-testid="table-status">
 					<option value="">Any status</option>
 					<option value="ready">Ready</option>
@@ -89,7 +89,7 @@
 
 		<div class="card vstack gap-3" data-testid="gmail-card">
 			<h3 aria-level="2">Gmail Postmaster Tools</h3>
-			<p class="text-light">Gmail's own complaint rate for each domain, by day: Gmail users who reported its mail as spam, as a share of its mail in their inboxes. Gmail asks senders to stay under 0.1% and never reach 0.3%. Centers see their own domain's on their dashboard. The hub reads them from a Google account that has the domains verified in Postmaster Tools.</p>
+			<p class="text-light">Gmail's own complaint rate for each domain, by day: Gmail users who reported its mail as spam, as a share of its mail in their inboxes. Gmail asks senders to stay under 0.1% and never reach 0.3%. Workspaces see their own domain's on their dashboard. The hub reads them from a Google account that has the domains verified in Postmaster Tools.</p>
 			<template x-if="gmail.notice"><p class="denma-note" role="status" data-testid="gmail-notice" x-text="gmail.notice"></p></template>
 			<template x-if="gmail.connected">
 				<div class="hstack gap-3 flex-wrap justify-between">
@@ -147,7 +147,7 @@
 					<label data-field>
 						Domain
 						<input x-model="add.domain" x-ref="addDomain" @input="onDomain" maxlength="253" required placeholder="example.org" autocomplete="off" spellcheck="false" data-testid="add-domain" />
-						<small data-hint>The part after @ in the center's addresses. It's added to Amazon SES (or taken as it is there, if it's in SES already).</small>
+						<small data-hint>The part after @ in the workspace's addresses. It's added to Amazon SES (or taken as it is there, if it's in SES already).</small>
 					</label>
 					<label data-field>
 						Bounce subdomain
@@ -155,9 +155,9 @@
 						<small data-hint>Bounces come back to an address here (the Return-Path), so that SPF passes for the domain. It has to be a subdomain that doesn't receive mail: <em>bounce.</em> is usual.</small>
 					</label>
 					<div data-field>
-						<label for="add-center">For the center</label>
+						<label for="add-center">For the workspace</label>
 						{{ template "denma-center-picker" dict "ID" "add-center" "TestID" "add-center" }}
-						<small data-hint>More centers can be added on the domain's page.</small>
+						<small data-hint>More workspaces can be added on the domain's page.</small>
 					</div>
 					<template x-if="center">
 						<div class="vstack gap-3">

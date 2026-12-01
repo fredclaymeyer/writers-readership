@@ -158,19 +158,19 @@ func (a *App) denmaCheckImages(body []byte) error {
 		case 0:
 		case 1:
 			if strings.HasPrefix(labels[0], "the ") {
-				return fmt.Errorf("%s in the e-mail isn't in the center's Media any more, so it would be missing. Upload it again and put it back in, or take it out.", denmaCapital(labels[0]))
+				return fmt.Errorf("%s in the e-mail isn't in the workspace's Media any more, so it would be missing. Upload it again and put it back in, or take it out.", denmaCapital(labels[0]))
 			}
-			return fmt.Errorf("The image %s isn't in the center's Media any more, so it would be missing from the e-mail. Upload it again and put it back in, or take it out.", labels[0])
+			return fmt.Errorf("The image %s isn't in the workspace's Media any more, so it would be missing from the e-mail. Upload it again and put it back in, or take it out.", labels[0])
 		default:
-			return fmt.Errorf("These images aren't in the center's Media any more, so they would be missing from the e-mail: %s. Upload them again and put them back in, or take them out.", orList(labels, "and"))
+			return fmt.Errorf("These images aren't in the workspace's Media any more, so they would be missing from the e-mail: %s. Upload them again and put them back in, or take them out.", orList(labels, "and"))
 		}
 	}
 	switch old := a.denmaHubImages(body); len(old) {
 	case 0:
 	case 1:
-		return fmt.Errorf("The image %s is linked at an old address (/uploads/%s), which no longer serves the center's files, so it would be missing from the e-mail. Put it in again from the center's Media.", old[0], old[0])
+		return fmt.Errorf("The image %s is linked at an old address (/uploads/%s), which no longer serves the workspace's files, so it would be missing from the e-mail. Put it in again from the workspace's Media.", old[0], old[0])
 	default:
-		return fmt.Errorf("These images are linked at an old address (/uploads/), which no longer serves the center's files, so they would be missing from the e-mail: %s. Put them in again from the center's Media.", orList(old, "and"))
+		return fmt.Errorf("These images are linked at an old address (/uploads/), which no longer serves the workspace's files, so they would be missing from the e-mail: %s. Put them in again from the workspace's Media.", orList(old, "and"))
 	}
 	return nil
 }

@@ -260,7 +260,7 @@ func denmaParseDoc(md goldmark.Markdown, name string, src []byte, images map[str
 	case d.Level != "basics" && d.Level != "advanced":
 		return nil, fmt.Errorf("level is basics or advanced")
 	case d.WhereTo != "" && (d.Where == "" || !denmaDocAdminPath(d.WhereTo)):
-		return nil, fmt.Errorf("where is a center's /admin/... path, then how to get there")
+		return nil, fmt.Errorf("where is a workspace's /admin/... path, then how to get there")
 	}
 
 	// The body: Markdown, and ::: blocks (no nesting).
@@ -349,7 +349,7 @@ func denmaCheckDocHTML(s string) error {
 		case "go":
 			to, label, _ := strings.Cut(arg, " ")
 			if !denmaDocAdminPath(to) || strings.TrimSpace(label) == "" {
-				return fmt.Errorf("[[go %s]]: a center's /admin/... path, then its label", arg)
+				return fmt.Errorf("[[go %s]]: a workspace's /admin/... path, then its label", arg)
 			}
 		case "ui":
 			if !reDenmaUIKey.MatchString(arg) && !(len(arg) > 2 && arg[0] == '"' && arg[len(arg)-1] == '"') {

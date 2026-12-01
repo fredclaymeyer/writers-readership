@@ -32,7 +32,7 @@
 	<fieldset class="card" data-keywords="daily sending limit quota ses 24 hours cap per day">
 		<legend>Daily sending limit</legend>
 		<label data-field>
-			E-mails in any 24 hours, all centers together
+			E-mails in any 24 hours, all workspaces together
 			<input type="number" name="denma.daily_limit" min="0" max="100000000" placeholder="0" x-model.number="form['denma.daily_limit']" data-testid="daily-limit" />
 			<small data-hint>0 for no limit. Set it to your mail provider's daily quota (Amazon SES: the account's sending quota) or a little below, as it's counted the same way, over a rolling 24 hours.</small>
 		</label>

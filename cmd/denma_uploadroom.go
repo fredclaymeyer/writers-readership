@@ -38,7 +38,7 @@ func (a *App) denmaCheckUploadRoom() error {
 		return nil
 	})
 	if used >= denmaUploadQuota {
-		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("This center's media is full (%d GB). Delete files you no longer use, then upload again.", denmaUploadQuota>>30))
+		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("This workspace's media is full (%d GB). Delete files you no longer use, then upload again.", denmaUploadQuota>>30))
 	}
 	return nil
 }

@@ -2,13 +2,13 @@
 title: Campaigns
 section: Campaigns
 level: basics
-summary: Find your center's campaigns, read where each one is, and pause, cancel, copy or delete one.
+summary: Find your workspace's campaigns, read where each one is, and pause, cancel, copy or delete one.
 where: /admin/campaigns Campaigns → All campaigns
 needs: campaigns:get
 covers: campaigns.all
 ---
 
-A campaign is one e-mail sent to your lists: a newsletter, an invitation, an announcement. [[go /admin/campaigns Campaigns → All campaigns]] lists your center's campaigns, newest first.
+A campaign is one e-mail sent to your lists: a newsletter, an invitation, an announcement. [[go /admin/campaigns Campaigns → All campaigns]] lists your workspace's campaigns, newest first.
 
 Each row shows the campaign's name, with its subject beneath if it's different, the lists and tags it goes to, its figures and its dates. Choose a status or a label in a row to see only those campaigns, or search by name or subject.
 

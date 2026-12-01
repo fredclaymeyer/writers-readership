@@ -19,7 +19,7 @@ import (
 )
 
 // denmaFeaturesVersion is the version of denmaFeaturesSQL.
-const denmaFeaturesVersion = 76
+const denmaFeaturesVersion = 77
 
 // denmaFeatureDefaults are the settings' values in a center that doesn't have them yet.
 var denmaFeatureDefaults = map[string]any{
@@ -102,7 +102,7 @@ func (d *denmaCenters) features(c *denmaCenter, db *sqlx.DB) error {
 	// Every center gets its own design (cmd/denma_design.go).
 	if ver < 9 {
 		if err := denmaAddDefaultDesign(tx); err != nil {
-			return fmt.Errorf("adding the center's design: %w", err)
+			return fmt.Errorf("adding the workspace's design: %w", err)
 		}
 	}
 	// A new center's default template gets its logo (cmd/denma_default_template.go).
@@ -188,7 +188,7 @@ func (d *denmaCenters) features(c *denmaCenter, db *sqlx.DB) error {
 		}
 		n, err := denmaRewriteHubUploads(tx, root, uri, root+denmaCenterPath+c.Slug+uri+"/", hubNames)
 		if err != nil {
-			return fmt.Errorf("pointing old upload links to the center's own: %w", err)
+			return fmt.Errorf("pointing old upload links to the workspace's own: %w", err)
 		}
 		if n > 0 {
 			lo.Printf("denma: center %s: %d templates and campaigns link its own uploads instead of the hub's address", c.Slug, n)
@@ -276,6 +276,29 @@ func (d *denmaCenters) features(c *denmaCenter, db *sqlx.DB) error {
 			return fmt.Errorf("updating the sample visual template: %w", err)
 		} else if n > 0 {
 			lo.Printf("denma: center %s: %d sample visual templates updated", c.Slug, n)
+		}
+	}
+	if ver < 77 {
+		fixes := [][2]string{{"You are receiving this because you subscribed to our newsletter or asked to receive it when registering for a program", "You are receiving this letter because you signed up to hear from {{ CenterName }}."}}
+		fixes = append(fixes, [2]string{"{{ CenterWebsite }} · {{ CenterEmail }}", "{{ CenterWebsite }}{{ if and CenterWebsite CenterEmail }} · {{ end }}{{ CenterEmail }}"})
+		if hub := d.current(); hub != nil {
+			root := strings.TrimSuffix(hub.urlCfg.RootURL, "/")
+			if strings.HasPrefix(root, "https://") {
+				tail := denmaCenterPath + c.Slug + "/public/static/" + denmaDesignStockLogo
+				fixes = append(fixes, [2]string{"http://localhost:9000" + tail, root + tail})
+			}
+		}
+		for _, pair := range fixes {
+			for _, stmt := range []string{
+				`UPDATE templates SET body=replace(body,$1,$2), body_source=replace(body_source,$1,$2), updated_at=NOW()
+      WHERE strpos(body,$1)>0 OR strpos(body_source,$1)>0`,
+				`UPDATE campaigns SET body=replace(body,$1,$2), body_source=replace(body_source,$1,$2), updated_at=NOW()
+      WHERE status='draft' AND (strpos(body,$1)>0 OR strpos(body_source,$1)>0)`,
+			} {
+				if _, err := tx.Exec(stmt, pair[0], pair[1]); err != nil {
+					return fmt.Errorf("updating stock letter content: %w", err)
+				}
+			}
 		}
 	}
 	if _, err := tx.Exec(`INSERT INTO settings (key, value) VALUES ('denma.features_version', $1::TEXT::JSONB)

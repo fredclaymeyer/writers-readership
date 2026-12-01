@@ -5,7 +5,7 @@ level: advanced
 summary: Put each person's name and details in a campaign, with template tags and a few functions.
 ---
 
-A template tag is written between `{{` and `}}`. As each e-mail is sent, the tag is replaced by what it names: the person's first name, your center's address, today's date.
+A template tag is written between `{{` and `}}`. As each e-mail is sent, the tag is replaced by what it names: the person's first name, your workspace's address, today's date.
 
 ## The person's details
 
@@ -20,11 +20,11 @@ In the [visual builder](/docs/the-visual-builder), **Insert their name** puts in
 
 Someone who gave no name is named from their e-mail address, so their "first name" may be part of it. Check your contacts' names before greeting people by name.
 
-## Your center and the campaign
+## Your workspace and the campaign
 
 | Tag | What it writes |
 |---|---|
-| `{{ CenterName }}` | Your center's name |
+| `{{ CenterName }}` | Your workspace's name |
 | `{{ .Campaign.Subject }}` | The campaign's subject |
 | `{{ .Campaign.Attribs.key }}` | A value from the campaign's [[ui globals.terms.attribs]] tab, here `key` |
 | `{{ Date "January 2, 2006" }}` | Today's date. `{{ Date "2006" }}` gives the year |

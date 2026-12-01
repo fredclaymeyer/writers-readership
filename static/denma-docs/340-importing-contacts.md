@@ -8,10 +8,10 @@ needs: subscribers:import
 covers: subscribers.import
 ---
 
-An import adds the people in a CSV file to your center and your lists. A preview shows what it will do before anything changes.
+An import adds the people in a CSV file to your workspace and your lists. A preview shows what it will do before anything changes.
 
 ::: warn
-Import only people who agreed to get your center's e-mail. Adding them to a list says they did.
+Import only people who agreed to get your workspace's e-mail. Adding them to a list says they did.
 :::
 
 ## The file
@@ -49,15 +49,15 @@ The preview changes nothing. It's made again whenever you change the file or a s
 
 - **The file as read:** how many rows, the columns used and ignored, and lines with a problem, such as an address that isn't valid. If a line can't be read at all, the import stops there.
 - **The first rows**, folded until you open them, as they'd be imported.
-- **People:** how many are new, already in the center, or already on each list, and who won't be subscribed and why.
-- **Tags:** each tag in the file, how many have it, and whether your center has it. A tag it doesn't have is left out, unless you tick *No, add it*.
+- **People:** how many are new, already in the workspace, or already on each list, and who won't be subscribed and why.
+- **Tags:** each tag in the file, how many have it, and whether your workspace has it. A tag it doesn't have is left out, unless you tick *No, add it*.
 - **Warnings** about what the import is set to do, such as people who won't get their tags.
 
 ## Who isn't subscribed
 
 Nobody is subscribed against their wishes:
 
-- Someone who unsubscribed from your center stays blocklisted. Only they can subscribe again.
+- Someone who unsubscribed from your workspace stays blocklisted. Only they can subscribe again.
 - Someone who marked your e-mail as spam stays blocklisted for good.
 - An address that bounced, or whose domain can't receive mail, is blocklisted. After the import, the domains are checked and the log says how many were blocklisted.
 - Someone an admin blocklisted stays blocklisted.

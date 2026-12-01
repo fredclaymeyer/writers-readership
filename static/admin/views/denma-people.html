@@ -5,12 +5,12 @@
 <section class="denma-people" x-data="denmaPeople" x-cloak>
 	<header class="page-header">
 		<h1 class="page-title">People <span class="text-light">({{ len $d.People }})</span></h1>
-		<p class="text-light">Everyone who signs in at <a href="/login">/login</a>. Centers add their own users; someone in several centers is one person, with one password.</p>
+		<p class="text-light">Everyone who signs in at <a href="/login">/login</a>. Workspaces add their own users; someone in several workspaces is one person, with one password.</p>
 	</header>
 
 	<div class="card page-content has-table">
 		<div class="denma-table-tools hstack gap-2 mb-4">
-			<input type="search" x-model="q" placeholder="Find a name, e-mail address, username or center" aria-label="Find" data-testid="people-find" />
+			<input type="search" x-model="q" placeholder="Find a name, e-mail address, username or workspace" aria-label="Find" data-testid="people-find" />
 		</div>
 		<div class="table-wrapper">
 			<table>
@@ -18,7 +18,7 @@
 					<tr>
 						<th>Person</th>
 						<th>{{ .L.T "subscribers.email" }}</th>
-						<th>Centers</th>
+						<th>Workspaces</th>
 						<th>Two-factor</th>
 						<th>{{ .L.T "users.lastLogin" }}</th>
 						<th class="actions align-right"><span class="denma-sr-only">{{ .L.T "denma.actions" }}</span></th>

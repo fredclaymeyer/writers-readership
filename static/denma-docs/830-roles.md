@@ -1,6 +1,6 @@
 ---
 title: Roles
-section: Running your center
+section: Running your workspace
 level: advanced
 summary: Decide what each person can do, with user roles, and which lists they can reach, with list roles.
 where: /admin/users/roles Users → User roles
@@ -17,10 +17,10 @@ Seeing roles needs the permission above. Making and changing them needs `roles:m
 
 ## User roles
 
-[[go /admin/users/roles Users → User roles]] lists them. Every center has **Center Admin**, which can do everything a center can. Make others for people who need less, such as someone who only writes campaigns. **Clone** in a role's menu starts a new one from it.
+[[go /admin/users/roles Users → User roles]] lists them. Every workspace has **Workspace Admin**, which can do everything a workspace can. Make others for people who need less, such as someone who only writes campaigns. **Clone** in a role's menu starts a new one from it.
 
 1. Choose [[ui globals.buttons.new]] and give the role a name.
-2. Tick its permissions, or [[ui globals.buttons.toggleSelect]]. The **?** beside each says what it allows. Those in red, **Change people**, **Change roles** and **Manage Config**, let someone change who has access or how your center is set up.
+2. Tick its permissions, or [[ui globals.buttons.toggleSelect]]. The **?** beside each says what it allows. Those in red, **Change people**, **Change roles** and **Manage Config**, let someone change who has access or how your workspace is set up.
 3. Choose [[ui globals.buttons.save]].
 
 Some permissions come in two kinds: one for the lists someone's list role gives them, such as **See contacts on their lists**, and one for everything, such as **See all contacts**.
@@ -35,7 +35,7 @@ Some permissions come in two kinds: one for the lists someone's list role gives 
 Someone with **See all lists** or **Manage all lists** in their user role has every list, whatever their list role says.
 
 ::: note
-Some things need every list. Changing tags, sending to tags, automations set off by tags or campaigns, imports, and changing bounces need **Manage all lists**. Seeing your center's bounces and complaints needs **See all lists** or **Manage all lists**.
+Some things need every list. Changing tags, sending to tags, automations set off by tags or campaigns, imports, and changing bounces need **Manage all lists**. Seeing your workspace's bounces and complaints needs **See all lists** or **Manage all lists**.
 :::
 
 ## Changing and deleting

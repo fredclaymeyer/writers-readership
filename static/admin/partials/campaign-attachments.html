@@ -20,7 +20,7 @@
 		<button type="button" data-variant="primary" @click="onOpenMedia('attach')" :disabled="!canEdit" data-cy="btn-attach">{{ Icon "plus" }} {{ $root.L.T "campaigns.addAttachments" }}</button>
 	</footer>
 	{{- else }}
-	<small data-hint>This center doesn't send attachments (Config &rarr; General). Remove these to start the campaign.</small>
+	<small data-hint>This workspace doesn't send attachments (Config &rarr; General). Remove these to start the campaign.</small>
 	{{- end }}
 </div>
 {{- end }}

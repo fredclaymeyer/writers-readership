@@ -8,7 +8,7 @@ needs: automations:get
 covers: denma.automations
 ---
 
-An automation does something by itself when something happens to a contact. When someone joins your newsletter list, it can welcome them, a week later send a second e-mail, and move them on to another list. [[go /admin/automations Automations]] lists your center's, with whether each is on, how many people it has run for, and when it last ran.
+An automation does something by itself when something happens to a contact. When someone joins your newsletter list, it can welcome them, a week later send a second e-mail, and move them on to another list. [[go /admin/automations Automations]] lists your workspace's, with whether each is on, how many people it has run for, and when it last ran.
 
 Seeing automations needs the permission above. Making and changing them needs `automations:manage`.
 
@@ -59,16 +59,16 @@ Before each follow-up, the person must still be subscribed to something, not blo
 
 ## Not too much e-mail
 
-**Only if they've had no other e-mail from the center in the last** some days, up to 30, skips its e-mail for anyone who has just had a campaign or another automation's e-mail. Confirmations and transactional e-mails don't count. The series goes on to its next e-mail.
+**Only if they've had no other e-mail from the workspace in the last** some days, up to 30, skips its e-mail for anyone who has just had a campaign or another automation's e-mail. Confirmations and transactional e-mails don't count. The series goes on to its next e-mail.
 
 ## Who gets its e-mails
 
 An automation's e-mails follow the same rules as a campaign's:
 
-- They need your center's [footer](/docs/the-footer). An automation isn't saved or turned on without it.
+- They need your workspace's [footer](/docs/the-footer). An automation isn't saved or turned on without it.
 - They never go to anyone blocklisted, which includes everyone who unsubscribed.
 - Contacts added by the [sending API](/docs/the-sending-api) are left out.
-- They count opens and clicks, and wait for your center's sending hours.
+- They count opens and clicks, and wait for your workspace's sending hours.
 
 People brought in by an import get automations only if the import said to. See [importing contacts](/docs/importing-contacts).
 

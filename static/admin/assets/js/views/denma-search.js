@@ -172,7 +172,7 @@ const HELP = {
   },
   lists: {
     rows: [
-      [['name:news', 'name="DDL Newsletter"'], 'contains, or is'],
+      [['name:news', 'name="Poetry Letters"'], 'contains, or is'],
       [['type:public', 'optin:double', 'status:archived'], 'public, private, temporary; single, double; active, archived'],
       [['subscribers>100'], 'subscribed people (not unsubscribed)'],
       [['campaign:"Spring appeal"', 'campaign:any'], 'sent to by a campaign'],
@@ -186,7 +186,7 @@ const HELP = {
     rows: [
       [['name:appeal', 'subject:"Save the date"', 'from:info@'], 'contains, or is'],
       [['status:draft', 'type:optin', 'format:visual'], 'draft, scheduled, running, paused, cancelled, finished'],
-      [['tag:retreats', 'list:"DDL Newsletter"', 'template:Newsletter'], 'a tag, list or template'],
+      [['tag:poetry', 'list:"Poetry Letters"', 'template:Newsletter'], 'a tag, list or template'],
       [['started>30d', 'scheduled>today', 'created<2024-01-01'], 'also updated; 30d is 30 days ago'],
       [['sent>1000', 'opens>100', 'clicks>10', 'bounces>5'], 'counts'],
       [['archive:yes'], 'in the public archive'],

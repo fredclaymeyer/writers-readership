@@ -32,7 +32,7 @@ func TestDenmaFooterInputs(t *testing.T) {
 		"javascript:alert(1)//example.org": "",
 	} {
 		got, err := denmaCheckWebsiteInput(in)
-		if (err != nil) != (want == "") || got != want {
+		if (err != nil) != (want == "" && strings.TrimSpace(in) != "") || got != want {
 			t.Errorf("denmaCheckWebsiteInput(%q) = %q, %v; want %q", in, got, err, want)
 		}
 	}
@@ -43,7 +43,7 @@ func TestDenmaFooterInputs(t *testing.T) {
 		`"DDL" <programs@dorjedenmaling.org>`: "", // the address alone
 	} {
 		got, err := denmaCheckContactEmailInput(in)
-		if (err != nil) != (want == "") || got != want {
+		if (err != nil) != (want == "" && strings.TrimSpace(in) != "") || got != want {
 			t.Errorf("denmaCheckContactEmailInput(%q) = %q, %v; want %q", in, got, err, want)
 		}
 	}
@@ -71,7 +71,7 @@ func TestDenmaFooterShown(t *testing.T) {
 			t.Errorf("denmaDetailsMissing(%q) = %q, want %q", body, got, want)
 		}
 	}
-	if got := denmaDetailsMissing("anything", true, denmaContact{}); len(got) != 3 {
+	if got := denmaDetailsMissing("anything", true, denmaContact{}); len(got) != 1 || got[0] != denmaPartAddress {
 		t.Errorf("no details are shown: %q", got)
 	}
 
@@ -95,9 +95,9 @@ func TestDenmaFooterShown(t *testing.T) {
 	if err := denmaFooterCheck("test-footer", []byte("<p>Nothing</p>")); err == nil || !strings.Contains(err.Error(), denmaFooterTag) {
 		t.Errorf("without them: %v", err)
 	}
-	denmaSetContact("test-footer", denmaContact{Address: c.Address, Website: c.Website})
+	denmaSetContact("test-footer", denmaContact{Website: c.Website, Email: c.Email})
 	if err := denmaFooterCheck("test-footer", b.Bytes()); err != errDenmaNoContact {
-		t.Errorf("no contact e-mail: %v", err)
+		t.Errorf("no mailing address: %v", err)
 	}
 	if err := denmaFooterCheck("", nil); err != nil {
 		t.Errorf("the hub: %v", err)
@@ -227,5 +227,26 @@ func TestDenmaWebsiteHost(t *testing.T) {
 		if got := denmaWebsiteHost("check-website-host"); got != want {
 			t.Errorf("denmaWebsiteHost(%q) = %q, want %q", site, got, want)
 		}
+	}
+}
+
+func TestAuthorPreviewRecipient(t *testing.T) {
+	for _, test := range []struct {
+		account string
+		to      []string
+		want    bool
+	}{
+		{"me@example.org", []string{"ME@example.org"}, true},
+		{"me@example.org", []string{"other@example.org"}, false},
+		{"me@example.org", []string{"me@example.org", "other@example.org"}, false},
+		{"", []string{""}, false},
+	} {
+		if got := isOwnPreview(test.account, test.to); got != test.want {
+			t.Errorf("isOwnPreview(%q, %v) = %t", test.account, test.to, got)
+		}
+	}
+	c := denmaContact{Address: "PO Box 123, New Orleans"}
+	if !c.complete() || len(denmaDetailsMissing(c.Address, true, c)) != 0 {
+		t.Fatal("a mailing address must suffice without a website or public email")
 	}
 }

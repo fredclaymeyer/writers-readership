@@ -7,7 +7,7 @@ where: /admin/subscribers/tags Contacts → Tags
 needs: subscribers:manage
 ---
 
-Other systems that sign people up for you, such as Retreat Guru, may name a tag their own way. Give the tag those names as *other names*, and anyone they sign up with one gets your tag.
+Other systems that sign people up for you, such as a registration service, may name a tag their own way. Give the tag those names as *other names*, and anyone they sign up with one gets your tag.
 
 ## Adding other names
 

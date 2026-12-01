@@ -26,7 +26,7 @@ Whether sign-up forms are available at all, whether they ask visitors to pass a 
 
 ## What the person sees
 
-They get a page saying an e-mail has been sent to confirm their subscription. It says the same for everyone: someone new, someone already on your lists, someone who unsubscribed. It never says whether your center had the address.
+They get a page saying an e-mail has been sent to confirm their subscription. It says the same for everyone: someone new, someone already on your lists, someone who unsubscribed. It never says whether your workspace had the address.
 
 They join your list only when they open the link in that e-mail. Until then campaigns don't reach them. See [opt-in e-mails](/docs/opt-in-emails).
 
@@ -35,7 +35,7 @@ They join your list only when they open the link in that e-mail. Until then camp
 - An address whose domain can't receive e-mail is refused, with a message to check it.
 
 ::: note
-If a form names no list, it signs people up to the center's public double opt-in lists.
+If a form names no list, it signs people up to the workspace's public double opt-in lists.
 :::
 
 ## Another way to sign people up

@@ -37,7 +37,7 @@ func (d *denmaCenters) ownAdmins(c *denmaCenter, db *sqlx.DB) error {
 	if err := db.Select(&names, `UPDATE users SET user_role_id = (SELECT id FROM roles WHERE name = $2 AND type = 'user'), updated_at = NOW()
 		WHERE user_role_id = $3 AND id NOT IN (SELECT center_user_id FROM denma.center_superadmins WHERE center_id = $1)
 		RETURNING username`, c.ID, denmaCenterAdminRole, auth.SuperAdminRoleID); err != nil {
-		return fmt.Errorf("making the center's Super Admins %ss: %v", denmaCenterAdminRole, err)
+		return fmt.Errorf("making the workspace's Super Admins %ss: %v", denmaCenterAdminRole, err)
 	}
 	if len(names) > 0 {
 		lo.Printf("denma: center %s: %s now %s (centers have no Super Admins of their own)", c.Slug, strings.Join(names, ", "), denmaCenterAdminRole)
@@ -86,7 +86,7 @@ var (
 	errDenmaNotYours = echo.NewHTTPError(http.StatusForbidden,
 		"You can only give out permissions and lists you have yourself, and only manage users and roles with no more than you have.")
 	errDenmaNoSuper = echo.NewHTTPError(http.StatusForbidden,
-		"Centers have no Super Admins: their admins are Center Admins.")
+		"Workspace admins can manage their own workspace. Platform administration is a separate role.")
 	errDenmaAPIUser = echo.NewHTTPError(http.StatusForbidden,
 		"There are no API users. Other systems use a center's sending API (Config -> API) or its sign-up webhooks (Config -> Webhooks).")
 	errDenmaNoUser = echo.NewHTTPError(http.StatusNotFound, "user not found")

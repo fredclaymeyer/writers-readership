@@ -45,7 +45,7 @@ func (w *denmaSendWindow) check(tz string) error {
 	loc, err := time.LoadLocation(tz)
 	if tz == "" || err != nil {
 		if w.On || tz != "" {
-			return fmt.Errorf("Choose the center's time zone.")
+			return fmt.Errorf("Choose the workspace's time zone.")
 		}
 		loc = time.UTC
 	}

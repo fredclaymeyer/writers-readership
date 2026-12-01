@@ -1273,7 +1273,7 @@ func denmaAutoAllLists(c echo.Context, trigger string, tagActions bool) error {
 }
 
 // validateAutomation checks and tidies a saved or tested automation.
-func (a *App) validateAutomation(c echo.Context, f *denmaAutoForm) error {
+func (a *App) validateAutomation(c echo.Context, f *denmaAutoForm, checkBody func([]byte) error) error {
 	bad := func(msg string) error { return echo.NewHTTPError(http.StatusBadRequest, msg) }
 	f.Name = strings.TrimSpace(f.Name)
 	f.Subject = strings.TrimSpace(f.Subject)
@@ -1390,10 +1390,10 @@ func (a *App) validateAutomation(c echo.Context, f *denmaAutoForm) error {
 	if err := a.denmaCheckLinks(tpl.Body); err != nil { // its footer (cmd/denma_footer.go)
 		return bad(err.Error())
 	}
-	if err := a.denmaCheckMessage(msg.Body); err != nil { // its center's details and images
+	if err := checkBody(msg.Body); err != nil {
 		return bad(err.Error())
 	}
-	return a.validateAutoSteps(f) // its follow-ups (cmd/denma_auto_series.go)
+	return a.validateAutoSteps(f, checkBody) // its follow-ups (cmd/denma_auto_series.go)
 }
 
 // denmaAutoNode is an automation in the loop check.
@@ -1505,9 +1505,6 @@ func (a *App) DenmaSaveAutomation(c echo.Context) error {
 	if err := c.Bind(&f); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	if err := a.validateAutomation(c, &f); err != nil {
-		return err
-	}
 	isNew := c.Request().Method == http.MethodPost
 	id := 0
 	if !isNew {
@@ -1522,6 +1519,13 @@ func (a *App) DenmaSaveAutomation(c echo.Context) error {
 			}
 			return denmaInternal(err)
 		}
+	}
+	checkBody := a.denmaCheckImages
+	if active {
+		checkBody = a.denmaCheckMessage
+	}
+	if err := a.validateAutomation(c, &f, checkBody); err != nil {
+		return err
 	}
 	if active {
 		if err := a.checkAutoLoop(id, denmaAutoNode{ID: id, Name: f.Name, Trigger: f.TriggerType, Lists: int64s(f.ListIDs),
@@ -1679,7 +1683,12 @@ func (a *App) DenmaTestAutomation(c echo.Context) error {
 	if err := c.Bind(&f); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
-	if err := a.validateAutomation(c, &f); err != nil {
+	privatePreview := isOwnPreview(auth.GetUser(c).Email.String, []string{strings.TrimSpace(f.TestEmail)})
+	checkBody := a.denmaCheckMessage
+	if privatePreview {
+		checkBody = a.denmaCheckImages
+	}
+	if err := a.validateAutomation(c, &f, checkBody); err != nil {
 		return err
 	}
 	if !f.SendEmail {
@@ -1721,6 +1730,9 @@ func (a *App) DenmaTestAutomation(c echo.Context) error {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 	msg.To = []string{email}
+	if privatePreview {
+		msg.PrivatePreviewTo = email
+	}
 	if err := a.manager.PushMessage(msg); err != nil {
 		return denmaInternal(err)
 	}

@@ -87,7 +87,8 @@ func (m denmaCountedMessenger) Push(msg models.Message) error {
 		m.releaseClaims(msg)
 		return err
 	}
-	if m.Name() == emailMsgr && denmaIsMarketing(msg) { // the center's details (cmd/denma_footer.go)
+	privatePreview := isOwnPreview(msg.PrivatePreviewTo, msg.To)
+	if m.Name() == emailMsgr && denmaIsMarketing(msg) && !privatePreview { // the center's details (cmd/denma_footer.go)
 		if err := denmaFooterCheckSent(m.slug, msg.Campaign, msg.Body); err != nil {
 			m.releaseClaims(msg)
 			return err

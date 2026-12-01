@@ -196,7 +196,7 @@ var (
 )
 
 // errDenmaNotRunning is a bounce's center not running.
-var errDenmaNotRunning = errors.New("its center isn't running")
+var errDenmaNotRunning = errors.New("its workspace isn't running")
 
 // recordBounce records a bounce in its center, or returns why not and the center if known.
 func (d *denmaCenters) recordBounce(b models.Bounce) (string, error) {
@@ -217,11 +217,11 @@ func (d *denmaCenters) recordBounce(b models.Bounce) (string, error) {
 		}
 	} else if len(slugs) > 1 && b.Type == models.BounceTypeComplaint {
 		if slug, err = d.lastSentCenter(slugs, b.Email); err != nil {
-			return "", fmt.Errorf("finding the center that last sent to them: %w", err)
+			return "", fmt.Errorf("finding the workspace that last sent to them: %w", err)
 		}
 	} else if len(slugs) == 0 && b.Type == models.BounceTypeComplaint {
 		if slug, err = d.lastSentCenterDeleted(b.Email); err != nil {
-			return "", fmt.Errorf("finding the center that last sent to them: %w", err)
+			return "", fmt.Errorf("finding the workspace that last sent to them: %w", err)
 		}
 	}
 	if b.Type == models.BounceTypeHard && b.Email != "" && !denmaSuppressedBounce(b) {
@@ -558,7 +558,7 @@ func denmaBouncesAllLists(next echo.HandlerFunc) echo.HandlerFunc {
 			ok = denmaManageAllLists(&u)
 		}
 		if !ok {
-			return echo.NewHTTPError(http.StatusForbidden, "The center's bounces need access to all lists.")
+			return echo.NewHTTPError(http.StatusForbidden, "The workspace's bounces need access to all lists.")
 		}
 		return next(c)
 	}

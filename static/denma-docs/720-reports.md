@@ -33,11 +33,11 @@ If the hub doesn't track each person's opens and clicks, opens and clicks count 
 
 ## Complaints
 
-Only some providers, such as Outlook, Hotmail, Yahoo, AOL and Comcast, tell your center when someone marks an e-mail as spam. Gmail doesn't. So the complaint rate is complaints over the e-mails sent to those providers, as Amazon SES counts it. It should stay under 0.1%.
+Only some providers, such as Outlook, Hotmail, Yahoo, AOL and Comcast, tell your workspace when someone marks an e-mail as spam. Gmail doesn't. So the complaint rate is complaints over the e-mails sent to those providers, as Amazon SES counts it. It should stay under 0.1%.
 
 A rate marked * is over everything delivered (for an automation, over the people it went to), as its providers are no longer known: they're kept 90 days. It can't be set beside the 0.1%.
 
-See [complaints](/docs/complaints) for your center's rate over time.
+See [complaints](/docs/complaints) for your workspace's rate over time.
 
 ## Opening one
 

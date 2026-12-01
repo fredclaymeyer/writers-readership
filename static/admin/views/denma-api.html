@@ -23,7 +23,7 @@
 	<div class="page-content content vstack gap-6">
 		{{- if $d.State.PausedAt }}
 		<div role="alert" class="hstack justify-between gap-3" data-testid="api-paused">
-			<span><strong>This center's sending is paused</strong> (since {{ $d.State.PausedAt.Format "2006-01-02 15:04 MST" }}): {{ $d.State.PausedReason }} Its e-mails are refused and its campaigns are paused. Find out why on the Bounces page, and with whoever runs the system sending them, before resuming.{{ if not $d.Super }} A superadmin resumes it.{{ end }}</span>
+			<span><strong>This workspace's sending is paused</strong> (since {{ $d.State.PausedAt.Format "2006-01-02 15:04 MST" }}): {{ $d.State.PausedReason }} Its e-mails are refused and its campaigns are paused. Find out why on the Bounces page, and with whoever runs the system sending them, before resuming.{{ if not $d.Super }} A superadmin resumes it.{{ end }}</span>
 			{{- if $d.Super }}
 			<button type="button" class="small" @click="onResume" data-testid="btn-api-resume">{{ Icon "send" }} Resume</button>
 			{{- end }}
@@ -32,8 +32,8 @@
 
 		<fieldset class="card vstack gap-4">
 			<legend>Keys</legend>
-			<p class="text-light text-8">For other systems that send e-mail through this center, such as a member database or a booking system. Give each its own key, allowed only what it needs. If a key may have leaked, delete it as leaked: that cancels its campaigns.</p>
-			<p class="text-light text-8">Keys don't subscribe people: <a href="{{ URI "/admin/center/webhooks" }}">sign-up webhooks</a> do. People a key sends to join the center's lists only by signing up themselves.</p>
+			<p class="text-light text-8">For other systems that send e-mail through this workspace, such as a member database or a booking system. Give each its own key, allowed only what it needs. If a key may have leaked, delete it as leaked: that cancels its campaigns.</p>
+			<p class="text-light text-8">Keys don't subscribe people: <a href="{{ URI "/admin/center/webhooks" }}">sign-up webhooks</a> do. People a key sends to join the workspace's lists only by signing up themselves.</p>
 
 			<template x-if="!keys.length">
 				<p class="text-light" data-testid="no-keys">No keys yet.</p>
@@ -110,7 +110,7 @@
 
 		<fieldset class="card vstack gap-3" data-testid="api-sending">
 			<legend>Sending</legend>
-			<p class="text-8">In the last 24 hours the center sent <strong>{{ $d.Sending.Sent }}</strong> e-mails{{ if gt $d.Sending.Cap 0 }}, of its daily cap of {{ $d.Sending.Cap }}{{ else }}; it has no daily cap{{ end }}.</p>
+			<p class="text-8">In the last 24 hours the workspace sent <strong>{{ $d.Sending.Sent }}</strong> e-mails{{ if gt $d.Sending.Cap 0 }}, of its daily cap of {{ $d.Sending.Cap }}{{ else }}; it has no daily cap{{ end }}.</p>
 			{{- if $d.Recent }}
 			<div class="table-wrapper">
 				<table>
@@ -137,7 +137,7 @@
 				{{- end }}
 			</ul>
 			{{- else }}
-			<p class="text-light">The center has no templates yet.</p>
+			<p class="text-light">The workspace has no templates yet.</p>
 			{{- end }}
 		</fieldset>
 
@@ -175,7 +175,7 @@
 							<label data-field>
 								Sender
 								<input x-model="edit.sender" maxlength="300" :placeholder="centerSender" data-testid="key-sender" />
-								<small data-hint>One of the center's sender addresses (Config). Empty: the center's sender. The other system can't change it.</small>
+								<small data-hint>One of the workspace's sender addresses (Config). Empty: the workspace's sender. The other system can't change it.</small>
 							</label>
 							<label data-field>
 								Daily limit

@@ -1,17 +1,17 @@
 ---
 title: Activity log
-section: Running your center
+section: Running your workspace
 level: advanced
-summary: See every change made in your center, sign-ins and exports, with who did it, when and from where.
+summary: See every change made in your workspace, sign-ins and exports, with who did it, when and from where.
 where: /admin/activity Activity
 needs: center:manage
 covers: denma.activity
 ---
 
-[[go /admin/activity Activity]] records what's done in your center, newest first:
+[[go /admin/activity Activity]] records what's done in your workspace, newest first:
 
 - every change, by a person in the admin, an MCP key, an API key or a Server webhook;
-- each time someone signs in to your center or switches to it;
+- each time someone signs in to your workspace or switches to it;
 - exports of contacts.
 
 Pages people only look at aren't recorded.
@@ -35,4 +35,4 @@ Type a name, username, action or IP address in the search box and choose search.
 
 ## What's kept
 
-Requests about contacts are kept without their addresses, names, attributes or searches. Changes to people in the admin keep their details, for accountability. Passwords, keys and tokens are never kept. Entries are deleted after a time set for every center, a year to start with.
+Requests about contacts are kept without their addresses, names, attributes or searches. Changes to people in the admin keep their details, for accountability. Passwords, keys and tokens are never kept. Entries are deleted after a time set for every workspace, a year to start with.

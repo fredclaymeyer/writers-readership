@@ -31,7 +31,7 @@ func (a *App) denmaMaintainIn(c echo.Context) ([]*denmaCenter, error) {
 	if slug := c.QueryParam("center"); slug != "" {
 		ctr := denmaHub.get(slug)
 		if ctr == nil {
-			return nil, echo.NewHTTPError(http.StatusNotFound, "center not found or not running")
+			return nil, echo.NewHTTPError(http.StatusNotFound, "workspace not found or not running")
 		}
 		return []*denmaCenter{ctr}, nil
 	}

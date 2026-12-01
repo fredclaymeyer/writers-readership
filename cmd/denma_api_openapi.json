@@ -1,20 +1,20 @@
 {
   "openapi": "3.1.1",
   "info": {
-    "title": "Listmonk Shambhala sending API",
+    "title": "Readership sending API",
     "version": "1.0.0",
     "summary": "Send a center's e-mail from another system.",
-    "description": "For other systems (a member database, a booking system, a website) that send e-mail through a center: transactional e-mails and campaigns, from the center's templates. Each center has its own API, at its own address, and its own keys, made on its Config -> API page. The API doesn't subscribe people to the center's lists: sign-up webhooks do (`<center>/signup/openapi.json`).\n\nEach key can do only what it was allowed to: send transactional e-mails (`messages`), send campaigns (`campaigns`), and/or read the events about the addresses it has sent to (`events`). Each operation that needs one says so in `x-denma-can`; anything else is refused with a 403. `GET /` says what a key can do, and when it expires, if it does.\n\nRequests and answers are JSON. A successful answer is `{\"data\": ...}`; an error is `{\"message\": \"...\"}` with its status. Unknown fields in a request are refused, so a typo isn't silently ignored. A request is at most 16 MB, and a key makes at most 600 requests a minute. An address that sends 20 keys that don't work in 15 minutes is refused for a while.\n\nE-mail is sent from the key's sender (set with the key: the center's, or another address at its sending domains), at most the key's daily limit of e-mails in 24 hours, under the center's daily cap, and never to anyone who complained, bounced, or whose domain can't receive mail; campaigns also skip whoever unsubscribed. A key also gives at most as many addresses (to send to, or a campaign's recipients: each counts, whether the center has it or not) and makes at most as many campaigns, drafts included, in 24 hours, before anyone's added (429). Answers say who wasn't sent to, but not why: a key's events say it, for the addresses it sends to. The center's sending through the API pauses on its own if its hard bounces reach 5% or its complaints 0.1% (Amazon SES's review levels); a superadmin resumes it.\n\nLinks in what a request sends (its subject, a campaign's body, `data`, recipients' `attribs`, images included) can go only to the key's link domains, set with the key, and the center's own (its sending domains, its website, and this API's host); a request with a link elsewhere is refused (400), so that its e-mails link only to the domains it's been given. Links are found however they're written (HTML entities, backslashes, any attribute, CSS `url()`), and checked again as each e-mail is made, as the template's logic can make them: a transactional e-mail is then refused, and a campaign's e-mail isn't sent (a failed send). The center's template's own links are fine. A name can't have a link in it.\n\nConsent: a campaign through the API goes to the addresses the other system gives, and the center has no record of their consent to it, so the other system has to have it (under Canada's anti-spam law, CASL, and others). The people it sends to are added to the center without lists and with no consent to the center's own mail: they can join its lists only by signing up themselves. Someone who unsubscribes from an API campaign unsubscribes from the whole center, and campaigns skip them from then on: send what people need whether or not they get newsletters (a booking's details, a password reset) as transactional e-mails (`POST /messages`), which still reach them.\n\nChanges: since October 2026, `POST /subscribers` is gone (410): sign-up webhooks replace it. Keys have link domains, the notifications (the `events` webhook) tell a key that sends campaigns how they go (`campaign_*` events, with no `email`), and a campaign's new recipients keep its `attribs` (written once)."
+    "description": "For other systems (a member database, a booking system, a website) that send e-mail through a center: transactional e-mails and campaigns, from the workspace's templates. Each workspace has its own API, at its own address, and its own keys, made on its Config -> API page. The API doesn't subscribe people to the workspace's lists: sign-up webhooks do (`<center>/signup/openapi.json`).\n\nEach key can do only what it was allowed to: send transactional e-mails (`messages`), send campaigns (`campaigns`), and/or read the events about the addresses it has sent to (`events`). Each operation that needs one says so in `x-denma-can`; anything else is refused with a 403. `GET /` says what a key can do, and when it expires, if it does.\n\nRequests and answers are JSON. A successful answer is `{\"data\": ...}`; an error is `{\"message\": \"...\"}` with its status. Unknown fields in a request are refused, so a typo isn't silently ignored. A request is at most 16 MB, and a key makes at most 600 requests a minute. An address that sends 20 keys that don't work in 15 minutes is refused for a while.\n\nE-mail is sent from the key's sender (set with the key: the workspace's, or another address at its sending domains), at most the key's daily limit of e-mails in 24 hours, under the workspace's daily cap, and never to anyone who complained, bounced, or whose domain can't receive mail; campaigns also skip whoever unsubscribed. A key also gives at most as many addresses (to send to, or a campaign's recipients: each counts, whether the workspace has it or not) and makes at most as many campaigns, drafts included, in 24 hours, before anyone's added (429). Answers say who wasn't sent to, but not why: a key's events say it, for the addresses it sends to. The workspace's sending through the API pauses on its own if its hard bounces reach 5% or its complaints 0.1% (Amazon SES's review levels); a superadmin resumes it.\n\nLinks in what a request sends (its subject, a campaign's body, `data`, recipients' `attribs`, images included) can go only to the key's link domains, set with the key, and the workspace's own (its sending domains, its website, and this API's host); a request with a link elsewhere is refused (400), so that its e-mails link only to the domains it's been given. Links are found however they're written (HTML entities, backslashes, any attribute, CSS `url()`), and checked again as each e-mail is made, as the template's logic can make them: a transactional e-mail is then refused, and a campaign's e-mail isn't sent (a failed send). The workspace's template's own links are fine. A name can't have a link in it.\n\nConsent: a campaign through the API goes to the addresses the other system gives, and the workspace has no record of their consent to it, so the other system has to have it. The people it sends to are added to the workspace without lists and with no consent to the workspace's own mail: they can join its lists only by signing up themselves. Someone who unsubscribes from an API campaign unsubscribes from the whole workspace, and campaigns skip them from then on: send what people need whether or not they get newsletters (a booking's details, a password reset) as transactional e-mails (`POST /messages`), which still reach them.\n\nChanges: since October 2026, `POST /subscribers` is gone (410): sign-up webhooks replace it. Keys have link domains, the notifications (the `events` webhook) tell a key that sends campaigns how they go (`campaign_*` events, with no `email`), and a campaign's new recipients keep its `attribs` (written once)."
   },
   "jsonSchemaDialect": "https://spec.openapis.org/oas/3.1/dialect/base",
   "servers": [
     {
       "url": "https://news.dorjedenmaling.org/c/{center}/v1",
-      "description": "A center's API. The copy of this document served by a center (`GET /openapi.json`) has that center's address here.",
+      "description": "A workspace's API. The copy of this document served by a workspace (`GET /openapi.json`) has that workspace's address here.",
       "variables": {
         "center": {
           "default": "dorje-denma-ling",
-          "description": "The center's address name, as in its public pages' address."
+          "description": "The workspace's address name, as in its public pages' address."
         }
       }
     }
@@ -23,9 +23,9 @@
     { "apiKey": [] }
   ],
   "tags": [
-    { "name": "Key", "description": "The key and the center's templates." },
+    { "name": "Key", "description": "The key and the workspace's templates." },
     { "name": "Transactional e-mail", "description": "Password resets, receipts and notices." },
-    { "name": "Campaigns", "description": "A campaign to the addresses given, without adding them to the center's lists." },
+    { "name": "Campaigns", "description": "A campaign to the addresses given, without adding them to the workspace's lists." },
     { "name": "Events", "description": "Unsubscribes, complaints, bounces and blocklistings of the addresses the key has sent to, so that the other system can stop e-mailing them too; and how its campaigns go." }
   ],
   "paths": {
@@ -34,7 +34,7 @@
         "tags": ["Key"],
         "operationId": "getStatus",
         "summary": "Test a key",
-        "description": "Which center and key this is, what the key can do, and how the center's sending stands.",
+        "description": "Which workspace and key this is, what the key can do, and how the workspace's sending stands.",
         "responses": {
           "200": {
             "description": "The key works.",
@@ -55,7 +55,7 @@
         "tags": ["Key"],
         "operationId": "getOpenAPI",
         "summary": "This description",
-        "description": "This OpenAPI document, with the center's own address in `servers`. Needs no key.",
+        "description": "This OpenAPI document, with the workspace's own address in `servers`. Needs no key.",
         "security": [],
         "responses": {
           "200": {
@@ -74,7 +74,7 @@
         "tags": ["Key"],
         "operationId": "listTemplates",
         "summary": "List the templates",
-        "description": "The center's templates the API can name. They're made in the center, under Campaigns -> Templates, each with a name of its own: transactional templates (`tx`) for `POST /messages`, campaign and visual campaign templates for `POST /campaigns`.",
+        "description": "The workspace's templates the API can name. They're made in the workspace, under Campaigns -> Templates, each with a name of its own: transactional templates (`tx`) for `POST /messages`, campaign and visual campaign templates for `POST /campaigns`.",
         "responses": {
           "200": {
             "description": "The templates, transactional first, by name.",
@@ -104,7 +104,7 @@
         "tags": ["Transactional e-mail"],
         "operationId": "sendMessage",
         "summary": "Send a transactional e-mail",
-        "description": "A password reset, receipt or notice, to an address or up to 50, from a transactional template, from the key's sender. The template uses `{{ .Tx.Data.<name> }}` for `data`, and `{{ .Subscriber.Name }}`.\n\nIt goes to people who unsubscribed too, as it's not marketing; not to those who complained, bounced, or whose domain can't receive mail (`skipped`, \"not sent\"). Each new address is added to the center as a subscriber without lists, so that its bounces and complaints are recorded, with no consent to the center's own mail.\n\nIts links (in `data` and `subject`, such as a password reset link) can go only to the key's link domains and the center's own.\n\nAll of it fits under the key's daily limit and the center's daily cap, or none of it is sent (429). It's sent at once, whatever the center's sending hours.\n\n`sent` means queued: each is sent within seconds, and the mail server's answer comes after. If it can't take one now (\"try later\", or it can't be reached), it's tried again after 5 minutes, 30 minutes and 2 hours, within the daily limit and the cap, and then fails. A key with the `events` permission is told of the outcome, for each address: `message_failed` (the mail server refused it, or couldn't take it after those tries) or `message_uncertain` (the connection was lost before the mail server answered, so it may have been delivered: it isn't sent again, so that no one gets a receipt twice). Nothing is told of those that went well. A bounce comes later, as `bounced`.",
+        "description": "A password reset, receipt or notice, to an address or up to 50, from a transactional template, from the key's sender. The template uses `{{ .Tx.Data.<name> }}` for `data`, and `{{ .Subscriber.Name }}`.\n\nIt goes to people who unsubscribed too, as it's not marketing; not to those who complained, bounced, or whose domain can't receive mail (`skipped`, \"not sent\"). Each new address is added to the workspace as a subscriber without lists, so that its bounces and complaints are recorded, with no consent to the workspace's own mail.\n\nIts links (in `data` and `subject`, such as a password reset link) can go only to the key's link domains and the workspace's own.\n\nAll of it fits under the key's daily limit and the workspace's daily cap, or none of it is sent (429). It's sent at once, whatever the workspace's sending hours.\n\n`sent` means queued: each is sent within seconds, and the mail server's answer comes after. If it can't take one now (\"try later\", or it can't be reached), it's tried again after 5 minutes, 30 minutes and 2 hours, within the daily limit and the cap, and then fails. A key with the `events` permission is told of the outcome, for each address: `message_failed` (the mail server refused it, or couldn't take it after those tries) or `message_uncertain` (the connection was lost before the mail server answered, so it may have been delivered: it isn't sent again, so that no one gets a receipt twice). Nothing is told of those that went well. A bounce comes later, as `bounced`.",
         "x-denma-can": "messages",
         "parameters": [
           { "$ref": "#/components/parameters/IdempotencyKey" }
@@ -153,7 +153,7 @@
         "tags": ["Campaigns"],
         "operationId": "createCampaign",
         "summary": "Make (and start) a campaign",
-        "description": "A campaign to the `recipients` given (up to 10,000 a request), from a campaign or visual template, from the key's sender. The recipients go on a list of the campaign's own, not the center's lists, which is deleted a week after the campaign is done. Each recipient's `attribs` are used in the campaign's e-mails as `{{ .Subscriber.Attribs.<name> }}` (over the subscriber's own). A new address is added to the center with its name and `attribs`, written once, and with no consent to the center's own mail; a subscriber the center has keeps their record, and their name unless it's a stand-in (their address), which the name given replaces when the campaign starts. Attributes the center keeps itself (`consent_at`, `consent_source`, `consent_confirmed_at`, `consents`, `resubscribed_at`, `imported_at`, `consent_import`, `tags`, and any starting `auto_blocklist_` or `denma_`) are refused. The campaign's `data` is `{{ .Campaign.Attribs.data.<name> }}`. With a campaign template, `body` (HTML) fills its `{{ template \"content\" . }}`. The e-mail has to have the center's footer: an unsubscribe link (`{{ UnsubscribeURL }}`), a view-in-browser link (`{{ MessageURL }}`), and the center's postal address, website and contact e-mail, which every campaign must show (Canada's anti-spam law, CASL, requires the address, a way to get in touch and the unsubscribe link). `{{ CenterFooter }}` gives both links (the center's templates have them all). One that doesn't, or whose images from the center's Media have since been deleted, doesn't start, and its `error` says why.\n\nIts links (subject, `body`, `data`, `attribs`) can go only to the key's link domains and the center's own.\n\nIt starts once its addresses are checked, within seconds (`\"status\": \"starting\"`), or at `send_at`, and appears on the center's Campaigns page tagged `api`. If the center has set sending hours (Config → General), its e-mails go only within them: started outside them, it waits, and goes on when they open. Its recipients count against the key's daily limit when it starts, or at its `send_at`: 429 if they don't fit with what the key has sent or scheduled within 24 hours of then. Those who unsubscribed, complained or bounced are skipped, and listed in `skipped` (\"not sent\") once it's started: with `\"start\": false`, in the answer of `POST /campaigns/{id}/start`. How it goes (started, paused, resumed, finished, cancelled) is sent to the key's notifications address, if it has one.\n\nFor more than 10,000 recipients, make it with `\"start\": false`, add the rest with `POST /campaigns/{id}/recipients`, then `POST /campaigns/{id}/start`. One not started within 7 days is cancelled.",
+        "description": "A campaign to the `recipients` given (up to 10,000 a request), from a campaign or visual template, from the key's sender. The recipients go on a list of the campaign's own, not the workspace's lists, which is deleted a week after the campaign is done. Each recipient's `attribs` are used in the campaign's e-mails as `{{ .Subscriber.Attribs.<name> }}` (over the subscriber's own). A new address is added to the workspace with its name and `attribs`, written once, and with no consent to the workspace's own mail; a subscriber the workspace has keeps their record, and their name unless it's a stand-in (their address), which the name given replaces when the campaign starts. Attributes the workspace keeps itself (`consent_at`, `consent_source`, `consent_confirmed_at`, `consents`, `resubscribed_at`, `imported_at`, `consent_import`, `tags`, and any starting `auto_blocklist_` or `denma_`) are refused. The campaign's `data` is `{{ .Campaign.Attribs.data.<name> }}`. With a campaign template, `body` (HTML) fills its `{{ template \"content\" . }}`. The e-mail has to have the workspace's footer: an unsubscribe link (`{{ UnsubscribeURL }}`), a view-in-browser link (`{{ MessageURL }}`), and the mailing address and any public contact details supplied. `{{ CenterFooter }}` gives both links (the workspace's templates have them all). One that doesn't, or whose images from the workspace's Media have since been deleted, doesn't start, and its `error` says why.\n\nIts links (subject, `body`, `data`, `attribs`) can go only to the key's link domains and the workspace's own.\n\nIt starts once its addresses are checked, within seconds (`\"status\": \"starting\"`), or at `send_at`, and appears on the workspace's Campaigns page tagged `api`. If the workspace has set sending hours (Config → General), its e-mails go only within them: started outside them, it waits, and goes on when they open. Its recipients count against the key's daily limit when it starts, or at its `send_at`: 429 if they don't fit with what the key has sent or scheduled within 24 hours of then. Those who unsubscribed, complained or bounced are skipped, and listed in `skipped` (\"not sent\") once it's started: with `\"start\": false`, in the answer of `POST /campaigns/{id}/start`. How it goes (started, paused, resumed, finished, cancelled) is sent to the key's notifications address, if it has one.\n\nFor more than 10,000 recipients, make it with `\"start\": false`, add the rest with `POST /campaigns/{id}/recipients`, then `POST /campaigns/{id}/start`. One not started within 7 days is cancelled.",
         "x-denma-can": "campaigns",
         "parameters": [
           { "$ref": "#/components/parameters/IdempotencyKey" }
@@ -295,7 +295,7 @@
         "tags": ["Campaigns"],
         "operationId": "startCampaign",
         "summary": "Start a campaign",
-        "description": "Starts a campaign made with `\"start\": false`: within seconds, or at its `send_at`, its e-mails going within the center's sending hours if it has set them. Its recipients count against the key's daily limit, at its `send_at` if it has one: 429 if they don't fit with what the key has sent or scheduled within 24 hours of then.",
+        "description": "Starts a campaign made with `\"start\": false`: within seconds, or at its `send_at`, its e-mails going within the workspace's sending hours if it has set them. Its recipients count against the key's daily limit, at its `send_at` if it has one: 429 if they don't fit with what the key has sent or scheduled within 24 hours of then.",
         "x-denma-can": "campaigns",
         "responses": {
           "200": {
@@ -411,7 +411,7 @@
                 "type": "object",
                 "required": ["center", "events"],
                 "properties": {
-                  "center": { "type": "string", "description": "The center's name." },
+                  "center": { "type": "string", "description": "The workspace's name." },
                   "events": {
                     "type": "array",
                     "maxItems": 100,
@@ -435,7 +435,7 @@
         "type": "http",
         "scheme": "bearer",
         "bearerFormat": "lmk_...",
-        "description": "The key, made on the center's Config -> API page and shown once: `Authorization: Bearer lmk_...`. It can be limited to requests from some addresses, and can expire. When it's replaced, the old key can keep working for a while (up to a week), for the system using it to change over."
+        "description": "The key, made on the workspace's Config -> API page and shown once: `Authorization: Bearer lmk_...`. It can be limited to requests from some addresses, and can expire. When it's replaced, the old key can keep working for a while (up to a week), for the system using it to change over."
       }
     },
     "parameters": {
@@ -479,11 +479,11 @@
         "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
       },
       "TooManyRequests": {
-        "description": "Over 600 requests a minute for this key; too many keys that don't work from this address; or the key's daily limit or the center's daily cap leaves no room for these e-mails, addresses or campaigns. The message says when to try again.",
+        "description": "Over 600 requests a minute for this key; too many keys that don't work from this address; or the key's daily limit or the workspace's daily cap leaves no room for these e-mails, addresses or campaigns. The message says when to try again.",
         "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
       },
       "Paused": {
-        "description": "The center's sending through the API is paused (its bounce or complaint rate); a superadmin resumes it.",
+        "description": "The workspace's sending through the API is paused (its bounce or complaint rate); a superadmin resumes it.",
         "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
       }
     },
@@ -508,7 +508,7 @@
             "type": "object",
             "required": ["center", "key", "can", "sending", "paused", "paused_reason"],
             "properties": {
-              "center": { "type": "string", "description": "The center's name." },
+              "center": { "type": "string", "description": "The workspace's name." },
               "key": { "type": "string", "description": "The key's name." },
               "can": {
                 "type": "array",
@@ -531,12 +531,12 @@
                 "type": "object",
                 "required": ["daily_cap", "sent_24h", "left"],
                 "properties": {
-                  "daily_cap": { "type": "integer", "description": "The center's daily cap; 0 for none." },
-                  "sent_24h": { "type": "integer", "description": "E-mails the center sent in the last 24 hours." },
+                  "daily_cap": { "type": "integer", "description": "The workspace's daily cap; 0 for none." },
+                  "sent_24h": { "type": "integer", "description": "E-mails the workspace sent in the last 24 hours." },
                   "left": { "type": "integer", "description": "How many more it can send now; -1 without a cap." }
                 }
               },
-              "paused": { "type": "boolean", "description": "Whether the center's sending through the API is paused." },
+              "paused": { "type": "boolean", "description": "Whether the workspace's sending through the API is paused." },
               "paused_reason": { "type": "string" }
             }
           }
@@ -579,9 +579,9 @@
           "first_name": { "type": "string", "description": "The recipient's first name, for a new address (at most 100 characters are kept); either it or `last_name` can be left out." },
           "last_name": { "type": "string", "description": "The recipient's last name, for a new address (at most 100 characters are kept)." },
           "name": { "type": "string", "description": "The recipient's whole name, for a new address, without `first_name` and `last_name`: split at the first space (at most 200 characters are kept)." },
-          "data": { "type": "object", "description": "For the template: `{{ .Tx.Data.<name> }}`. Its links can go only to the key's link domains and the center's own." },
+          "data": { "type": "object", "description": "For the template: `{{ .Tx.Data.<name> }}`. Its links can go only to the key's link domains and the workspace's own." },
           "subject": { "type": "string", "maxLength": 1000, "description": "The subject; else the template's." },
-          "reply_to": { "type": "string", "description": "The Reply-To address, at one of the center's sending domains; else the center's, if it has one. (The sender is the key's.)" }
+          "reply_to": { "type": "string", "description": "The Reply-To address, at one of the workspace's sending domains; else the workspace's, if it has one. (The sender is the key's.)" }
         }
       },
       "MessageResult": {
@@ -603,7 +603,7 @@
           "name": { "type": "string", "description": "Their whole name, without `first_name` and `last_name`: split at the first space. At most 200 characters are kept." },
           "attribs": {
             "type": "object",
-            "description": "For the template, in this campaign's e-mails: `{{ .Subscriber.Attribs.<name> }}`, over the subscriber's own. A new address keeps them (written once); an existing subscriber's aren't changed. Up to 10,000 bytes; none the center keeps itself (`tags`, `consent_at`...)."
+            "description": "For the template, in this campaign's e-mails: `{{ .Subscriber.Attribs.<name> }}`, over the subscriber's own. A new address keeps them (written once); an existing subscriber's aren't changed. Up to 10,000 bytes; none the workspace keeps itself (`tags`, `consent_at`...)."
           }
         }
       },
@@ -617,7 +617,7 @@
           "name": { "type": "string", "description": "The campaign's name on the Campaigns page; else its subject." },
           "body": { "type": "string", "description": "HTML filling a campaign template's `{{ template \"content\" . }}`. Not with a visual template, which is the whole e-mail." },
           "data": { "type": "object", "description": "For the template: `{{ .Campaign.Attribs.data.<name> }}`." },
-          "reply_to": { "type": "string", "description": "The Reply-To address, at one of the center's sending domains; else the center's, if it has one. (The sender is the key's.)" },
+          "reply_to": { "type": "string", "description": "The Reply-To address, at one of the workspace's sending domains; else the workspace's, if it has one. (The sender is the key's.)" },
           "tags": { "type": "array", "items": { "type": "string" }, "description": "Tags for the campaign on the Campaigns page (it's always tagged `api`)." },
           "send_at": { "type": "string", "format": "date-time", "description": "When to send it, in the future; else now." },
           "start": { "type": "boolean", "default": true, "description": "`false` to make it without starting it, to add recipients first." },
@@ -640,7 +640,7 @@
           "status": {
             "type": "string",
             "enum": ["draft", "starting", "scheduled", "running", "paused", "cancelled", "finished"],
-            "description": "`draft`: made with `\"start\": false`, or it failed to start (`error` says why; starting it again tries again); `starting`: its addresses being checked; then `scheduled` or `running`, and `finished` or `cancelled`. `running` while it waits for the center's sending hours too. `paused` when the center's sending is paused."
+            "description": "`draft`: made with `\"start\": false`, or it failed to start (`error` says why; starting it again tries again); `starting`: its addresses being checked; then `scheduled` or `running`, and `finished` or `cancelled`. `running` while it waits for the workspace's sending hours too. `paused` when the workspace's sending is paused."
           },
           "error": { "type": "string", "description": "Why it didn't start, if it didn't." },
           "recipients": { "type": "integer", "description": "How many addresses it has, while it's a draft; once started, how many can be sent it (the others are in `skipped`)." },

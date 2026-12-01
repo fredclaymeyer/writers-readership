@@ -14,7 +14,7 @@ Choose a save to see what it changed from the one before: each field before and 
 - [[ui "View"]] shows a campaign or template as it was at that save.
 - [[ui "Restore"]] saves it again as a new save. Nothing after it is lost: the saves in between stay in the history. It isn't offered on the current save, or on a campaign that can no longer be changed.
 
-A save made by your center itself, such as images or the footer being updated, says "automatic". One made by an AI assistant names its [MCP key](/docs/ai-assistants-and-mcp-keys).
+A save made by your workspace itself, such as images or the footer being updated, says "automatic". One made by an AI assistant names its [MCP key](/docs/ai-assistants-and-mcp-keys).
 
 ## Two people editing at once
 

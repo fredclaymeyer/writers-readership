@@ -5,16 +5,16 @@ level: basics
 summary: What happens when someone unsubscribes, and why only they can subscribe again.
 ---
 
-Unsubscribing takes back consent. So when someone unsubscribes, they leave your whole center, not one list.
+Unsubscribing takes back consent. So when someone unsubscribes, they leave your whole workspace, not one list.
 
 ## What happens
 
 Any unsubscribe does the same thing: the unsubscribe link in a campaign or an automation, the button on the unsubscribe page, and the one-click unsubscribe button that Gmail and Yahoo show on your e-mails. The person is:
 
-- blocklisted in your center, and
-- taken off every list your center has.
+- blocklisted in your workspace, and
+- taken off every list your workspace has.
 
-Other centers aren't affected. Someone who unsubscribes from you still gets another center's e-mail.
+Other workspaces aren't affected. Someone who unsubscribes from you still gets another workspace's e-mail.
 
 Their contact stays. Their page says "Unsubscribed" with the date, and their status can't be set back to Enabled.
 
@@ -27,21 +27,21 @@ Only the person can subscribe again. They do it in two steps:
 
 That e-mail goes at most once a day to an address, and its link works for [[limit resubscribe_days]] days. When they confirm, they're subscribed to the lists they signed up for, not all the ones they left. An automation on those lists may still add them to another.
 
-If someone asks you to add them back, point them to your center's sign-up form. It sends that e-mail.
+If someone asks you to add them back, point them to your workspace's sign-up form. It sends that e-mail.
 
 ::: note
-A system such as Retreat Guru can also bring someone back, when their registration ticks the newsletter box. That is their new consent. A center's limit applies: past [[limit webhook_resub_per_day]] people a day, they're sent the e-mail instead, and your admins are told.
+A system such as a registration service can also bring someone back, when their registration ticks the newsletter box. That is their new consent. A workspace's limit applies: past [[limit webhook_resub_per_day]] people a day, they're sent the e-mail instead, and your admins are told.
 :::
 
 ::: ask-superadmins
-Systems that sign people up for your center are set up by the hub's superadmins.
+Systems that sign people up for your workspace are set up by the hub's superadmins.
 :::
 
 ## What nobody can do
 
 An admin, an import, a bulk action or another system's API call can't subscribe someone who unsubscribed. Superadmins can't either.
 
-Deleting the contact and adding them again doesn't work. Your center remembers that they opted out, even after the contact is gone, so they come back blocklisted and no e-mail is sent.
+Deleting the contact and adding them again doesn't work. Your workspace remembers that they opted out, even after the contact is gone, so they come back blocklisted and no e-mail is sent.
 
 ## E-mails they still get
 

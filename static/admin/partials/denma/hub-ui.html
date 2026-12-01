@@ -3,25 +3,25 @@
 {{- /* A searchable center picker: dict "ID" (unique on the page) "TestID". */ -}}
 {{ define "denma-center-picker" -}}
 <div class="denma-picker" :class="{ 'is-open': pick.open }">
-	<input type="text" role="combobox" autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-label="Center"
+	<input type="text" role="combobox" autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-label="Workspace"
 		aria-controls="{{ .ID }}-list" :aria-expanded="pick.open" :aria-activedescendant="pick.open ? `{{ .ID }}-${pick.i}` : null"
 		:placeholder="pickName()" x-model="pick.q" @focus="pickOpen()" @click="pickOpen()" @blur="pickClose()" @input="pickInput()"
 		@keydown.down.prevent="pickMove(1)" @keydown.up.prevent="pickMove(-1)" @keydown.enter.prevent="pickChoose()"
 		@keydown.escape="pickClose()" data-testid="{{ .TestID }}" />
 	{{ Icon "chevron-down" }}
-	<ul role="listbox" id="{{ .ID }}-list" x-ref="pickList" x-show="pick.open" aria-label="Centers" x-cloak>
+	<ul role="listbox" id="{{ .ID }}-list" x-ref="pickList" x-show="pick.open" aria-label="Workspaces" x-cloak>
 		<template x-for="(c, i) in pickChoices()" :key="c.slug">
 			<li role="option" :id="`{{ .ID }}-${i}`" :aria-selected="i === pick.i" :class="{ 'is-current': c.slug === center }"
 				@mousedown.prevent="pickChoose(c)" @mousemove="pick.i = i" x-text="c.name"></li>
 		</template>
-		<li class="denma-picker-none" x-show="!pickChoices().length">No center matches.</li>
+		<li class="denma-picker-none" x-show="!pickChoices().length">No workspace matches.</li>
 	</ul>
 </div>
 {{- end }}
 
 {{- /* Finds centers in a table. */ -}}
 {{ define "denma-table-find" -}}
-<input type="search" class="denma-find" x-model="tbl.q" @input="tblFind()" placeholder="Find a center" aria-label="Find a center" data-testid="table-find" />
+<input type="search" class="denma-find" x-model="tbl.q" @input="tblFind()" placeholder="Find a workspace" aria-label="Find a workspace" data-testid="table-find" />
 {{- end }}
 
 {{- /* A sortable column's header: dict "Key" "Label" "First" (asc or desc) "Class" "Title". */ -}}
@@ -49,7 +49,7 @@
 {{ define "denma-domain-senders" -}}
 <label>
 	<input type="checkbox" x-model="{{ .Model }}.any" data-testid="{{ .TestID }}-any" /> Any address at the domain
-	<small data-hint>Only for a domain that's the center's own, not one other centers share.</small>
+	<small data-hint>Only for a domain that's the workspace's own, not one other workspaces share.</small>
 </label>
 <label data-field x-show="!{{ .Model }}.any">
 	Addresses it may send as

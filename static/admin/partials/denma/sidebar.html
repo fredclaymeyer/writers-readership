@@ -15,7 +15,7 @@
 		{{- if DenmaIsHub }}
 		{{- if eq $u.UserRole.ID 1 }}
 		<li>
-			<a href="{{ URI "/admin/centers" }}" {{ IsNav $p "denma.centers" }} data-cy="centers">{{ template "denma-icon" "domain" }}<span>Centers</span></a>
+			<a href="{{ URI "/admin/centers" }}" {{ IsNav $p "denma.centers" }} data-cy="centers">{{ template "denma-icon" "domain" }}<span>Workspaces</span></a>
 		</li>
 		<li>
 			<a href="{{ URI "/admin/people" }}" {{ IsNav $p "denma.people" }} data-cy="people">{{ template "denma-icon" "account-multiple" }}<span>People</span></a>
@@ -219,7 +219,7 @@
 
 {{/* At the bottom of the sidebar: listmonk's credit, linking to this fork's source (AGPL v3). */}}
 {{ define "denma-powered-by" }}
-<p class="denma-powered-by">{{ .L.T "public.poweredBy" }} <a href="{{ DenmaSourceURL }}" target="_blank" rel="noopener" title="Source code (AGPL v3)">Lungta Sender</a></p>
+<p class="denma-powered-by">{{ .L.T "public.poweredBy" }} <a href="{{ DenmaSourceURL }}" target="_blank" rel="noopener" title="Source code (AGPL v3)">Readership</a></p>
 {{ end }}
 
 {{/* An icon of listmonk v6.2.0 (assets/static/denma-icons.svg), by name. */}}
@@ -228,6 +228,6 @@
 {{/* Under the Settings heading: in multi-center mode these are the hub's, for every center. */}}
 {{ define "denma-settings-note" }}
 {{- if and DenmaHubURL DenmaIsHub }}
-<p class="denma-settings-note" role="note">{{ Icon "info" }} These settings apply to every center, except what each sets on its Config page (name, logo, language, sender, admin e-mails). Saving reloads the centers one at a time.</p>
+<p class="denma-settings-note" role="note">{{ Icon "info" }} These settings apply to every workspace, except what each sets on its Config page (name, logo, language, sender, admin e-mails). Saving reloads the workspaces one at a time.</p>
 {{- end }}
 {{ end }}

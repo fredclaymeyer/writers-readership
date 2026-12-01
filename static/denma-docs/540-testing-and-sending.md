@@ -15,14 +15,14 @@ Before a campaign goes, look at it, send yourself a test, then start it or set a
 ## Sending a test
 
 1. Choose [[ui campaigns.sendTest]], beside [[ui campaigns.start]] or in the preview.
-2. Type the addresses to send it to, pressing Enter after each. They must be contacts of your center that you can see.
+2. Choose **Send a preview to myself** to send directly to your account email. For a test with other readers, enter their addresses and press Enter after each. They must be contacts you can see.
 3. Or choose a **List**, such as your staff list, to send it to that list's subscribed people too. It must be a list you manage, with at most [[limit test_list_max]] people.
 4. Choose [[ui campaigns.send]].
 
 A test needs a subject, but no lists. The campaign stays a draft, and nobody else gets it.
 
 ::: note
-An address that isn't a contact of your center is left out. If a test doesn't arrive, check that its address is a contact.
+Your own preview works before adding any contacts. Other addresses must be accessible contacts. If a test doesn't arrive, check that its address is a contact.
 :::
 
 ## Starting it
@@ -44,11 +44,11 @@ A scheduled campaign can still be changed. To stop it starting, choose [[ui camp
 A campaign isn't started, scheduled or tested until:
 
 - it has a subject, and someone to go to through its lists, tags or [another list](/docs/choosing-who-gets-it) (a test needs only the subject);
-- its From address is one your center may send as;
+- its From address is one your workspace may send as;
 - its content has no mistakes in its [template tags](/docs/personalising-emails);
-- its e-mail has your center's [footer](/docs/the-footer);
-- every image it shows from your center's Media is still there;
-- its attachments are within your center's limit. See [images and files](/docs/images-and-files).
+- its e-mail has your workspace's [footer](/docs/the-footer);
+- every image it shows from your workspace's Media is still there;
+- its attachments are within your workspace's limit. See [images and files](/docs/images-and-files).
 
 The message says what's missing.
 
@@ -59,10 +59,10 @@ The message says what's missing.
 
 The list shows how many have been sent it, and its speed.
 
-Your center may have sending hours, set on [[go /admin/center Config → General]]. A campaign started outside them waits and goes on when they open, and the confirmation says when.
+Your workspace may have sending hours, set on [[go /admin/center Config → General]]. A campaign started outside them waits and goes on when they open, and the confirmation says when.
 
 ::: ask-superadmins
-All centers share one sending speed and one daily limit, set by the hub. Near the limit, a campaign sends what it can, and the rest go as the day's room comes back. The confirmation says so.
+All workspaces share one sending speed and one daily limit, set by the hub. Near the limit, a campaign sends what it can, and the rest go as the day's room comes back. The confirmation says so.
 :::
 
 ## E-mails that couldn't be sent

@@ -15,7 +15,7 @@
 	<div class="page-content content vstack gap-6">
 		<fieldset class="card vstack gap-4">
 			<legend>Shared Server webhooks</legend>
-			<p class="text-light text-8">For a system that signs people up at many centers and vouches for their consent, such as the Shambhala Database. It has one secret and posts to each center's <code>/c/&lt;center&gt;/signup/server</code>. A center's admins turn it on, choosing its lists, on Config &rarr; Webhooks; until they do, its requests there are refused. Each center's own limits apply.</p>
+			<p class="text-light text-8">For a system that signs people up at many workspaces and vouches for their consent, such as the membership platform. It has one secret and posts to each workspace's <code>/c/&lt;workspace&gt;/signup/server</code>. A workspace's admins turn it on, choosing its lists, on Config &rarr; Webhooks; until they do, its requests there are refused. Each workspace's own limits apply.</p>
 
 			<template x-if="!hooks.length">
 				<p class="text-light" data-testid="no-hub-hooks">No shared webhooks yet.</p>
@@ -23,7 +23,7 @@
 			<template x-if="hooks.length">
 				<div class="table-wrapper">
 					<table>
-						<thead><tr><th>Name</th><th>Secret</th><th>Centers</th><th>Notices</th><th><span class="denma-sr-only">{{ .L.T "denma.actions" }}</span></th></tr></thead>
+						<thead><tr><th>Name</th><th>Secret</th><th>Workspaces</th><th>Notices</th><th><span class="denma-sr-only">{{ .L.T "denma.actions" }}</span></th></tr></thead>
 						<tbody>
 							<template x-for="h in hooks" :key="h.id">
 								<tr data-testid="hub-hook-row" :data-id="h.id">
@@ -46,7 +46,7 @@
 									</td>
 									<td data-label="Notices">
 										<span x-text="h.notify_url || 'None'" class="denma-api-url"></span>
-										<div class="text-light text-8" x-show="h.notify_url">Each center sends its own, signed.</div>
+										<div class="text-light text-8" x-show="h.notify_url">Each workspace sends its own, signed.</div>
 									</td>
 									<td>
 										<div class="hstack gap-1 justify-end denma-signup-actions">
@@ -77,11 +77,11 @@
 				<section class="dialog-body vstack gap-3">
 					<label data-field>
 						Name
-						<input x-model="edit.name" x-ref="hookName" maxlength="200" required placeholder="Shambhala Database" data-testid="hub-hook-name" />
+						<input x-model="edit.name" x-ref="hookName" maxlength="200" required placeholder="membership platform" data-testid="hub-hook-name" />
 					</label>
 					<label class="hstack gap-2">
 						<input type="checkbox" x-model="edit.create_tags" data-testid="hub-hook-create-tags" />
-						A request may also give tags new to a center, adding them (at most 50 a day per center)
+						A request may also give tags new to a workspace, adding them (at most 50 a day per workspace)
 					</label>
 					<label data-field>
 						Used from (optional)

@@ -2,14 +2,14 @@
 title: Consent
 section: Consent and unsubscribes
 level: basics
-summary: What consent means for your center's e-mail, what your center records, and who can subscribe whom.
+summary: What consent means for your workspace's e-mail, what your workspace records, and who can subscribe whom.
 ---
 
-Canada's anti-spam law (CASL) lets a center e-mail people only with their consent. The person gives it, and the person can take it back. Your center has to be able to show when and how they gave it.
+Readers choose which letters to receive. Readership records when and how they signed up and lets them unsubscribe.
 
 The admin follows these rules for you. This page explains what you will run into.
 
-## What your center records
+## What your workspace records
 
 A contact's page keeps the dates and sources of their consent under [[ui globals.terms.attribs]]:
 
@@ -21,7 +21,7 @@ A contact's page keeps the dates and sources of their consent under [[ui globals
 | `consents` | One entry for each registration, when another system signs them up |
 | `resubscribed_at` | When they subscribed again after unsubscribing |
 
-You can read these, but you can't change them. Only your center sets them, and saving a contact leaves them as they were.
+You can read these, but you can't change them. Only your workspace sets them, and saving a contact leaves them as they were.
 
 ::: note
 An import can keep the consent dates in its file, if you tick the box that says so. See [importing consent and opt-outs](/docs/importing-consent-and-opt-outs).

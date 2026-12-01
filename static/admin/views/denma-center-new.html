@@ -7,7 +7,7 @@
 	<header class="page-header">
 		<div class="hstack gap-1">
 			<a href="{{ URI "/admin/centers" }}" class="back" aria-label="Back">{{ Icon "chevron-left" }}</a>
-			<h1 class="page-title">New center</h1>
+			<h1 class="page-title">New workspace</h1>
 		</div>
 	</header>
 
@@ -16,10 +16,10 @@
 			<div class="page-content content">
 				<section>
 					<fieldset class="card">
-						<legend>Center</legend>
+						<legend>Workspace</legend>
 						<label data-field>
 							Name
-							<input name="name" maxlength="200" required autofocus x-model="form.name" @input="onName" placeholder="Halifax Shambhala Centre" />
+							<input name="name" maxlength="200" required autofocus x-model="form.name" @input="onName" placeholder="Author or publication name" />
 						</label>
 						<label data-field>
 							Address
@@ -28,29 +28,29 @@
 						</label>
 						<label data-field>{{/* cmd/denma_address.go */}}
 							Postal address
-							<textarea name="postal_address" rows="3" maxlength="500" required x-model="form.postal_address" placeholder="1234 Main Street&#10;Halifax NS  B3H 1A1&#10;Canada" data-testid="postal-address"></textarea>
-							<small data-hint>Canada's anti-spam law (CASL) requires it in every campaign and automation e-mail.</small>
+							<textarea name="postal_address" rows="3" maxlength="500" x-model="form.postal_address" placeholder="Street address or PO box, city, and postal code" data-testid="postal-address"></textarea>
+							<small data-hint>Add this before sending to readers. You can send yourself a preview first.</small>
 						</label>
 						<label data-field>{{/* cmd/denma_footer.go */}}
 							Website
-							<input name="website" maxlength="200" required x-model="form.website" placeholder="example.org" data-testid="website" />
-							<small data-hint>In the footer of every campaign and automation e-mail.</small>
+							<input name="website" maxlength="200" x-model="form.website" placeholder="example.org" data-testid="website" />
+							<small data-hint>Optional. Shown in your email footer when supplied.</small>
 						</label>
 						<label data-field>
 							Contact e-mail
-							<input name="contact_email" type="email" maxlength="200" required x-model="form.contact_email" placeholder="programs@example.org" data-testid="contact-email" />
-							<small data-hint>In the same footer, for people to write to.</small>
+							<input name="contact_email" type="email" maxlength="200" x-model="form.contact_email" placeholder="hello@example.org" data-testid="contact-email" />
+							<small data-hint>Optional. The public contact address readers can write to.</small>
 						</label>
 						<label data-field>
 							Sender
-							<input name="from_email" maxlength="300" required x-model="form.from_email" placeholder='"Center name" &lt;name@example.org&gt;' />
-							<small data-hint>Its domain is added under Sending domains, with the DNS records the center has to add before it can send.</small>
+							<input name="from_email" maxlength="300" x-model="form.from_email" placeholder='"Author name" &lt;name@example.org&gt;' />
+							<small data-hint>Leave blank to use the platform’s sending domain. You can also enter a sender on a domain you own.</small>
 						</label>
 					</fieldset>
 
 					<fieldset class="card">
 						<legend>First admin</legend>
-						<p class="text-light text-8">They can manage the center's lists, contacts, campaigns, templates and users, but not its settings. They're e-mailed a link to set their password.</p>
+						<p class="text-light text-8">They can manage the workspace's lists, contacts, campaigns, templates and users, but not its settings. They're e-mailed a link to set their password.</p>
 						<label data-field>
 							Name
 							<input name="admin_name" maxlength="200" required x-model="form.admin_name" />
@@ -70,7 +70,7 @@
 
 			<footer class="page-footer hstack justify-end">
 				<button type="submit" data-variant="primary" :disabled="isLoading('centers')" data-testid="btn-create">
-					{{ Icon "plus" }} <span x-text="isLoading('centers') ? 'Creating…' : 'Create center'"></span>
+					{{ Icon "plus" }} <span x-text="isLoading('centers') ? 'Creating…' : 'Create workspace'"></span>
 				</button>
 			</footer>
 		</form>
@@ -108,15 +108,15 @@
 					<div class="vstack gap-2" data-testid="center-domain">
 						<p x-show="created.domain_can_send">Its sender's domain, <strong x-text="created.domain"></strong>, is verified in Amazon SES, so it can send now.</p>
 						<p x-show="!created.domain_can_send">
-							<strong>Next:</strong> it can't send until Amazon SES has verified its sender's domain, <strong x-text="created.domain"></strong>. Send its DNS records to whoever manages the center's DNS.
+							<strong>Next:</strong> it can't send until Amazon SES has verified its sender's domain, <strong x-text="created.domain"></strong>. Send its DNS records to whoever manages the workspace's DNS.
 						</p>
 						<p x-show="created.domain_warning" class="text-danger" x-text="created.domain_warning"></p>
 						<div><a :href="created.domain_url" class="button outline" data-testid="btn-domain">{{ Icon "mail" }} <span x-text="`${created.domain}'s DNS records`"></span></a></div>
 					</div>
 				</template>
 				<div class="hstack gap-2">
-					<a :href="`{{ URI "/admin/centers" }}/${created.slug}/open`" class="button" data-variant="primary">{{ Icon "arrow-up-right" }} Open the center</a>
-					<a href="{{ URI "/admin/centers" }}" class="button outline">All centers</a>
+					<a :href="`{{ URI "/admin/centers" }}/${created.slug}/open`" class="button" data-variant="primary">{{ Icon "arrow-up-right" }} Open the workspace</a>
+					<a href="{{ URI "/admin/centers" }}" class="button outline">All workspaces</a>
 				</div>
 			</article>
 		</div>

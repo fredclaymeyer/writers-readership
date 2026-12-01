@@ -51,11 +51,11 @@
 						<dd><meter min="0" max="100" value="{{ .ConnsPct }}" optimum="30" low="70" high="90" title="{{ .ConnsPct }}% of the connections Postgres allows"></meter></dd>
 					</div>
 					{{- end }}
-					<div class="hstack justify-between"><dt>App pools</dt><dd class="text-light">{{ .PoolOpen }} open, {{ .PoolInUse }} in use (hub + {{ sub .PoolApps 1 }} centers, up to {{ .PoolMaxEach }} each)</dd></div>
-					<div class="hstack justify-between"><dt>Centers' data</dt><dd class="text-light">{{ .CentersSize }}</dd></div>
+					<div class="hstack justify-between"><dt>App pools</dt><dd class="text-light">{{ .PoolOpen }} open, {{ .PoolInUse }} in use (hub + {{ sub .PoolApps 1 }} workspaces, up to {{ .PoolMaxEach }} each)</dd></div>
+					<div class="hstack justify-between"><dt>Workspaces' data</dt><dd class="text-light">{{ .CentersSize }}</dd></div>
 					{{- if .Largest }}
 					<div class="vstack gap-1">
-						<dt>Largest centers</dt>
+						<dt>Largest workspaces</dt>
 						<dd><ol class="denma-system-list">{{ range .Largest }}<li><span>{{ .Name }}</span><span class="text-light">{{ .Size }}</span></li>{{ end }}</ol></dd>
 					</div>
 					{{- end }}
@@ -71,7 +71,7 @@
 					<div class="hstack justify-between"><dt>Stored in</dt><dd class="text-light denma-break">S3, bucket {{ .Bucket }}</dd></div>
 					<p class="text-light text-8">Sizes aren't measured on S3; see the bucket's metrics in AWS.</p>
 					{{- else }}
-					<div class="hstack justify-between"><dt>All centers</dt><dd class="text-light">{{ .Size }}</dd></div>
+					<div class="hstack justify-between"><dt>All workspaces</dt><dd class="text-light">{{ .Size }}</dd></div>
 					{{- if .DiskTotal }}
 					<div class="vstack gap-1">
 						<dt class="hstack justify-between">Disk<span class="text-light">{{ .DiskUsed }} / {{ .DiskTotal }}, {{ .DiskFree }} free</span></dt>
@@ -80,7 +80,7 @@
 					{{- end }}
 					{{- if .Largest }}
 					<div class="vstack gap-1">
-						<dt>Largest centers</dt>
+						<dt>Largest workspaces</dt>
 						<dd><ol class="denma-system-list">{{ range .Largest }}<li><span>{{ .Name }}</span><span class="text-light">{{ .Size }}</span></li>{{ end }}</ol></dd>
 					</div>
 					{{- end }}
@@ -102,7 +102,7 @@
 						{{- else }}<a href="{{ DenmaSourceURL }}" target="_blank" rel="noopener">GitHub</a>{{ end }}</dd></div>
 					<div class="hstack justify-between"><dt>Go</dt><dd class="text-light">{{ $a.GoVersion }}</dd></div>
 					{{- with $h }}{{ with .Startup }}{{ if .Total }}
-					<div class="hstack justify-between"><dt>Centers at start</dt><dd class="text-light">{{ .Loaded }} of {{ .Total }} loaded in {{ .Took }}, {{ .Ago }}</dd></div>
+					<div class="hstack justify-between"><dt>Workspaces at start</dt><dd class="text-light">{{ .Loaded }} of {{ .Total }} loaded in {{ .Took }}, {{ .Ago }}</dd></div>
 					{{- end }}{{ end }}{{ end }}
 				</dl>
 			</article>
@@ -119,14 +119,14 @@
 				<dl class="vstack gap-4">
 					{{- range .Jobs }}
 					<div class="hstack justify-between"><dt>{{ .Name }}</dt><dd class="text-light">
-						{{- if .LastAgo }}Ran {{ .LastAgo }}; {{ .Recent }} of {{ .Of }} centers in the last 3 minutes{{ else }}Not run yet{{ end }}</dd></div>
+						{{- if .LastAgo }}Ran {{ .LastAgo }}; {{ .Recent }} of {{ .Of }} workspaces in the last 3 minutes{{ else }}Not run yet{{ end }}</dd></div>
 					{{- end }}
 					<div class="hstack justify-between"><dt>Bounces received</dt><dd class="text-light">
 						{{- if .BouncesSince }}{{ FormatNumber .BouncesSince }} since the start, the last {{ .BounceLastAgo }}{{ else }}None since the start{{ end }}</dd></div>
 					<div class="hstack justify-between"><dt>Latest bounce</dt><dd class="text-light">{{ or .BounceLatest "None recorded" }}</dd></div>
 					<div class="hstack justify-between"><dt>Shared blocklist</dt><dd class="text-light">{{ FormatNumber .Blocked }} addresses{{ with .BlockedLast }}, the last added {{ . }}{{ end }}</dd></div>
 				</dl>
-				<p class="text-light text-8 mt-4">Each center checks new contacts' e-mail domains and sends due automations every minute. Bounces arrive from the mail provider for all centers at the hub; if none have come in a long while, check its bounce notifications.</p>
+				<p class="text-light text-8 mt-4">Each workspace checks new contacts' e-mail domains and sends due automations every minute. Bounces arrive from the mail provider for all workspaces at the hub; if none have come in a long while, check its bounce notifications.</p>
 			</article>
 			<article class="card" x-data="denmaSharedUnblock">
 				<header class="mb-4"><h5 aria-level="2">{{ Icon "user-check" }} Take an address off the shared blocklist</h5></header>
@@ -134,7 +134,7 @@
 					<input type="email" x-model="email" required aria-label="E-mail address" placeholder="name@example.org" data-testid="shared-unblock-email" />
 					<button type="submit" data-testid="shared-unblock">Take off</button>
 				</form>
-				<p class="text-light text-8 mt-4">Centers that blocklisted it keep it so until their admins enable it.</p>
+				<p class="text-light text-8 mt-4">Workspaces that blocklisted it keep it so until their admins enable it.</p>
 			</article>
 			{{- end }}
 		</div>

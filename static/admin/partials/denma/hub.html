@@ -2,11 +2,11 @@
 {{ define "denma-hub" }}
 <section class="dashboard denma-hub denma-dash" x-data="denmaHub" x-cloak>
 	<header class="page-header">
-		<h1 class="page-title" x-text="selected ? selected.name : 'All centers'">All centers</h1>
+		<h1 class="page-title" x-text="selected ? selected.name : 'All workspaces'">All workspaces</h1>
 	</header>
 	{{ template "denma-updates-notice" . }}
 	<p class="denma-hub-alert" x-show="problems.text" data-testid="hub-problems">
-		{{ Icon "alert-triangle" }} <span x-text="problems.text"></span> <a :href="problems.url">See them on Centers</a>
+		{{ Icon "alert-triangle" }} <span x-text="problems.text"></span> <a :href="problems.url">See them on Workspaces</a>
 	</p>
 
 	<div class="vstack gap-6">
@@ -40,7 +40,7 @@
 			<div class="denma-stat-grid denma-cols-6" :class="{ 'is-busy': busy }">
 				{{ template "denma-stat-cells" "bounce" }}
 			</div>
-			<p class="denma-stat-note">All centers send through the same mail servers. Amazon SES judges bounce and complaint rates across all of them together.
+			<p class="denma-stat-note">All workspaces send through the same mail servers. Amazon SES judges bounce and complaint rates across all of them together.
 				<span :class="{ 'denma-ses-alert': sesAlert }" x-text="sesNote" data-testid="hub-ses"></span></p>
 		</article>
 	</div>

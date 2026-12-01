@@ -276,7 +276,7 @@ func (a *App) ViewDenmaCenters(c echo.Context) error {
 	if _, err := a.hub(c); err != nil {
 		return err
 	}
-	return c.Render(http.StatusOK, "admin-denma-centers", newAdminView(c, "Centers", "", "denma.centers"))
+	return c.Render(http.StatusOK, "admin-denma-centers", newAdminView(c, "Workspaces", "", "denma.centers"))
 }
 
 type denmaNewCenterView struct {
@@ -292,7 +292,7 @@ func (a *App) ViewDenmaNewCenter(c echo.Context) error {
 	}
 	base := d.current()
 	return c.Render(http.StatusOK, "admin-denma-center-new", denmaNewCenterView{
-		adminView: newAdminView(c, "New center", "", "denma.centers"),
+		adminView: newAdminView(c, "New workspace", "", "denma.centers"),
 		CenterURL: strings.TrimSuffix(base.urlCfg.RootURL, "/") + denmaCenterPath,
 	})
 }
@@ -305,7 +305,7 @@ func (a *App) DenmaOpenCenter(c echo.Context) error {
 	}
 	ctr := d.get(c.Param("slug"))
 	if ctr == nil {
-		return echo.NewHTTPError(http.StatusNotFound, "center not found or not running")
+		return echo.NewHTTPError(http.StatusNotFound, "workspace not found or not running")
 	}
 
 	userID, err := d.superadminIn(ctr, auth.GetUser(c))
@@ -410,7 +410,7 @@ func (a *App) DenmaCreateCenter(c echo.Context) error {
 
 	switch {
 	case !strHasLen(req.Name, 1, 200):
-		return echo.NewHTTPError(http.StatusBadRequest, "Enter the center's name.")
+		return echo.NewHTTPError(http.StatusBadRequest, "Enter the workspace's name.")
 	case !reDenmaSlug.MatchString(req.Slug) || len(req.Slug) > 50:
 		return echo.NewHTTPError(http.StatusBadRequest, "The address can have lowercase letters, digits and single hyphens.")
 	case !strHasLen(req.AdminUsername, 3, 200) || !reUsername.MatchString(req.AdminUsername) || strings.Contains(req.AdminUsername, "@"):
@@ -426,6 +426,13 @@ func (a *App) DenmaCreateCenter(c echo.Context) error {
 	}
 	if req.ContactEmail, err = denmaCheckContactEmailInput(req.ContactEmail); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
+	}
+	if req.FromEmail == "" {
+		domain := denmaSenderDomain(a.cfg.FromEmail)
+		if !reDenmaDomain.MatchString(domain) {
+			return echo.NewHTTPError(http.StatusBadRequest, "Set the platform sender in Settings or enter a verified sender for this workspace.")
+		}
+		req.FromEmail = (&mail.Address{Name: req.Name, Address: "author-" + req.Slug + "@" + domain}).String()
 	}
 	if _, err := mail.ParseAddress(req.FromEmail); err != nil || len(req.FromEmail) > 300 {
 		return echo.NewHTTPError(http.StatusBadRequest, `Enter the center's sender, as name@example.org or "Name" <name@example.org>.`)
@@ -454,7 +461,7 @@ func (a *App) DenmaCreateCenter(c echo.Context) error {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 	if ctr == nil {
-		return echo.NewHTTPError(http.StatusConflict, fmt.Sprintf("There's already a center at /c/%s/.", req.Slug))
+		return echo.NewHTTPError(http.StatusConflict, fmt.Sprintf("There's already a workspace at /c/%s/.", req.Slug))
 	}
 	ctr.initial = map[string]any{
 		"app.from_email":       req.FromEmail,
@@ -462,19 +469,20 @@ func (a *App) DenmaCreateCenter(c echo.Context) error {
 		"denma.postal_address": req.PostalAddress,
 		"denma.website":        req.Website,
 		"denma.contact_email":  req.ContactEmail,
+		"denma.reply_to":       adminEmail,
 	}
 
 	lo.Printf("denma: creating center %s (%s)", ctr.Slug, ctr.Name)
 	if err := d.load(ctr); err != nil {
 		d.setFailed(ctr.Slug, err)
-		return echo.NewHTTPError(http.StatusInternalServerError, fmt.Sprintf("The center was registered but didn't start: %v", err))
+		return echo.NewHTTPError(http.StatusInternalServerError, fmt.Sprintf("The workspace was registered but didn't start: %v", err))
 	}
 	d.set(ctr)
 
 	// Its admin: a person (cmd/denma_people.go), new or not.
 	var roleID int
 	if err := ctr.app.db.Get(&roleID, `SELECT id FROM roles WHERE name = $1 AND type = 'user'`, denmaCenterAdminRole); err != nil {
-		return echo.NewHTTPError(http.StatusInternalServerError, fmt.Sprintf("The center was created, but not its admin: finding the %s role: %v", denmaCenterAdminRole, err))
+		return echo.NewHTTPError(http.StatusInternalServerError, fmt.Sprintf("The workspace was created, but not its admin: finding the %s role: %v", denmaCenterAdminRole, err))
 	}
 	_, inv, err := d.addMember(ctr, auth.User{
 		Username:   req.AdminUsername,
@@ -484,7 +492,7 @@ func (a *App) DenmaCreateCenter(c echo.Context) error {
 		Status:     auth.UserStatusEnabled,
 	})
 	if err != nil {
-		return echo.NewHTTPError(http.StatusInternalServerError, fmt.Sprintf("The center was created, but not its admin: %v", err))
+		return echo.NewHTTPError(http.StatusInternalServerError, fmt.Sprintf("The workspace was created, but not its admin: %v", err))
 	}
 
 	// The sender's domain, for the center: set up in SES, if it isn't.
@@ -543,7 +551,7 @@ func (a *App) DenmaSetCenterStatus(c echo.Context) error {
 		return echo.NewHTTPError(http.StatusBadRequest, "status must be enabled or disabled")
 	}
 	if errors.Is(err, sql.ErrNoRows) {
-		return echo.NewHTTPError(http.StatusNotFound, "center not found")
+		return echo.NewHTTPError(http.StatusNotFound, "workspace not found")
 	}
 	if err != nil {
 		return denmaInternal(err)
@@ -604,13 +612,6 @@ func denmaTplFuncs(funcs template.FuncMap, u *UrlConfig) {
 	// DenmaMessageDays is how long a subscriber's e-mails are recorded (cmd/denma_messages.go).
 	funcs["DenmaMessageDays"] = func() int {
 		return denmaMessageDays
-	}
-	// DenmaNoContact reports whether the page's center lacks its postal address, website or contact.
-	funcs["DenmaNoContact"] = func() bool {
-		if denmaHub == nil || u.RootPath == denmaHub.current().urlCfg.RootPath {
-			return false
-		}
-		return !denmaContactOf(path.Base(u.RootPath)).complete()
 	}
 	// DenmaContact is the page's center's details, for the template editor.
 	funcs["DenmaContact"] = func() denmaContact {

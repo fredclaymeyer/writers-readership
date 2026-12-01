@@ -17,7 +17,7 @@ A list is a group of contacts you e-mail together. A contact can be on several l
 4. Choose its [[ui lists.type]] and [[ui lists.optin]], described below.
 5. Choose [[ui globals.buttons.save]].
 
-Making a list needs permission to manage all lists. Changing one needs permission to manage that list, which your center's admins give under [[go /admin/users/roles/lists Users → List roles]]. See [roles](/docs/roles).
+Making a list needs permission to manage all lists. Changing one needs permission to manage that list, which your workspace's admins give under [[go /admin/users/roles/lists Users → List roles]]. See [roles](/docs/roles).
 
 ::: note
 Lists have no tags. Tags belong to contacts: see [tags](/docs/tags).

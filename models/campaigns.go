@@ -53,6 +53,8 @@ type CampaignMedia struct {
 
 // Campaign represents an e-mail campaign.
 type Campaign struct {
+	// Set by the authenticated self-preview handler only, never stored or bound from a request.
+	PrivatePreviewTo string `db:"-" json:"-" form:"-" query:"-"`
 	Base
 	CampaignMeta
 

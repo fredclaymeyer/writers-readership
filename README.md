@@ -1,4 +1,8 @@
-> **This is Listmonk Shambhala, a fork.** It runs many Shambhala centers in one process, each in its own schema, on the `ddl` branch. Its own code is in `denma_*` files. What follows is upstream listmonk's and doesn't describe the fork.
+# Readership
+
+Readership runs a separate mailing workspace for each writer or publication. A writer can draft a letter and send a private preview to their account email. Sending to readers requires a mailing address and a working unsubscribe link. A public website and contact email are optional. A workspace can send from the configured platform domain or a separately verified custom sender.
+
+This AGPL fork builds on [LungtaSender](https://github.com/DorjeDenmaLing/LungtaSender) and [listmonk](https://github.com/knadh/listmonk). The existing workspace URLs, database schemas, and template tags continue to work. The upstream listmonk overview follows.
 
 <a href="https://zerodha.tech"><img src="https://zerodha.tech/static/images/github-badge.svg" align="right" /></a>
 

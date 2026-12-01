@@ -45,7 +45,7 @@
 						<span>{{ .L.Ts "templates.placeholderHelp" "placeholder" "{{ template \"content\" . }}" }}</span>
 					</template>
 					<template x-if="form.type === 'design'">{{/* denma: cmd/denma_design.go */}}
-						<span>Each e-mail's or page's own text goes where the HTML block says "(Page content will appear here)"; keep that block. The center's design frames its automatic e-mails and public pages.</span>
+						<span>Each e-mail's or page's own text goes where the HTML block says "(Page content will appear here)"; keep that block. The workspace's design frames its automatic e-mails and public pages.</span>
 					</template>
 					<a href="{{ URI "/docs/templates" }}">{{/* denma: our docs */}}{{ Icon "link-2" }} {{ .L.T "globals.buttons.learnMore" }}</a>
 				</p>

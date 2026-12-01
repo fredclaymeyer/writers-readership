@@ -862,7 +862,7 @@ func denmaParseSenders(dom string, r denmaSenderRule) (denmaSenderRule, error) {
 		}
 	}
 	if len(out) > 100 {
-		return r, errors.New("A center can have at most 100 addresses at a domain.")
+		return r, errors.New("A workspace can have at most 100 addresses at a domain.")
 	}
 	sort.Strings(out)
 	return denmaSenderRule{Senders: out}, nil
@@ -1148,18 +1148,18 @@ type denmaDomainCenter struct {
 
 // denmaDomainRow is a domain on the pages.
 type denmaDomainRow struct {
-	Domain    string             `json:"domain"`
-	MailFrom  string             `json:"mail_from"`
-	State     denmaDomainState   `json:"state"`
-	Label     string             `json:"label"`
-	Badge     string             `json:"badge"`
-	CheckedAt *time.Time         `json:"checked_at"`
-	CreatedAt time.Time          `json:"created_at"`
-	Centers   []denmaDomainCenter `json:"centers"`   // it's for
-	Senders   []denmaOtherCenter `json:"senders"`    // whose sender is on it
-	Hub       bool               `json:"hub"`        // the hub's sender is on it
-	GmailRate *float64           `json:"gmail_rate"` // its latest day's Gmail spam rate (cmd/denma_provider_stats.go)
-	GmailDay  *string            `json:"gmail_day"`
+	Domain    string              `json:"domain"`
+	MailFrom  string              `json:"mail_from"`
+	State     denmaDomainState    `json:"state"`
+	Label     string              `json:"label"`
+	Badge     string              `json:"badge"`
+	CheckedAt *time.Time          `json:"checked_at"`
+	CreatedAt time.Time           `json:"created_at"`
+	Centers   []denmaDomainCenter `json:"centers"`    // it's for
+	Senders   []denmaOtherCenter  `json:"senders"`    // whose sender is on it
+	Hub       bool                `json:"hub"`        // the hub's sender is on it
+	GmailRate *float64            `json:"gmail_rate"` // its latest day's Gmail spam rate (cmd/denma_provider_stats.go)
+	GmailDay  *string             `json:"gmail_day"`
 }
 
 // domainRows reads the domains (or one).
@@ -1520,7 +1520,7 @@ func (a *App) DenmaAddDomainCenter(c echo.Context) error {
 		return denmaInternal(err)
 	}
 	if id == 0 || on {
-		return echo.NewHTTPError(http.StatusBadRequest, "That center is already on it, or isn't a center.")
+		return echo.NewHTTPError(http.StatusBadRequest, "That workspace is already on it, or isn't a center.")
 	}
 	if err := d.linkCenter(dom, id, rule); err != nil {
 		return denmaInternal(err)
@@ -1556,7 +1556,7 @@ func (a *App) DenmaSetDomainSenders(c echo.Context) error {
 		return denmaInternal(err)
 	}
 	if !on {
-		return echo.NewHTTPError(http.StatusNotFound, "That center isn't on this domain.")
+		return echo.NewHTTPError(http.StatusNotFound, "That workspace isn't on this domain.")
 	}
 	senders, err := d.centerSenders()
 	if err != nil {
@@ -1728,16 +1728,16 @@ func denmaSenderAllowed(from string, doms []denmaCenterDomain) error {
 			return nil
 		}
 		if len(d.Senders) == 0 {
-			return fmt.Errorf("This center has no addresses at %s yet. A superadmin gives them on the hub's Sending domains page.", dom)
+			return fmt.Errorf("This workspace has no addresses at %s yet. A superadmin gives them on the hub's Sending domains page.", dom)
 		}
-		return fmt.Errorf("At %s, this center sends only as %s, and %s isn't one of them. A superadmin gives addresses on the hub's Sending domains page.",
+		return fmt.Errorf("At %s, this workspace sends only as %s, and %s isn't one of them. A superadmin gives addresses on the hub's Sending domains page.",
 			dom, strings.Join(d.Senders, ", "), denmaSenderAddress(from))
 	}
 	have := "This center has no sending domains yet."
 	if len(names) > 0 {
 		have = "This center can send from " + strings.Join(names, ", ") + "."
 	}
-	return fmt.Errorf("The sender has to be at one of the center's domains, which Amazon SES has to verify, and %s isn't one. %s A superadmin adds domains for centers on the hub's Sending domains page.", dom, have)
+	return fmt.Errorf("The sender has to be at one of the workspace's domains, which Amazon SES has to verify, and %s isn't one. %s A superadmin adds domains for workspaces on the hub's Sending domains page.", dom, have)
 }
 
 // denmaCheckSenderReady refuses to send from a domain SES has said isn't verified (campaign start, test).

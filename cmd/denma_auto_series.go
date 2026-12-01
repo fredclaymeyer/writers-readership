@@ -114,7 +114,7 @@ func (d denmaAutomation) stepEmail(n int) (int, string, bool) {
 }
 
 // validateAutoSteps checks and tidies a saved or tested automation's follow-ups.
-func (a *App) validateAutoSteps(f *denmaAutoForm) error {
+func (a *App) validateAutoSteps(f *denmaAutoForm, checkBody func([]byte) error) error {
 	bad := func(msg string) error { return echo.NewHTTPError(http.StatusBadRequest, msg) }
 	if !f.SendEmail {
 		f.Steps = nil
@@ -144,7 +144,7 @@ func (a *App) validateAutoSteps(f *denmaAutoForm) error {
 		if err := a.denmaCheckLinks(tpl.Body); err != nil { // cmd/denma_footer.go
 			return bad(fmt.Sprintf("E-mail %d: %v", n, err))
 		}
-		if err := a.denmaCheckMessage(msg.Body); err != nil {
+		if err := checkBody(msg.Body); err != nil {
 			return bad(fmt.Sprintf("E-mail %d: %v", n, err))
 		}
 	}

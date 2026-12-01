@@ -10,7 +10,7 @@ covers: campaigns.templates
 
 A template is the look a campaign starts from: your logo, colors and fonts, and the footer every e-mail must have. A visual campaign starts from a visual template. In an HTML template, the campaign's own text goes where `{{ template "content" . }}` is.
 
-[[go /admin/templates Campaigns → Templates]] lists your center's templates. Seeing them needs the permission above; changing them needs `templates:manage`.
+[[go /admin/templates Campaigns → Templates]] lists your workspace's templates. Seeing them needs the permission above; changing them needs `templates:manage`.
 
 ## The kinds of template
 
@@ -38,13 +38,13 @@ Saving keeps you in the editor. If you leave with changes you haven't saved, the
 
 ## The footer
 
-Every campaign and automation e-mail has to carry your center's footer: an unsubscribe link, a "view in browser" link, and your postal address, website and contact e-mail. A campaign or visual template that lacks any of them isn't saved, and the message names what's missing.
+Every campaign and automation e-mail has to carry your workspace's footer: an unsubscribe link, a "view in browser" link, and your postal address, website and contact e-mail. A campaign or visual template that lacks any of them isn't saved, and the message names what's missing.
 
 Under the editor, a folded list called **Template tags** shows every tag the template can use. Click one to copy it. The required ones are marked as you edit, and the title counts how many are missing. `{{ CenterFooter }}` writes the two links at once. [The footer](/docs/the-footer) has the details.
 
 ## Images
 
-In a visual template, an image block can take a file from [[go /admin/campaigns/media Media]], where your center's uploads are kept. See [images and files](/docs/images-and-files).
+In a visual template, an image block can take a file from [[go /admin/campaigns/media Media]], where your workspace's uploads are kept. See [images and files](/docs/images-and-files).
 
 ## Previewing
 
@@ -65,6 +65,6 @@ A default template can't be deleted. Choose another default first.
 
 ## Deleting
 
-Choose [[ui globals.buttons.delete]] in a template's menu. The defaults and the center's design can't be deleted.
+Choose [[ui globals.buttons.delete]] in a template's menu. The defaults and the workspace's design can't be deleted.
 
 [Edit history](/docs/edit-history) keeps each save of a template, and lets you go back to one.

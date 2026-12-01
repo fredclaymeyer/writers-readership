@@ -2,12 +2,12 @@
 title: Opt-in e-mails
 section: Consent and unsubscribes
 level: advanced
-summary: When your center e-mails someone to confirm their subscription, and why it only does so when they asked.
+summary: When your workspace e-mails someone to confirm their subscription, and why it only does so when they asked.
 ---
 
-An opt-in e-mail asks someone to confirm that they want your e-mails. Its link confirms their subscription to your double opt-in lists, and your center records when.
+An opt-in e-mail asks someone to confirm that they want your e-mails. Its link confirms their subscription to your double opt-in lists, and your workspace records when.
 
-An e-mail asking for consent is itself an e-mail the person must want. So your center sends one only to someone who asked.
+An e-mail asking for consent is itself an e-mail the person must want. So your workspace sends one only to someone who asked.
 
 ## When one is sent
 
@@ -25,9 +25,9 @@ The link works for [[limit resubscribe_days]] days. Until they use it, they get 
 
 ## Limits
 
-- One address gets at most [[limit optin_per_day]] of these e-mails a day, from all centers together. Re-subscription e-mails count too. Past that, no more go that day, and the sign-up's answer stays the same.
-- Your center's admins can send at most [[limit admin_optin_per_day]] a day in all. Past that, the button is refused until the next day, and your center's admins and the hub's superadmins are told.
-- Your center's website forms send at most [[limit form_consent_per_day]] a day together, and the other systems that sign people up for it another [[limit server_consent_per_day]].
+- One address gets at most [[limit optin_per_day]] of these e-mails a day, from all workspaces together. Re-subscription e-mails count too. Past that, no more go that day, and the sign-up's answer stays the same.
+- Your workspace's admins can send at most [[limit admin_optin_per_day]] a day in all. Past that, the button is refused until the next day, and your workspace's admins and the hub's superadmins are told.
+- Your workspace's website forms send at most [[limit form_consent_per_day]] a day together, and the other systems that sign people up for it another [[limit server_consent_per_day]].
 
 ::: note
 Before an opt-in e-mail goes, the address's domain is checked. If it definitely can't receive mail, the contact is blocklisted and nothing is sent. Common providers, such as Gmail and Outlook, aren't looked up.
@@ -35,4 +35,4 @@ Before an opt-in e-mail goes, the address's domain is checked. If it definitely 
 
 ## What they see
 
-The e-mail and the page its link opens have your [center's design](/docs/the-center-design). Confirming subscribes them to the double opt-in lists they hadn't confirmed. Their contact then records when, under `consent_confirmed_at`. See [consent](/docs/consent).
+The e-mail and the page its link opens have your [workspace's design](/docs/the-center-design). Confirming subscribes them to the double opt-in lists they hadn't confirmed. Their contact then records when, under `consent_confirmed_at`. See [consent](/docs/consent).

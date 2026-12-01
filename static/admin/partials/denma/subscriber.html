@@ -4,7 +4,7 @@
 	{{- with $d.DenmaNoConsent }}
 	<div class="page-content content" data-testid="no-consent">
 		<p class="denma-note" role="note">{{ Icon "info" }}
-			<span><strong>Added by the API</strong> on {{ .CreatedAt.Format "2 January 2006" }}, for an e-mail another system sent, with <strong>no consent</strong> to the center's mail.
+			<span><strong>Added by the API</strong> on {{ .CreatedAt.Format "2 January 2006" }}, for an e-mail another system sent, with <strong>no consent</strong> to the workspace's mail.
 			They can join lists only by signing up themselves{{ if .SignupAt }} (they signed up on {{ .SignupAt.Format "2 January 2006" }}, and are subscribed once they confirm){{ end }}: adding them to a list does nothing.</span>
 		</p>
 	</div>
@@ -14,7 +14,7 @@
 		<p class="denma-note" role="note">{{ Icon "info" }}
 			<span>
 			{{- if eq .Kind "complained" }}
-				<strong>Marked one of the center's e-mails as spam</strong>{{ if not .Before }} on {{ .CreatedAt.Format "2 January 2006" }}{{ end }}, so they can't be subscribed again, by anyone.
+				<strong>Marked one of the workspace's e-mails as spam</strong>{{ if not .Before }} on {{ .CreatedAt.Format "2 January 2006" }}{{ end }}, so they can't be subscribed again, by anyone.
 			{{- else }}
 				{{- if .Before }}
 				<strong>Blocklisted before unsubscribes were recorded</strong>, so taken as having unsubscribed.

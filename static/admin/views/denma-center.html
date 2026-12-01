@@ -21,7 +21,7 @@
 
 	<div class="page-content content vstack gap-6">
 		<fieldset class="card">
-			<legend>Center</legend>
+			<legend>Workspace</legend>
 			<label data-field>
 				Name
 				<input name="site_name" maxlength="200" required x-model="form.site_name" />
@@ -30,23 +30,23 @@
 			{{/* cmd/denma_address.go */}}
 			<label data-field data-testid="center-postal-address">
 				Postal address
-				<textarea name="postal_address" rows="3" maxlength="500" required x-model="form.postal_address" placeholder="1234 Main Street&#10;Halifax NS  B3H 1A1&#10;Canada" data-testid="postal-address"></textarea>
-				<small data-hint>Canada's anti-spam law (CASL) requires it in every campaign and automation e-mail.</small>
+				<textarea name="postal_address" rows="3" maxlength="500" x-model="form.postal_address" placeholder="Street address or PO box, city, and postal code" data-testid="postal-address"></textarea>
+				<small data-hint>Add this before sending to readers. You can send yourself a preview first.</small>
 			</label>
 			{{/* cmd/denma_footer.go */}}
 			<label data-field>
 				Website
-				<input name="website" maxlength="200" required x-model="form.website" placeholder="example.org" data-testid="website" />
-				<small data-hint>In the footer of every campaign and automation e-mail.</small>
+				<input name="website" maxlength="200" x-model="form.website" placeholder="example.org" data-testid="website" />
+				<small data-hint>Optional. Shown in your email footer when supplied.</small>
 			</label>
 			<label data-field>
 				Contact e-mail
-				<input name="contact_email" type="email" maxlength="200" required x-model="form.contact_email" placeholder="programs@example.org" data-testid="contact-email" />
-				<small data-hint>In the same footer, for people to write to.</small>
+				<input name="contact_email" type="email" maxlength="200" x-model="form.contact_email" placeholder="hello@example.org" data-testid="contact-email" />
+				<small data-hint>Optional. The public contact address readers can write to.</small>
 			</label>
 			<div data-field data-testid="center-footer">
 				<span class="denma-static-label">E-mail footer</span>
-				<small data-hint>Every campaign and automation e-mail needs an unsubscribe link, a view-in-browser link and the three details above. The center's templates have them.</small>
+				<small data-hint>Letters to readers include your mailing address, an unsubscribe link, and a link to read online.</small>
 				{{- with $d.FooterTemplates }}
 				<small class="text-danger" data-testid="footer-templates">Campaigns using these templates can't be sent until they have them: {{ range $i, $t := . }}{{ if $i }}; {{ end }}{{ $t.Name }} ({{ $t.Missing }}){{ end }}.</small>
 				{{- end }}
@@ -57,14 +57,14 @@
 						<dt><code>{{ "{{ CenterAddress }}" }}</code></dt><dd>The postal address</dd>
 						<dt><code>{{ "{{ CenterWebsite }}" }}</code></dt><dd>The website</dd>
 						<dt><code>{{ "{{ CenterEmail }}" }}</code></dt><dd>The contact e-mail</dd>
-						<dt><code>{{ "{{ CenterName }}" }}</code></dt><dd>The center's name</dd>
+						<dt><code>{{ "{{ CenterName }}" }}</code></dt><dd>The workspace's name</dd>
 					</dl>
 				</details>
 			</div>
 			<div data-field>
 				<span class="denma-static-label">Web address</span>
 				<span class="denma-static" data-testid="center-address">{{ $d.Address }}</span>
-				<small data-hint>Of its public pages. Set when the center was created.</small>
+				<small data-hint>Of its public pages. Set when the workspace was created.</small>
 			</div>
 			<div data-field>
 				<label for="center-lang">Language</label>
@@ -106,7 +106,7 @@
 			<legend>E-mail</legend>
 			<label data-field>
 				Sender
-				<input name="from_email" maxlength="300" required x-model="form.from_email" placeholder='"Center name" &lt;name@example.org&gt;' />
+				<input name="from_email" maxlength="300" required x-model="form.from_email" placeholder='"Author name" &lt;name@example.org&gt;' />
 				<small data-hint>The From of automatic e-mails, and of campaigns that don't set their own.{{ if $d.DomainsOn }} It must be one of the addresses below.{{ end }}</small>
 			</label>
 			<label data-field>{{/* cmd/denma_reply_to.go */}}
@@ -169,7 +169,7 @@
 		{{/* The design for e-mails and pages (cmd/denma_design.go). */}}
 		<fieldset class="card" data-testid="center-design">
 			<legend>Design</legend>
-			<p>The look of the center's automatic e-mails (confirmations, invites, password resets) and public pages (unsubscribe, opt-in).</p>
+			<p>The look of the workspace's automatic e-mails (confirmations, invites, password resets) and public pages (unsubscribe, opt-in).</p>
 			{{- if $d.Design }}
 			<p><a href="{{ URI "/admin/templates" }}/{{ $d.Design }}" data-testid="design-link">Edit the design</a></p>
 			{{- end }}

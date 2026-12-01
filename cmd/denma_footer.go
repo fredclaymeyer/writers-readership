@@ -32,10 +32,10 @@ type denmaContact struct {
 
 // complete reports whether the center has all its details.
 func (c denmaContact) complete() bool {
-	return c.Address != "" && c.Website != "" && c.Email != ""
+	return strings.TrimSpace(c.Address) != ""
 }
 
-var errDenmaNoContact = errors.New("Enter the center's postal address, website and contact e-mail on Config → General first. Every campaign and automation e-mail shows them (Canada's anti-spam law, CASL, requires the address and a way to get in touch), so none is sent without them.")
+var errDenmaNoContact = errors.New("Add a mailing address under Config → General before sending to readers.")
 
 // denmaContacts holds each center's details by slug.
 var denmaContacts sync.Map // slug -> *atomic.Pointer[denmaContact]
@@ -112,7 +112,7 @@ func denmaWebsiteText(u string) string {
 func denmaCheckWebsiteInput(s string) (string, error) {
 	s = strings.TrimSpace(s)
 	if s == "" {
-		return "", errors.New("Enter the center's website: every campaign and automation e-mail shows it, as a way to get in touch.")
+		return "", nil
 	}
 	if !strings.Contains(s, "://") {
 		s = "https://" + s
@@ -120,7 +120,7 @@ func denmaCheckWebsiteInput(s string) (string, error) {
 	u, err := url.Parse(s)
 	if err != nil || len(s) > 200 || (u.Scheme != "https" && u.Scheme != "http") || u.User != nil ||
 		!strings.Contains(u.Hostname(), ".") || u.RawQuery != "" || u.Fragment != "" {
-		return "", errors.New("Enter the center's website as example.org or https://example.org/.")
+		return "", errors.New("Enter the workspace's website as example.org or https://example.org/.")
 	}
 	return u.String(), nil
 }
@@ -129,11 +129,11 @@ func denmaCheckWebsiteInput(s string) (string, error) {
 func denmaCheckContactEmailInput(s string) (string, error) {
 	s = strings.TrimSpace(s)
 	if s == "" {
-		return "", errors.New("Enter the center's contact e-mail: every campaign and automation e-mail shows it, as a way to get in touch.")
+		return "", nil
 	}
 	a, err := mail.ParseAddress(s)
 	if err != nil || a.Address != s || len(s) > 200 {
-		return "", errors.New("Enter the center's contact e-mail as name@example.org.")
+		return "", errors.New("Enter the workspace's contact e-mail as name@example.org.")
 	}
 	return s, nil
 }
@@ -178,10 +178,10 @@ func denmaDetailsMissing(body string, isHTML bool, c denmaContact) []string {
 	if want := denmaPlainWords(c.Address, false); want == "" || !strings.Contains(words, want) {
 		miss = append(miss, denmaPartAddress)
 	}
-	if !denmaHasWord(words, denmaSiteWord(denmaWebsiteText(c.Website))) {
+	if c.Website != "" && !denmaHasWord(words, denmaSiteWord(denmaWebsiteText(c.Website))) {
 		miss = append(miss, denmaPartWebsite)
 	}
-	if !denmaHasWord(words, denmaSiteWord(c.Email)) {
+	if c.Email != "" && !denmaHasWord(words, denmaSiteWord(c.Email)) {
 		miss = append(miss, denmaPartEmail)
 	}
 	return miss
@@ -351,6 +351,9 @@ func denmaDetailsMissingSince(body string, cur denmaContact, prevs []denmaContac
 	for _, part := range denmaDetailsMissing(body, true, cur) {
 		shown := false
 		for _, p := range prevs {
+			if (part == denmaPartWebsite && p.Website == "") || (part == denmaPartEmail && p.Email == "") {
+				continue
+			}
 			if !denmaHas(denmaDetailsMissing(body, true, p), part) {
 				shown = true
 				break
@@ -386,6 +389,9 @@ func (a *App) denmaCheckLinks(src string) error {
 func (a *App) denmaCheckSample(camp *models.Campaign, msg []byte) error {
 	if err := a.denmaCheckLinks(denmaCampaignSource(camp)); err != nil {
 		return denmaBadRequest(err)
+	}
+	if camp.PrivatePreviewTo != "" {
+		return a.denmaCheckImages(msg)
 	}
 	return a.denmaCheckCampaignMessage(camp, msg) // cmd/denma_from_contact.go
 }

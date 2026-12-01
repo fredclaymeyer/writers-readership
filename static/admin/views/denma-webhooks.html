@@ -27,7 +27,7 @@
 	<div class="page-content content vstack gap-6">
 		<fieldset class="card vstack gap-4">
 			<legend>Sign-up webhooks</legend>
-			<p class="text-light text-8">How websites and other systems sign people up. A <strong>Form webhook</strong> is for a form on the center's website: people confirm by e-mail before they're subscribed. A <strong>Server webhook</strong> is for a system that already has their consent, such as a registration form's newsletter box; only superadmins make them. A <strong>shared</strong> one is for a system that serves many centers: it works here once you turn it on and choose its lists.</p>
+			<p class="text-light text-8">How websites and other systems sign people up. A <strong>Form webhook</strong> is for a form on the workspace's website: people confirm by e-mail before they're subscribed. A <strong>Server webhook</strong> is for a system that already has their consent, such as a registration form's newsletter box; only superadmins make them. A <strong>shared</strong> one is for a system that serves many centers: it works here once you turn it on and choose its lists.</p>
 
 			<template x-if="!hooks.length">
 				<p class="text-light" data-testid="no-hooks">No webhooks yet.</p>
@@ -100,7 +100,7 @@
 		<template x-if="shared.length">
 			<fieldset class="card vstack gap-3" data-testid="shared-hooks">
 				<legend>Shared webhooks you can turn on</legend>
-				<p class="text-light text-8">Made by superadmins for a system that signs people up at many centers and vouches for their consent. Turning one on lets it subscribe people to the lists you choose.</p>
+				<p class="text-light text-8">Made by superadmins for a system that signs people up at many workspaces and vouches for their consent. Turning one on lets it subscribe people to the lists you choose.</p>
 				<template x-for="s in shared" :key="s.id">
 					<div class="hstack gap-3 justify-between" data-testid="shared-hook-row" :data-id="s.id">
 						<div>
@@ -125,7 +125,7 @@
 					<li><code>attribs.&lt;name&gt;</code>: anything else to keep, such as <code>attribs.city</code> (optional).</li>
 					<li><code>tags</code>: tags to give, separated by commas (optional).</li>
 				</ul>
-				<p><strong>Turn on the form's spam protection</strong> (a Turnstile or reCAPTCHA field): otherwise bots can make the center e-mail strangers.</p>
+				<p><strong>Turn on the form's spam protection</strong> (a Turnstile or reCAPTCHA field): otherwise bots can make the workspace e-mail strangers.</p>
 				<details>
 					<summary>Any other form</summary>
 					<p>Anything that can post JSON or a form with the same fields works. A plain HTML form shows the "check your e-mail" page:</p>
@@ -153,7 +153,7 @@
 				<section class="dialog-body vstack gap-3">
 					<label data-field>
 						Name
-						<input x-model="edit.name" x-ref="hookName" maxlength="200" required :readonly="!!edit.shared" :placeholder="edit.kind === 'server' ? 'Retreat Guru registrations' : 'Newsletter form on our website'" data-testid="hook-name" />
+						<input x-model="edit.name" x-ref="hookName" maxlength="200" required :readonly="!!edit.shared" :placeholder="edit.kind === 'server' ? 'Author website sign-ups' : 'Newsletter form on our website'" data-testid="hook-name" />
 					</label>
 					<fieldset data-field>
 						<legend>Lists</legend>
@@ -161,7 +161,7 @@
 							<label class="hstack gap-2"><input type="checkbox" :value="l.id" x-model.number="edit.list_ids" /> <span x-text="edit.kind === 'server' ? `${l.name} (${l.optin} opt-in, ID ${l.id})` : l.name"></span></label>
 						</template>
 						<template x-if="!listsFor(edit).length">
-							<p class="text-danger">The center has no double opt-in lists. Make one on the Lists page first.</p>
+							<p class="text-danger">The workspace has no double opt-in lists. Make one on the Lists page first.</p>
 						</template>
 						<small data-hint x-show="edit.kind === 'form'">Double opt-in lists only, so everyone confirms first. An automation can move them on to another list once they have.</small>
 						<small data-hint x-show="edit.kind === 'server'">A request can name some of them by ID; otherwise it signs people up to all.</small>
@@ -179,7 +179,7 @@
 						<div class="vstack gap-3">
 							<label class="hstack gap-2">
 								<input type="checkbox" x-model="edit.create_tags" data-testid="hook-create-tags" />
-								A request may also give tags new to the center, adding them (at most 50 a day), and those it added
+								A request may also give tags new to the workspace, adding them (at most 50 a day), and those it added
 							</label>
 							<label data-field>
 								Used from (optional)

@@ -39,8 +39,8 @@
 			<h3>Amazon SES</h3>
 			<p x-show="!d.checked_at" class="text-light">Not checked yet: it's checked within a minute, or with Check now.</p>
 			<p x-show="d.state.error" class="text-danger" data-testid="domain-error">It couldn't be checked: <span x-text="d.state.error"></span></p>
-			<p x-show="d.state.status === 'ready'">Verified, with all its records in place: the centers below can send from it.</p>
-			<p x-show="d.state.status === 'incomplete'">Verified, so the centers below can send from it. What's left below is for mail providers' trust (DMARC, SPF) and the hub's bounce tracking.</p>
+			<p x-show="d.state.status === 'ready'">Verified, with all its records in place: the workspaces below can send from it.</p>
+			<p x-show="d.state.status === 'incomplete'">Verified, so the workspaces below can send from it. What's left below is for mail providers' trust (DMARC, SPF) and the hub's bounce tracking.</p>
 			<p x-show="d.state.status === 'failed'">Amazon SES couldn't verify it, so nothing can be sent from it. See what to fix below.</p>
 			<p x-show="d.checked_at && d.state.status === 'missing'">Amazon SES doesn't have it, so nothing can be sent from it.</p>
 			<p x-show="d.state.status === 'waiting'">Waiting for its DNS records. Amazon SES looks for them for 72 hours; nothing can be sent from it until it finds them.</p>
@@ -102,11 +102,11 @@
 					</tbody>
 				</table>
 			</div>
-			<p class="text-8 text-light">DKIM signs the center's e-mails; SPF, on the bounce subdomain, lets Amazon SES send for it; DMARC tells mail providers what to do with mail that fails both. A DMARC record already there is kept as it is, and p=none can be made stricter later, once mail passes.</p>
+			<p class="text-8 text-light">DKIM signs the workspace's e-mails; SPF, on the bounce subdomain, lets Amazon SES send for it; DMARC tells mail providers what to do with mail that fails both. A DMARC record already there is kept as it is, and p=none can be made stricter later, once mail passes.</p>
 		</article>
 
 		<article class="card vstack gap-3" data-testid="domain-centers">
-			<h3>Centers</h3>
+			<h3>Workspaces</h3>
 			<p class="text-light">Each sends from {{ (index $d.Domains 0).Domain }} only as the addresses it's given here (Config, campaigns, automations, API keys).<span x-show="d.hub"> It's also the hub's sender's domain (Settings &rarr; General).</span></p>
 			<ul class="denma-domain-centers">
 				<template x-for="c in d.centers" :key="c.slug">
@@ -125,7 +125,7 @@
 				<li x-show="!d.centers.length" class="text-light">None yet.</li>
 			</ul>
 			<div class="denma-domain-add-center" data-field>
-				<label for="domain-center">Add a center</label>
+				<label for="domain-center">Add a workspace</label>
 				{{ template "denma-center-picker" dict "ID" "domain-center" "TestID" "domain-add-center" }}
 			</div>
 		</article>
@@ -136,7 +136,7 @@
 			<div class="dialog-card content">
 				<header class="dialog-head"><h4 class="dialog-title">Remove <span x-text="d.domain"></span></h4></header>
 				<section class="dialog-body vstack gap-3">
-					<p>Its centers can't use it in their senders any more. Centers whose sender is at it, and the hub's, have to change it first.</p>
+					<p>Its workspaces can't use it in their senders any more. Workspaces whose sender is at it, and the hub's, have to change it first.</p>
 					<p class="text-8 text-light" data-testid="remove-ses-note">It stays in Amazon SES, where anything using this AWS account can still send from it. To stop that, delete it in the SES console (Identities), and have its DKIM records (the CNAMEs) removed from its DNS: left pointing at Amazon SES, they could be taken over. The hub can't delete it there itself, so that a compromised server couldn't stop a domain's mail.</p>
 				</section>
 				<footer class="dialog-foot hstack gap-3 justify-end">

@@ -31,14 +31,14 @@
 		</label>
 
 		<label data-field>{{/* denma: cmd/denma_from_contact.go */}}
-			<input type="checkbox" role="switch" x-model="form.from_as_contact" :disabled="!canEdit" data-testid="campaign-from-as-contact" /> Show the From address as the center's e-mail
-			<small data-hint>In this campaign's footer, in place of the center's contact e-mail (Config -> General).</small>
+			<input type="checkbox" role="switch" x-model="form.from_as_contact" :disabled="!canEdit" data-testid="campaign-from-as-contact" /> Show the From address as the workspace's e-mail
+			<small data-hint>In this campaign's footer, in place of the workspace's contact e-mail (Config -> General).</small>
 		</label>
 
 		<label data-field>{{/* denma: cmd/denma_reply_to.go */}}
 			Reply-to
-			<input name="reply_to" maxlength="300" x-model="form.reply_to" :disabled="!canEdit" placeholder="{{ with $root.Data.DenmaReplyTo }}{{ . }} (the center's){{ else }}Same as the From address{{ end }}" data-testid="campaign-reply-to" />
-			<small data-hint>Where replies to this campaign go. Empty uses {{ if $root.Data.DenmaReplyTo }}the center's reply-to (Config -> General){{ else }}the From address{{ end }}.</small>
+			<input name="reply_to" maxlength="300" x-model="form.reply_to" :disabled="!canEdit" placeholder="{{ with $root.Data.DenmaReplyTo }}{{ . }} (the workspace's){{ else }}Same as the From address{{ end }}" data-testid="campaign-reply-to" />
+			<small data-hint>Where replies to this campaign go. Empty uses {{ if $root.Data.DenmaReplyTo }}the workspace's reply-to (Config -> General){{ else }}the From address{{ end }}.</small>
 		</label>
 
 		{{ template "list-selector" dict "Root" $root "Model" "form.lists" "ListID" "campaign-lists" "Label" "globals.terms.lists" "Placeholder" "campaigns.sendToLists" "Disabled" "!canEdit" }}

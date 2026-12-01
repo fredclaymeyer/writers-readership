@@ -1,28 +1,28 @@
 ---
-title: Your center's details
-section: Running your center
+title: Your workspace's details
+section: Running your workspace
 level: basics
-summary: Set your center's name, address, website and contact e-mail, its sender, who's told about sends and imports, its sending hours, and its campaign settings.
+summary: Set your workspace's name, address, website and contact e-mail, its sender, who's told about sends and imports, its sending hours, and its campaign settings.
 where: /admin/center Config → General
 needs: center:manage
 covers: config.general
 ---
 
-[[go /admin/center Config → General]] holds your center's own settings. Opening it needs the permission above, which Center Admins have.
+[[go /admin/center Config → General]] holds your workspace's own settings. Opening it needs the permission above, which Workspace Admins have.
 
-When you're done, choose [[ui globals.buttons.save]]. Saving reloads your center, which takes a few seconds. If a campaign is sending, the reload waits until it has finished, and the page says so: until then, only the sending hours and the footer's details have changed.
+When you're done, choose [[ui globals.buttons.save]]. Saving reloads your workspace, which takes a few seconds. If a campaign is sending, the reload waits until it has finished, and the page says so: until then, only the sending hours and the footer's details have changed.
 
-## Center
+## Workspace
 
 | Setting | What it's for |
 |---|---|
 | **Name** | Shown in the admin, on your public pages and in e-mails |
-| **Postal address**, **Website**, **Contact e-mail** | The details in every campaign's and automation's [footer](/docs/the-footer). Canada's anti-spam law (CASL) requires them, so the page isn't saved without them. The address takes at most 6 lines and needs a street or box number |
+| **Postal address**, **Website**, **Contact e-mail** | The details in every campaign's and automation's [footer](/docs/the-footer). Add a mailing address before sending to readers. The website and public contact email are optional |
 | **Language** | Of the admin, your public pages and your automatic e-mails |
 | **Logo** | For your public pages and e-mails. Pick one from Media or paste its address |
 | **Favicon** | The small icon in browser tabs, a PNG or ICO file |
 
-The **Web address** of your public pages is set when your center is made, and can't be changed here.
+The **Web address** of your public pages is set when your workspace is made, and can't be changed here.
 
 ::: note
 For 30 days after you change the address, website or contact e-mail, a campaign whose text has the old ones written in can still be sent.
@@ -32,15 +32,15 @@ If any template lacks the footer, the page names it: campaigns using it can't be
 
 ## E-mail
 
-- **Sender**: the From of your automatic e-mails, and of campaigns that don't set their own, such as `Your Center <news@example.org>`. It must be at one of your center's domains, listed below it: one of the addresses given for that domain, or any address where it says **Any address**.
+- **Sender**: the From of your automatic e-mails, and of campaigns that don't set their own, such as `Your Center <news@example.org>`. It must be at one of your workspace's domains, listed below it: one of the addresses given for that domain, or any address where it says **Any address**.
 - **Reply-to**: where replies go. Left empty, they go to the sender. A campaign can set its own.
 - **Admin e-mails**: up to 20 addresses, one per line. They're told when a campaign finishes or stops, when an import finishes or fails, when a key or webhook reaches a limit, and when your admins reach the day's limit of [opt-in e-mails](/docs/opt-in-emails).
-- **Daily sending cap**: the most campaign, automation and API e-mails your center sends in any 24 hours; 0 is none. At the cap, campaigns and automations wait. Confirmations and password resets always go. The page shows how many went in the last 24 hours.
+- **Daily sending cap**: the most campaign, automation and API e-mails your workspace sends in any 24 hours; 0 is none. At the cap, campaigns and automations wait. Confirmations and password resets always go. The page shows how many went in the last 24 hours.
 
-Each sending domain shows whether Amazon SES has verified it. Until one is, campaigns can't be sent from it, and your automatic e-mails come from the hub's address under your center's name.
+Each sending domain shows whether Amazon SES has verified it. Until one is, campaigns can't be sent from it, and your automatic e-mails come from the hub's address under your workspace's name.
 
 ::: ask-superadmins
-Your center's sending domains and the addresses it can send from, and its daily sending cap, are set by the hub's superadmins.
+Your workspace's sending domains and the addresses it can send from, and its daily sending cap, are set by the hub's superadmins.
 :::
 
 ## Sending hours
@@ -51,7 +51,7 @@ See [testing and sending](/docs/testing-and-sending) for how a campaign waits.
 
 ## Design
 
-**Edit the design** opens your [center design](/docs/the-center-design), the look of your automatic e-mails and public pages.
+**Edit the design** opens your [workspace design](/docs/the-center-design), the look of your automatic e-mails and public pages.
 
 ## Unsubscribing
 

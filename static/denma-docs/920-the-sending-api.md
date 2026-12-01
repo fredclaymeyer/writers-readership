@@ -2,13 +2,13 @@
 title: The sending API
 section: Connecting other systems
 level: advanced
-summary: Let another system, such as a member database or a booking system, send e-mail through your center with a key of its own.
+summary: Let another system, such as a member database or a booking system, send e-mail through your workspace with a key of its own.
 where: /admin/center/api Config → API
 needs: center:manage
 covers: config.api
 ---
 
-The sending API lets another system send e-mail through your center: a receipt or a password reset, or a campaign to addresses it gives. Each center has its own API and its own keys, made on [[go /admin/center/api Config → API]].
+The sending API lets another system send e-mail through your center: a receipt or a password reset, or a campaign to addresses it gives. Each workspace has its own API and its own keys, made on [[go /admin/center/api Config → API]].
 
 The API only sends. It never subscribes anyone: [sign-up webhooks](/docs/website-sign-up-webhooks) do that.
 
@@ -32,34 +32,34 @@ The key is shown once. If it's lost, make a new one with [[ui "New key"]]: you c
 
 ## What a sending key is held to
 
-- **Its sender.** Every e-mail it sends comes from the key's sender, which the other system can't change. Left empty, it's your center's sender.
-- **Reply-to.** The other system may give a reply-to address, but only one at your center's domains. Without one, your center's default reply-to is used.
-- **Link domains.** Every link and image in what it sends must point to your center's own domains or to a domain you list under *Link domains*. A request with a link anywhere else is refused.
+- **Its sender.** Every e-mail it sends comes from the key's sender, which the other system can't change. Left empty, it's your workspace's sender.
+- **Reply-to.** The other system may give a reply-to address, but only one at your workspace's domains. Without one, your workspace's default reply-to is used.
+- **Link domains.** Every link and image in what it sends must point to your workspace's own domains or to a domain you list under *Link domains*. A request with a link anywhere else is refused.
 - **Its daily limit.** The most e-mails it can send in 24 hours. It also limits how many addresses the key can give and how many campaigns it can make in that time. Set it a little above what the system needs: your admins are told when it's reached.
 - **An expiry date** is optional. The key stops at the end of that day, and your admins are reminded before.
 
 ::: ask-superadmins
-A sender has to be one of the addresses the hub has given your center on a verified sending domain. Ask the hub's superadmins for another address or domain. The hub also sets the daily limit and send rate that every center shares.
+A sender has to be one of the addresses the hub has given your workspace on a verified sending domain. Ask the hub's superadmins for another address or domain. The hub also sets the daily limit and send rate that every workspace shares.
 :::
 
 ## Who it reaches
 
 - **Transactional e-mails** (receipts, password resets) still go to people who unsubscribed, as they aren't marketing. They don't go to anyone who complained, bounced, or whose address can't receive mail.
 - **Campaigns** skip everyone who unsubscribed, as well as those.
-- **People it adds** are added to your center as contacts with no consent to your own e-mails. They can't join any list but the campaign's own until they sign up themselves and confirm. Tag campaigns and automations leave them out, and their contact page says so.
+- **People it adds** are added to your workspace as contacts with no consent to your own e-mails. They can't join any list but the campaign's own until they sign up themselves and confirm. Tag campaigns and automations leave them out, and their contact page says so.
 - Someone who unsubscribes from a campaign sent through the API unsubscribes from your whole center.
 
-The other system must have its people's consent for the campaigns it sends, as your center would. Send what people need, whether or not they get newsletters, as transactional e-mails.
+The other system must have its people's consent for the campaigns it sends, as your workspace would. Send what people need, whether or not they get newsletters, as transactional e-mails.
 
 Requests name a template: the *Templates* card on the page lists the ones the API can use. Make them under [[go /admin/templates Campaigns → Templates]].
 
 ## Keeping an eye on it
 
-The *Sending* card shows how many e-mails the center sent in the last 24 hours, and what was sent through the API on each day of the last week. What each key does is in the [[go /admin/activity Activity]] log, by key.
+The *Sending* card shows how many e-mails the workspace sent in the last 24 hours, and what was sent through the API on each day of the last week. What each key does is in the [[go /admin/activity Activity]] log, by key.
 
 A key can also be given a *Notifications* address, which is told how its campaigns go and, if it reads events, of unsubscribes, complaints and bounces. Its signing secret is shown once.
 
-If the center's hard bounces or complaints get too high, all its sending pauses by itself: its campaigns are paused, its automations wait, and the API's e-mails are refused. Password resets and other notices still go. The page says why.
+If the workspace's hard bounces or complaints get too high, all its sending pauses by itself: its campaigns are paused, its automations wait, and the API's e-mails are refused. Password resets and other notices still go. The page says why.
 
 ::: ask-superadmins
 Only the hub's superadmins resume it.

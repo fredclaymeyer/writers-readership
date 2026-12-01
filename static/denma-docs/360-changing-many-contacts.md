@@ -26,7 +26,7 @@ Export, Blocklist and Delete ask you to confirm, with how many contacts they cha
 | [[ui "Tags"]] | Adds or removes tags. See [tags](/docs/tags) |
 | [[ui "Move to list…"]] | Moves them from one list to another (below) |
 | [[ui import.blocklist]] | Stops all e-mail to them and marks them unsubscribed from every list. It's an admin's blocklisting, which an admin can undo, but enabling them doesn't put them back on lists |
-| [[ui globals.buttons.delete]] | Erases them from your center (below) |
+| [[ui globals.buttons.delete]] | Erases them from your workspace (below) |
 
 ## Adding to lists
 

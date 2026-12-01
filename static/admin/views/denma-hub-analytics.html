@@ -74,7 +74,7 @@
 
 		<article class="card denma-stats">
 			<header class="denma-stat-head">
-				<h2>By center</h2>
+				<h2>By workspace</h2>
 				<div class="hstack gap-2 denma-table-tools">
 					{{ template "denma-table-find" }}
 				</div>
@@ -110,13 +110,13 @@
 							</tr>
 						</template>
 						<template x-if="!busy && !centers.length">
-							<tr><td colspan="8" class="text-light">No centers yet.</td></tr>
+							<tr><td colspan="8" class="text-light">No workspaces yet.</td></tr>
 						</template>
 					</tbody>
 				</table>
 			</div>
 			{{ template "denma-pager" }}
-			<p class="denma-stat-note">Select a center to see only its figures. Open and click rates are unique people per campaign, as a share of emails received, over the campaigns sent with open tracking in this period.</p>
+			<p class="denma-stat-note">Select a workspace to see only its figures. Open and click rates are unique people per campaign, as a share of emails received, over the campaigns sent with open tracking in this period.</p>
 		</article>
 	</div>
 </section>

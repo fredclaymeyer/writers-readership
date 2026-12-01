@@ -8,12 +8,12 @@ needs: center:manage
 covers: config.webhooks
 ---
 
-A sign-up webhook lets a website or another system sign people up to your lists. [[go /admin/center/webhooks Config → Webhooks]] shows the ones your center has, with how often each has been used.
+A sign-up webhook lets a website or another system sign people up to your lists. [[go /admin/center/webhooks Config → Webhooks]] shows the ones your workspace has, with how often each has been used.
 
 | Kind | For | Who makes it |
 |---|---|---|
-| Form webhook | A sign-up form on your website. Everyone confirms by e-mail. | Your center's admins |
-| Shared webhook | A system that signs people up at many centers, such as the Shambhala Database | Made by the hub; your admins turn it on |
+| Form webhook | A sign-up form on your website. Everyone confirms by e-mail. | Your workspace's admins |
+| Shared webhook | A system that signs people up at many workspaces, such as the membership platform | Made by the hub; your admins turn it on |
 | Server webhook | A system that already has people's consent, such as a registration form's newsletter box | Superadmins only |
 
 ## Making a Form webhook
@@ -29,9 +29,9 @@ A sign-up webhook lets a website or another system sign people up to your lists.
 The address is shown once. If it's lost, or someone who shouldn't have it has seen it, give the webhook a new address and update the form: the old one stops working at once.
 :::
 
-The page has steps for setting up a form in Gravity Forms, under [[ui "Setting up a form"]]. Turn on the form's spam protection: otherwise bots can make your center e-mail strangers.
+The page has steps for setting up a form in Gravity Forms, under [[ui "Setting up a form"]]. Turn on the form's spam protection: otherwise bots can make your workspace e-mail strangers.
 
-If your center has no double opt-in list yet, make one on [[go /admin/lists Lists → All lists]] first.
+If your workspace has no double opt-in list yet, make one on [[go /admin/lists Lists → All lists]] first.
 
 ## What a sign-up does
 
@@ -45,25 +45,25 @@ If your center has no double opt-in list yet, make one on [[go /admin/lists List
 
 A Form webhook takes at most [[limit webhook_signups_hour]] sign-ups an hour to start with, and up to [[limit webhook_signups_max]] if you raise it. Past it, sign-ups are refused until the hour is over, and your admins are told once a day.
 
-Your Form webhooks together can send at most [[limit form_consent_per_day]] confirmation e-mails a day. Past that, sign-ups are refused until tomorrow. Each address is also sent at most [[limit optin_per_day]] opt-in e-mails a day, by all centers together. See [what's limited](/docs/limits).
+Your Form webhooks together can send at most [[limit form_consent_per_day]] confirmation e-mails a day. Past that, sign-ups are refused until tomorrow. Each address is also sent at most [[limit optin_per_day]] opt-in e-mails a day, by all workspaces together. See [what's limited](/docs/limits).
 
 ## Turning on a shared webhook
 
-A shared webhook is made by the hub for a system that signs people up at many centers. It does nothing in your center until you turn it on and choose where it may sign people up.
+A shared webhook is made by the hub for a system that signs people up at many centers. It does nothing in your workspace until you turn it on and choose where it may sign people up.
 
 1. Open [[go /admin/center/webhooks Config → Webhooks]]. Under [[ui "Shared webhooks you can turn on"]], choose [[ui "Turn on"]] beside it.
 2. Tick the lists it signs people up to.
 3. Choose its tags, as for a Form webhook.
 4. Choose [[ui "Save"]].
 
-You can change its lists and tags later with [[ui "Edit"]]. Its name, secret and whether it may add tags belong to the hub. To stop it, choose its bin button: it then can't sign anyone up in your center until you turn it on again.
+You can change its lists and tags later with [[ui "Edit"]]. Its name, secret and whether it may add tags belong to the hub. To stop it, choose its bin button: it then can't sign anyone up in your workspace until you turn it on again.
 
-Because the system vouches that people agreed, it can subscribe them without a confirmation e-mail. Your center's rules still apply:
+Because the system vouches that people agreed, it can subscribe them without a confirmation e-mail. Your workspace's rules still apply:
 
 - Someone who unsubscribed is subscribed again at once only if the system gives a record that they agreed since. This is done for at most [[limit webhook_resub_per_day]] people a day; the rest are sent the re-subscription e-mail, and your admins are told.
 - It sends at most [[limit server_consent_per_day]] consent e-mails a day for your center.
-- If it may add tags, it adds at most [[limit tags_created_per_day]] new tags a day, and only gives the tags it added itself, never another of your center's.
-- Someone it signed up who later unsubscribes, complains, bounces or is blocklisted in your center is reported back to it.
+- If it may add tags, it adds at most [[limit tags_created_per_day]] new tags a day, and only gives the tags it added itself, never another of your workspace's.
+- Someone it signed up who later unsubscribes, complains, bounces or is blocklisted in your workspace is reported back to it.
 
 ::: ask-superadmins
 Server webhooks, and the secret of a shared webhook, are made and changed only by the hub's superadmins. You see them here but can't change them.

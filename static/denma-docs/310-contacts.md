@@ -2,12 +2,12 @@
 title: Contacts
 section: Contacts
 level: basics
-summary: Everyone your center has, how to see who gets your e-mail, and what each status means.
+summary: Everyone your workspace has, how to see who gets your e-mail, and what each status means.
 where: /admin/subscribers Contacts → All contacts
 covers: subscribers.all, subscribers.subscribed, subscribers.blocklisted
 ---
 
-*Contacts* are everyone your center has, whatever their status. *Subscribed* contacts are the ones who get your e-mails. The three views under Contacts in the sidebar show them in different ways.
+*Contacts* are everyone your workspace has, whatever their status. *Subscribed* contacts are the ones who get your e-mails. The three views under Contacts in the sidebar show them in different ways.
 
 ## The views
 

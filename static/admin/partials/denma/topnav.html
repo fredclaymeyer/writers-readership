@@ -8,8 +8,8 @@
 		<span class="logo denma-logo-custom"><img src="{{ $logo }}" alt="" /></span>
 		<img class="favicon" src="{{ or $icon $logo }}" alt="" width="24" height="24" />
 		{{- else }}
-		<span class="logo">{{ template "denma-logo" . }}</span>
-		<img class="favicon" src="{{ URI "/admin/static/favicon.png" }}?v={{ .AssetVersion }}" alt="listmonk" width="24" height="24" />
+		<strong class="logo">Readership</strong>
+		<img class="favicon" src="{{ URI "/admin/static/favicon.png" }}?v={{ .AssetVersion }}" alt="Readership" width="24" height="24" />
 		{{- end }}
 		<span class="denma-brand-place" data-testid="topnav-place">{{ .SiteName }}</span>
 	</a>
@@ -26,7 +26,7 @@
 				<a href="{{ URI "/admin/user/profile" }}" class="denma-user-name"><strong>{{ .Username }}</strong><small>{{ .Name }}</small></a>
 				<a href="{{ URI "/admin/user/profile" }}" role="menuitem">{{ template "denma-icon" "account-outline" }} {{ $.L.T "users.profile" }}</a>
 				{{- with DenmaOtherCenters .ID }}
-				<div class="denma-user-centers" role="group" aria-label="Switch to another of your centers">
+				<div class="denma-user-centers" role="group" aria-label="Switch to another of your workspaces">
 					<small>Switch to</small>
 					{{- range . }}
 					<a href="{{ URI "/admin/switch" }}/{{ .Slug }}" role="menuitem" data-testid="switch-center">{{ template "denma-icon" "domain" }} {{ .Name }}</a>

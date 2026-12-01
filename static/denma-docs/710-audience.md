@@ -2,7 +2,7 @@
 title: Audience
 section: Analytics
 level: basics
-summary: How many people your center reaches, how that changes, and how each mailbox provider's people read your e-mail.
+summary: How many people your workspace reaches, how that changes, and how each mailbox provider's people read your e-mail.
 where: /admin/analytics/audience Analytics → Audience
 needs: campaigns:get_analytics
 covers: analytics.audience

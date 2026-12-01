@@ -8,7 +8,7 @@ needs: media:get
 covers: campaigns.media
 ---
 
-[[go /admin/campaigns/media Campaigns → Media]] holds your center's images and files. Every image in your e-mails comes from here, as do files you link to or attach. Seeing it needs the permission above; uploading, moving and deleting need `media:manage`.
+[[go /admin/campaigns/media Campaigns → Media]] holds your workspace's images and files. Every image in your e-mails comes from here, as do files you link to or attach. Seeing it needs the permission above; uploading, moving and deleting need `media:manage`.
 
 ## Uploading
 
@@ -45,13 +45,13 @@ A campaign isn't started or tested while it shows an image that's been deleted f
 
 ## Deleting
 
-A file can't be deleted while a campaign that's sent or on its way shows it: those e-mails would lose it. If drafts, templates, automations or your center's design or logo use it, the admin asks first.
+A file can't be deleted while a campaign that's sent or on its way shows it: those e-mails would lose it. If drafts, templates, automations or your workspace's design or logo use it, the admin asks first.
 
 ## Attachments
 
 A campaign's [[ui campaigns.attachments]] tab sends files with it. Choose [[ui campaigns.addAttachments]] to pick them from Media.
 
-Your center limits a campaign's attachments together, to [[limit attach_default_mb]] MB to start with, and at most [[limit attach_max_mb]] MB. The limit is set on [[go /admin/center Config → General]]. At 0, campaigns have no attachments.
+Your workspace limits a campaign's attachments together, to [[limit attach_default_mb]] MB to start with, and at most [[limit attach_max_mb]] MB. The limit is set on [[go /admin/center Config → General]]. At 0, campaigns have no attachments.
 
 ::: warn
 An attachment is sent to every person, so a large one makes the campaign slow and costly to send. For a large file, such as a program brochure, put it in Media and link to it instead.

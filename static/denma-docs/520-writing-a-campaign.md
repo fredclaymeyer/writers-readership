@@ -26,15 +26,15 @@ A campaign without a name is called "Untitled campaign".
 | [[ui globals.fields.name]] | Your name for it. It isn't in the e-mail, but may be in its links (below) |
 | [[ui campaigns.subject]] | The e-mail's subject |
 | **Preview text** | The sentence most e-mail apps show after the subject in the inbox. It isn't shown in the e-mail |
-| [[ui campaigns.fromAddress]] | Who it's from, as a name and an address: `Your Center <news@example.org>`. The name is what people see in their inbox. Left empty, it's your center's sender |
-| **Show the From address as the center's e-mail** | Shows the From address in the footer, in place of your center's contact e-mail |
-| **Reply-to** | Where replies go. Left empty, your center's reply-to, or the From address |
+| [[ui campaigns.fromAddress]] | Who it's from, as a name and an address: `Your Center <news@example.org>`. The name is what people see in their inbox. Left empty, it's your workspace's sender |
+| **Show the From address as the workspace's e-mail** | Shows the From address in the footer, in place of your workspace's contact e-mail |
+| **Reply-to** | Where replies go. Left empty, your workspace's reply-to, or the From address |
 | [[ui globals.terms.lists]] and **Subscriber tags** | Who gets it. See [choosing who gets it](/docs/choosing-who-gets-it) |
 | **Labels** | Words for finding and grouping your campaigns. They don't change who gets it |
 | [[ui campaigns.sendLater]] | Sends it at a date and time. See [testing and sending](/docs/testing-and-sending) |
 
 ::: note
-If your center adds UTM tags to links, set on [[go /admin/center Config → General]], links to those websites carry the campaign's name, in lowercase with hyphens, such as `utm_campaign=spring-retreat`. Whoever clicks sees it in their browser's address bar, and it shows in your website's analytics, so name campaigns with that in mind.
+If your workspace adds UTM tags to links, set on [[go /admin/center Config → General]], links to those websites carry the campaign's name, in lowercase with hyphens, such as `utm_campaign=spring-reading`. Whoever clicks sees it in their browser's address bar, and it shows in your website's analytics, so name campaigns with that in mind.
 :::
 
 ::: ask-superadmins
@@ -45,21 +45,21 @@ The From address must be one of the addresses the hub has given your center. Ask
 
 | Format | How you write it |
 |---|---|
-| [[ui campaigns.contentType.visual]] | In the [visual builder](/docs/the-visual-builder), block by block, with your center's look |
+| [[ui campaigns.contentType.visual]] | In the [visual builder](/docs/the-visual-builder), block by block, with your workspace's look |
 | [[ui campaigns.contentType.richtext]] | In a word-processor style editor, inside the template you choose |
 | [[ui campaigns.contentType.html]] | As HTML, in a code editor, inside the template you choose |
 | [[ui campaigns.contentType.markdown]] | As Markdown, inside the template you choose |
 | [[ui campaigns.contentType.plain]] | As plain text, with no template or images |
 
-A visual campaign starts from your center's default visual template. The other formats use a [template](/docs/templates) for their look: choose it under the settings button on the [[ui campaigns.content]] tab.
+A visual campaign starts from your workspace's default visual template. The other formats use a [template](/docs/templates) for their look: choose it under the settings button on the [[ui campaigns.content]] tab.
 
 The same settings button changes the format later. Once there's content, the admin asks first, as some formatting may be lost. For a visual campaign, choosing a template there and [[ui globals.terms.import]] replaces its whole content with that template.
 
 ## The plain-text version
 
-Some e-mail apps show only text. Under the editor, **Plain-text version** holds the text they show. Your center makes it from the e-mail each time you save, unless you tick **Edit the plain-text version by hand**. Then it stays as you wrote it, and you update it yourself when the e-mail changes.
+Some e-mail apps show only text. Under the editor, **Plain-text version** holds the text they show. Your workspace makes it from the e-mail each time you save, unless you tick **Edit the plain-text version by hand**. Then it stays as you wrote it, and you update it yourself when the e-mail changes.
 
-If your center doesn't make it, the editor has [[ui campaigns.addAltText]] instead, to write one yourself. Your center's admins choose on [[go /admin/center Config → General]].
+If your workspace doesn't make it, the editor has [[ui campaigns.addAltText]] instead, to write one yourself. Your workspace's admins choose on [[go /admin/center Config → General]].
 
 ## Saving
 

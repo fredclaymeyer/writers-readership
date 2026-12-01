@@ -121,7 +121,7 @@ func denmaDesignBody(db sqlx.Queryer, id int) (string, error) {
 	var body string
 	err := sqlx.Get(db, &body, `SELECT body FROM templates WHERE id = $1 AND type = 'design'`, id)
 	if err == sql.ErrNoRows {
-		return "", fmt.Errorf("choose one of the center's design templates")
+		return "", fmt.Errorf("choose one of the workspace's design templates")
 	}
 	return body, err
 }
@@ -358,14 +358,14 @@ func (a *App) denmaCheckTemplate(id int, o models.Template) error {
 	}
 	def := a.denmaDefaultDesignID()
 	if o.Type == denmaTemplateTypeDesign && id != def {
-		return echo.NewHTTPError(http.StatusBadRequest, "A center has one design, \""+denmaDefaultDesignName+"\": edit that one (Campaigns → Templates).")
+		return echo.NewHTTPError(http.StatusBadRequest, "A workspace has one design, \""+denmaDefaultDesignName+"\": edit that one (Campaigns → Templates).")
 	}
 	has := reDenmaDefaultDesign.MatchString(o.Body)
 	switch {
 	case def != 0 && id != def && has:
-		return echo.NewHTTPError(http.StatusBadRequest, "The center's design can't be copied.")
+		return echo.NewHTTPError(http.StatusBadRequest, "The workspace's design can't be copied.")
 	case def != 0 && id == def && !has:
-		return echo.NewHTTPError(http.StatusBadRequest, "Keep the HTML block with "+denmaDefaultDesignMarker+" in the center's design: it's where each e-mail's or page's text goes.")
+		return echo.NewHTTPError(http.StatusBadRequest, "Keep the HTML block with "+denmaDefaultDesignMarker+" in the workspace's design: it's where each e-mail's or page's text goes.")
 	}
 	if o.Type == denmaTemplateTypeDesign {
 		if _, err := renderDenmaDesign(o.Body, a.manager.GenericTemplateFuncs(), a.ko); err != nil {

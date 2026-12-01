@@ -38,7 +38,7 @@ type campReq struct {
 
 	DenmaVersion  int `json:"version"`   // denma: the version the save started from (cmd/denma_versions.go)
 	DenmaTestList int `json:"test_list"` // denma: a list to send the test to (cmd/denma_testlist.go)
-	denmaCheck   int // denma: what it's checked for (cmd/denma_drafts.go)
+	denmaCheck    int // denma: what it's checked for (cmd/denma_drafts.go)
 }
 
 // campContentReq wraps params coming from API requests for converting
@@ -795,13 +795,18 @@ func (a *App) TestCampaign(c echo.Context) error {
 
 	// Exclude subscribers from lists that the user doesn't have access to.
 	user := auth.GetUser(c)
-	validSubs := subs[:0]
-	for _, s := range subs {
-		if err := a.hasSubPerm(user, auth.PermTypeGet|auth.PermTypeManage, []int{s.ID}); err == nil {
-			validSubs = append(validSubs, s)
+	ownPreview := req.DenmaTestList == 0 && isOwnPreview(user.Email.String, req.SubscriberEmails)
+	if ownPreview && len(subs) == 0 {
+		subs = append(subs, models.Subscriber{UUID: dummyUUID, Email: req.SubscriberEmails[0], Name: user.Name, Attribs: models.JSON{}})
+	} else {
+		validSubs := subs[:0]
+		for _, s := range subs {
+			if err := a.hasSubPerm(user, auth.PermTypeGet|auth.PermTypeManage, []int{s.ID}); err == nil {
+				validSubs = append(validSubs, s)
+			}
 		}
+		subs = validSubs
 	}
-	subs = validSubs
 
 	// No subscribers.
 	if len(subs) == 0 {
@@ -834,6 +839,10 @@ func (a *App) TestCampaign(c echo.Context) error {
 		}
 	}
 
+	if ownPreview {
+		camp.PrivatePreviewTo = req.SubscriberEmails[0]
+	}
+
 	// Send the test messages.
 	for _, s := range subs {
 		sub := s
@@ -849,6 +858,10 @@ func (a *App) TestCampaign(c echo.Context) error {
 }
 
 // sendTestMessage takes a campaign and a subscriber and sends out a sample campaign message.
+func isOwnPreview(account string, to []string) bool {
+	return account != "" && len(to) == 1 && strings.EqualFold(account, to[0])
+}
+
 func (a *App) sendTestMessage(sub models.Subscriber, camp *models.Campaign) error {
 	if err := a.manager.LoadInlineImages(camp); err != nil {
 		a.log.Printf("error loading inline images: %v", err)

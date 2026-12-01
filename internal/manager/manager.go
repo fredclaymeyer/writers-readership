@@ -555,15 +555,16 @@ func (m *Manager) worker() {
 
 			// Outgoing message.
 			out := models.Message{
-				From:        msg.from,
-				To:          []string{msg.to},
-				Subject:     msg.subject,
-				ContentType: msg.Campaign.ContentType,
-				Body:        msg.body,
-				AltBody:     msg.altBody,
-				Subscriber:  msg.Subscriber,
-				Campaign:    msg.Campaign,
-				Attachments: msg.Campaign.Attachments,
+				PrivatePreviewTo: msg.Campaign.PrivatePreviewTo,
+				From:             msg.from,
+				To:               []string{msg.to},
+				Subject:          msg.subject,
+				ContentType:      msg.Campaign.ContentType,
+				Body:             msg.body,
+				AltBody:          msg.altBody,
+				Subscriber:       msg.Subscriber,
+				Campaign:         msg.Campaign,
+				Attachments:      msg.Campaign.Attachments,
 			}
 
 			h := textproto.MIMEHeader{}

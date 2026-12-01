@@ -9,14 +9,15 @@ import (
 
 // Message is the message pushed to a Messenger.
 type Message struct {
-	From        string
-	To          []string
-	Subject     string
-	ContentType string
-	Body        []byte
-	AltBody     []byte
-	Headers     textproto.MIMEHeader
-	Attachments []Attachment
+	PrivatePreviewTo string `json:"-" form:"-" query:"-"`
+	From             string
+	To               []string
+	Subject          string
+	ContentType      string
+	Body             []byte
+	AltBody          []byte
+	Headers          textproto.MIMEHeader
+	Attachments      []Attachment
 
 	Subscriber Subscriber
 

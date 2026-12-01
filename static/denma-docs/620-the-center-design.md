@@ -1,13 +1,13 @@
 ---
-title: The center's design
+title: The workspace's design
 section: Templates and automations
 level: advanced
-summary: Change the look of your center's automatic e-mails and public pages, which share one design.
+summary: Change the look of your workspace's automatic e-mails and public pages, which share one design.
 where: /admin/templates Campaigns → Templates
 needs: templates:manage
 ---
 
-Your center has one design, called "Center design (e-mails and pages)". It gives the same look to the e-mails and pages your center sends and shows by itself. Campaigns and automations don't use it: they use [their own templates](/docs/templates).
+Your workspace has one design, called "Workspace design (e-mails and pages)". It gives the same look to the e-mails and pages your workspace sends and shows by itself. Campaigns and automations don't use it: they use [their own templates](/docs/templates).
 
 ## What it frames
 
@@ -15,23 +15,23 @@ Your center has one design, called "Center design (e-mails and pages)". It gives
 |---|---|
 | Opt-in confirmations | Unsubscribing |
 | Data exports | Confirming a subscription |
-| Invitations for your center's staff | The subscription form |
+| Invitations for your workspace's staff | The subscription form |
 | Password resets | Pages that show a message |
 | Notices about campaigns and imports | |
 | Confirming a staff member's new e-mail address | |
 
 The words stay the standard ones. The design gives only the look: the logo, colors, fonts and layout around them.
 
-A new center's design is a light grey page with a white card, your logo above a thin line, and your postal address, website and contact e-mail below the text. Your logo follows the one on [[go /admin/center Config → General]], so changing it there changes it in the design, unless you've changed the logo in the design itself.
+A new workspace's design is a light grey page with a white card, your logo above a thin line, and your postal address, website and contact e-mail below the text. Your logo follows the one on [[go /admin/center Config → General]], so changing it there changes it in the design, unless you've changed the logo in the design itself.
 
 ## Changing it
 
 1. Open [[go /admin/templates Campaigns → Templates]], or choose [[ui "Edit the design"]] on [[go /admin/center Config → General]].
-2. Open "Center design (e-mails and pages)". It has the type **Design**.
+2. Open "Workspace design (e-mails and pages)". It has the type **Design**.
 3. Change it in the visual builder.
 4. Choose [[ui templates.preview]] to see it, then [[ui globals.buttons.save]].
 
-Saving applies it to the next e-mail and page your center sends or shows.
+Saving applies it to the next e-mail and page your workspace sends or shows.
 
 ## Where the text goes
 

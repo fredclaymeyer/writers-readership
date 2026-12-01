@@ -31,7 +31,7 @@ func (a *App) DenmaUserPasswordReset(c echo.Context) error {
 	}
 	slug := a.ko.String("denma.center")
 	if denmaResetsByCenter.wait(slug) > 0 {
-		return echo.NewHTTPError(http.StatusTooManyRequests, "The center's admins have sent 20 links to set a password today. Try again tomorrow.")
+		return echo.NewHTTPError(http.StatusTooManyRequests, "The workspace's admins have sent 20 links to set a password today. Try again tomorrow.")
 	}
 	if !denmaResetAllowed(p.Email) {
 		return echo.NewHTTPError(http.StatusTooManyRequests, denmaResetsAddressMsg)

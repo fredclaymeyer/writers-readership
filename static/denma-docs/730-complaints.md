@@ -2,15 +2,15 @@
 title: Complaints
 section: Analytics
 level: advanced
-summary: Follow your center's spam complaint rate day by day, as Amazon SES and Gmail count it, and why it matters to every center.
+summary: Follow your workspace's spam complaint rate day by day, as Amazon SES and Gmail count it, and why it matters to every center.
 where: /admin/analytics/complaints Analytics → Complaints
 needs: bounces:get
 covers: analytics.complaints
 ---
 
-A complaint is someone marking your e-mail as spam. Mail providers watch how often it happens. Too many, and they send all of it to spam, or Amazon SES, which sends every center's mail, stops sending. So complaints at one center put every center's e-mail at risk.
+A complaint is someone marking your e-mail as spam. Mail providers watch how often it happens. Too many, and they send all of it to spam, or Amazon SES, which sends every workspace's mail, stops sending. So complaints at one workspace put every workspace's e-mail at risk.
 
-[[go /admin/analytics/complaints Analytics → Complaints]] shows your center's complaint rates over the period you choose. Seeing it needs the permission above and access to every list, as the [bounces](/docs/bounces) do.
+[[go /admin/analytics/complaints Analytics → Complaints]] shows your workspace's complaint rates over the period you choose. Seeing it needs the permission above and access to every list, as the [bounces](/docs/bounces) do.
 
 ## The rates
 
@@ -24,7 +24,7 @@ A day's SES rate is drawn only when SES counted 100 or more e-mails that day. Co
 :::
 
 ::: ask-superadmins
-The rates come from your center's own sending domains. A domain shared with other centers isn't counted here, and Gmail's figures need the hub connected to Gmail's Postmaster Tools.
+The rates come from your workspace's own sending domains. A domain shared with other workspaces isn't counted here, and Gmail's figures need the hub connected to Gmail's Postmaster Tools.
 :::
 
 ## Keeping it low

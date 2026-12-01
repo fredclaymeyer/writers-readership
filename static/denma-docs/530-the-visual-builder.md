@@ -5,7 +5,7 @@ level: basics
 summary: Build an e-mail from blocks of text, headings, images and buttons, and format its text as you type.
 ---
 
-The visual builder makes an e-mail from blocks, one under another. It's used by visual campaigns, visual templates and your [center's design](/docs/the-center-design). What you see is the e-mail's layout; template tags such as `{{ CenterFooter }}` show as written until the e-mail is sent.
+The visual builder makes an e-mail from blocks, one under another. It's used by visual campaigns, visual templates and your [workspace's design](/docs/the-center-design). What you see is the e-mail's layout; template tags such as `{{ CenterFooter }}` show as written until the e-mail is sent.
 
 ## Blocks
 
@@ -16,7 +16,7 @@ Hover between two blocks and choose **+** to add one:
 | **Heading** | A title, in one of three sizes |
 | **Text** | Paragraphs, lists, quotes and links |
 | **Button** | A link that looks like a button |
-| **Image** | A picture, from your center's Media |
+| **Image** | A picture, from your workspace's Media |
 | **Avatar** | A small round picture, such as a teacher's photo |
 | **Divider** | A line across |
 | **Spacer** | Empty space |
@@ -43,11 +43,11 @@ Markdown typed as you write is formatted, such as `**bold**` or `- ` for a list.
 
 ## Images
 
-Choose an Image block, then pick a file from your center's [[go /admin/campaigns/media Media]] in its settings, or upload one there. Give it a description in its alternative text, for people who can't see it. See [images and files](/docs/images-and-files).
+Choose an Image block, then pick a file from your workspace's [[go /admin/campaigns/media Media]] in its settings, or upload one there. Give it a description in its alternative text, for people who can't see it. See [images and files](/docs/images-and-files).
 
 ## The footer
 
-Every campaign and automation e-mail needs your center's footer. A new visual campaign has it already, from your template. Keep it: the campaign can't be sent without it. See [the footer](/docs/the-footer).
+Every campaign and automation e-mail needs your workspace's footer. A new visual campaign has it already, from your template. Keep it: the campaign can't be sent without it. See [the footer](/docs/the-footer).
 
 ## Previewing
 

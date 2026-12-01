@@ -12,12 +12,12 @@ func TestDenmaCheckAddressInput(t *testing.T) {
 		"PO Box 123, Halifax NS":   "PO Box 123, Halifax NS",
 		"":                         "",
 		"   \n ":                   "",
-		"Halifax, Nova Scotia":     "", // no number
+		"Old Mill, West Village":   "Old Mill, West Village",
 		"1 Rd":                     "", // too short
 		"1\n2\n3\n4\n5\n6\n7 Road": "", // over 6 lines
 	} {
 		got, err := denmaCheckAddressInput(strings.ReplaceAll(in, "\r", ""))
-		if (err != nil) != (want == "") || got != want {
+		if (err != nil) != (want == "" && strings.TrimSpace(in) != "") || got != want {
 			t.Errorf("denmaCheckAddressInput(%q) = %q, %v; want %q", in, got, err, want)
 		}
 	}

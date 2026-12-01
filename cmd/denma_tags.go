@@ -115,7 +115,7 @@ func (a *App) denmaUnknownTags(tags []string) error {
 	if len(missing) > 1 {
 		s, it = "s", "them"
 	}
-	return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("There's no tag%s %s. Pick from the center's tags, or add %s under Contacts -> Tags first.",
+	return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("There's no tag%s %s. Pick from the workspace's tags, or add %s under Contacts -> Tags first.",
 		s, strings.Join(missing, ", "), it))
 }
 
@@ -200,7 +200,7 @@ func (a *App) DenmaGetTags(c echo.Context) error {
 func (a *App) denmaAllSubscribers(c echo.Context) error {
 	u := auth.GetUser(c)
 	if !denmaManageAllLists(&u) || !u.HasPerm("subscribers:manage") {
-		return echo.NewHTTPError(http.StatusForbidden, "Changing the center's tags needs access to all subscribers.")
+		return echo.NewHTTPError(http.StatusForbidden, "Changing the workspace's tags needs access to all subscribers.")
 	}
 	return nil
 }

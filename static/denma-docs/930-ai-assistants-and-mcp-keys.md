@@ -2,7 +2,7 @@
 title: AI assistants and MCP keys
 section: Connecting other systems
 level: advanced
-summary: Let an AI assistant, such as Claude, read and work in your center as one of its users, and know what it will and won't do.
+summary: Let an AI assistant, such as Claude, read and work in your workspace as one of its users, and know what it will and won't do.
 where: /admin/center/mcp Config → MCP
 needs: center:manage
 covers: config.mcp
@@ -52,7 +52,7 @@ These are done in the admin, whatever a key's permissions:
 - Transactional e-mails
 - The e-mails asking for consent: opt-in and re-subscription e-mails
 
-A key can read your center's details, but not change them.
+A key can read your workspace's details, but not change them.
 
 ## It asks before it acts
 

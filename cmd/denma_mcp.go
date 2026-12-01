@@ -383,7 +383,7 @@ func (d *denmaCenters) mcpServe(c echo.Context, rest string) error {
 	ctr := d.get(slug)
 	if ctr == nil {
 		if d.isStarting(slug) {
-			return echo.NewHTTPError(http.StatusServiceUnavailable, "The center is starting. Try again in a minute.")
+			return echo.NewHTTPError(http.StatusServiceUnavailable, "The workspace is starting. Try again in a minute.")
 		}
 		return echo.NewHTTPError(http.StatusForbidden, "There's no key for this center.")
 	}
@@ -404,7 +404,7 @@ func (d *denmaCenters) mcpServe(c echo.Context, rest string) error {
 	u, err = denmaSessionUser(ctr.app.ko, u, err)
 	if err != nil || u.Type != auth.UserTypeUser {
 		d.mcpRefused(c, k, ctr, http.StatusUnauthorized, "the key's user is gone or disabled")
-		return echo.NewHTTPError(http.StatusUnauthorized, "The key's user is no longer in the center, or is disabled.")
+		return echo.NewHTTPError(http.StatusUnauthorized, "The key's user is no longer in the workspace, or is disabled.")
 	}
 	if _, err := d.base.db.Exec(`UPDATE denma.mcp_keys SET uses = uses + 1, last_used_at = NOW() WHERE id = $1`, k.ID); err != nil {
 		lo.Printf("denma: error counting MCP key %d's use: %v", k.ID, err)
@@ -856,7 +856,7 @@ func (a *App) DenmaCreateMCPKey(c echo.Context) error {
 		return denmaInternal(err)
 	}
 	if n >= denmaMCPMaxKeys {
-		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("A center can have at most %d MCP keys.", denmaMCPMaxKeys))
+		return echo.NewHTTPError(http.StatusBadRequest, fmt.Sprintf("A workspace can have at most %d MCP keys.", denmaMCPMaxKeys))
 	}
 	if f.Connector {
 		if err := a.mcpConnectorTaken(cid, u.ID, 0); err != nil {

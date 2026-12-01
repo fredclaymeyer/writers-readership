@@ -12,7 +12,7 @@
 	</header>
 
 	<div class="page-content content vstack gap-6">
-		<p class="text-light">Claude works in a center through the listmonk MCP server, with a key its admins make on Config &rarr; MCP. The server reaches listmonk at <code>{{ $d.MCPURL }}</code>.</p>
+		<p class="text-light">Claude works in a workspace through the listmonk MCP server, with a key its admins make on Config &rarr; MCP. The server reaches listmonk at <code>{{ $d.MCPURL }}</code>.</p>
 
 		<fieldset class="card vstack gap-3" data-testid="mcp-connector">
 			<legend>The claude.ai connector</legend>
@@ -46,17 +46,17 @@
 		</fieldset>
 
 		<fieldset class="card vstack gap-3" data-testid="mcp-all-keys">
-			<legend>Every center's keys ({{ len $d.Keys }})</legend>
+			<legend>Every workspace's keys ({{ len $d.Keys }})</legend>
 			{{- if $d.Keys }}
 			<div class="table-wrapper">
 				<table>
-					<thead><tr><th>Center</th><th>Key</th><th>User</th><th>Can</th><th>Requests</th></tr></thead>
+					<thead><tr><th>Workspace</th><th>Key</th><th>User</th><th>Can</th><th>Requests</th></tr></thead>
 					<tbody>
 						{{- range $d.Keys }}
 						<tr data-testid="hub-mcp-key-row">
 							<td data-label="Center">{{ .Center }}</td>
 							<td data-label="Key">{{ .Name }}<div class="text-light text-8">Made by {{ .CreatedBy }}{{ if .ExpiresAt }}; expires {{ .ExpiresAt.Format "2006-01-02" }}{{ end }}</div></td>
-							<td data-label="User">{{ if .User }}{{ .User }}{{ else }}<span class="text-light">Not in the center now</span>{{ end }}</td>
+							<td data-label="User">{{ if .User }}{{ .User }}{{ else }}<span class="text-light">Not in the workspace now</span>{{ end }}</td>
 							<td data-label="Can"><span class="text-8">{{ len .Permissions }} permission{{ if ne (len .Permissions) 1 }}s{{ end }}</span><div class="text-light text-8">{{ if .PersonalData }}Sees personal data{{ else }}Stand-ins for personal data{{ end }}{{ if .Connector }}; usable from claude.ai{{ end }}</div></td>
 							<td data-label="Requests">{{ .Uses }}{{ if .LastUsedAt }}<div class="text-light text-8">Last {{ .LastUsedAt.Format "2006-01-02 15:04 MST" }}</div>{{ end }}</td>
 						</tr>
@@ -65,7 +65,7 @@
 				</table>
 			</div>
 			{{- else }}
-			<p class="text-light">No center has an MCP key yet.</p>
+			<p class="text-light">No workspace has an MCP key yet.</p>
 			{{- end }}
 		</fieldset>
 	</div>

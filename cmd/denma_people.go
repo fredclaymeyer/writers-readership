@@ -1023,21 +1023,21 @@ func (a *App) DenmaSwitchCenter(c echo.Context) error {
 			return c.Redirect(http.StatusFound, denmaCenterAdmin(ctr)) // cmd/denma_place.go
 		}
 	}
-	return echo.NewHTTPError(http.StatusNotFound, "You're not a user of that center, or your account there is disabled.")
+	return echo.NewHTTPError(http.StatusNotFound, "You're not a user of that workspace, or your account there is disabled.")
 }
 
 // enter signs someone into a center as their account there, and records it in its activity log.
 func (d *denmaCenters) enter(c echo.Context, m denmaMembership) (*denmaCenter, error) {
 	ctr := d.get(m.Slug)
 	if ctr == nil {
-		return nil, echo.NewHTTPError(http.StatusServiceUnavailable, "That center isn't running. Try again in a moment.")
+		return nil, echo.NewHTTPError(http.StatusServiceUnavailable, "That workspace isn't running. Try again in a moment.")
 	}
 	user, err := ctr.app.core.GetUser(m.UserID, "", "")
 	if err != nil {
 		return nil, err
 	}
 	if user.Status != auth.UserStatusEnabled {
-		return nil, echo.NewHTTPError(http.StatusForbidden, "Your account in that center is disabled.")
+		return nil, echo.NewHTTPError(http.StatusForbidden, "Your account in that workspace is disabled.")
 	}
 	// The center's session cookie, and /admin goes back to it (cmd/denma_place.go).
 	if err := ctr.app.auth.SaveSession(user, "", c); err != nil {

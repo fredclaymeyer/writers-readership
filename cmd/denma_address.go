@@ -33,11 +33,11 @@ func denmaCheckAddressInput(s string) (string, error) {
 	s = denmaTidyAddress(s)
 	switch {
 	case s == "":
-		return "", errors.New("Enter the center's postal address: Canada's anti-spam law (CASL) requires it in every campaign and automation e-mail.")
+		return "", nil
 	case len(s) > 500 || strings.Count(s, "\n") >= 6:
 		return "", errors.New("The postal address can be up to 6 lines and 500 characters.")
-	case len(s) < 10 || !strings.ContainsAny(s, "0123456789"):
-		return "", errors.New("Enter the center's full postal address: street or PO box, town, province and postal code.")
+	case len(s) < 10:
+		return "", errors.New("Enter a full mailing address where readers can reach you.")
 	}
 	return s, nil
 }

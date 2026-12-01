@@ -417,7 +417,7 @@ func (a *App) signupServerAuth(c echo.Context, signup bool) (denmaSignupHook, er
 	}
 	c.Set(denmaSignupHookCtx, h)
 	if shared && !denmaHubSignupAllowed(*h.HubHookID) {
-		return h, echo.NewHTTPError(http.StatusTooManyRequests, fmt.Sprintf("At most %d requests a minute, all centers together. Try again in a minute.", denmaHubSignupPerMinute))
+		return h, echo.NewHTTPError(http.StatusTooManyRequests, fmt.Sprintf("At most %d requests a minute, all workspaces together. Try again in a minute.", denmaHubSignupPerMinute))
 	}
 	if !a.signupAllowed(-h.ID, denmaSignupServerPerMinute, time.Minute) {
 		return h, echo.NewHTTPError(http.StatusTooManyRequests, fmt.Sprintf("At most %d requests a minute. Try again in a minute.", denmaSignupServerPerMinute))
@@ -502,7 +502,7 @@ func (a *App) signupTurnOnShared(c echo.Context, hubID int, f denmaSignupHookFor
 		VALUES ($1, 'server', $7, '', $3, $4, $5, $2, $6) ON CONFLICT DO NOTHING RETURNING id`,
 		name, hubID, pq.Array(f.Tags), pq.Array(f.RequestTags), denmaSignupDefaultPerHour, denmaAPIWho(c), "shared:"+strconv.Itoa(hubID)).Scan(&id)
 	if errors.Is(err, sql.ErrNoRows) {
-		return 0, echo.NewHTTPError(http.StatusConflict, "It's on in this center already.")
+		return 0, echo.NewHTTPError(http.StatusConflict, "It's on in this workspace already.")
 	}
 	if err != nil {
 		return 0, denmaInternal(err)

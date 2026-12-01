@@ -3,8 +3,8 @@
 {{/* denma: the hub's Centers page (assets/js/views/denma-hub-centers.js, cmd/denma_hub.go). */}}
 <section class="denma-hub denma-dash" x-data="denmaHubCenters" x-cloak>
 	<header class="page-header hstack justify-between">
-		<h1 class="page-title">Centers <span class="text-light" x-text="centers.length ? `(${centers.length})` : ''"></span></h1>
-		<a href="{{ URI "/admin/centers/new" }}" class="button" data-variant="primary" data-testid="btn-new">{{ Icon "plus" }} New center</a>
+		<h1 class="page-title">Workspaces <span class="text-light" x-text="centers.length ? `(${centers.length})` : ''"></span></h1>
+		<a href="{{ URI "/admin/centers/new" }}" class="button" data-variant="primary" data-testid="btn-new">{{ Icon "plus" }} New workspace</a>
 	</header>
 
 	<article class="card denma-stats denma-hub-centers">
@@ -85,13 +85,13 @@
 						</tr>
 					</template>
 					<template x-if="!busy && !centers.length">
-						<tr><td colspan="8" class="text-light">No centers yet. Create the first with New center.</td></tr>
+						<tr><td colspan="8" class="text-light">No workspaces yet. Create the first with New center.</td></tr>
 					</template>
 				</tbody>
 			</table>
 		</div>
 		{{ template "denma-pager" }}
-		<p class="denma-stat-note">Figures are for campaigns started in the period. A disabled center keeps its data, but its pages and e-mail links stop working until it's enabled.</p>
+		<p class="denma-stat-note">Figures are for campaigns started in the period. A disabled workspace keeps its data, but its pages and e-mail links stop working until it's enabled.</p>
 	</article>
 </section>
 <script type="module" src="{{ URI "/admin/static/js/views/denma-hub-centers.js" }}?v={{ .AssetVersion }}" defer></script>

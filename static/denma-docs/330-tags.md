@@ -8,9 +8,9 @@ needs: subscribers:get_all
 covers: subscribers.tags
 ---
 
-A tag is a label on a contact, such as *volunteer* or *retreat-2026*. Unlike a list, nobody joins a tag: your center gives it. Contacts never see their tags.
+A tag is a label on a contact, such as *volunteer* or *poetry-2026*. Unlike a list, nobody joins a tag: your workspace gives it. Contacts never see their tags.
 
-Tags are your center's own. You add them on the Tags page first, then give them to contacts.
+Tags are your workspace's own. You add them on the Tags page first, then give them to contacts.
 
 ## The Tags page
 
@@ -32,7 +32,7 @@ Tags are your center's own. You add them on the Tags page first, then give them 
 - **One contact:** open them, pick the tag under Tags, and choose [[ui globals.buttons.save]].
 - **Many contacts:** tick them on [[go /admin/subscribers Contacts → All contacts]], or search for them, then choose [[ui "Tags"]] in the menu above the table. Choose [[ui globals.buttons.add]] or [[ui globals.buttons.remove]], pick the tags, and save.
 
-Imports and sign-up webhooks can give tags too. Only tags your center already has can be given: the admin refuses others, and imports and webhooks leave them out, unless a superadmin let a webhook add tags. An import's preview offers to add a file's new tags first.
+Imports and sign-up webhooks can give tags too. Only tags your workspace already has can be given: the admin refuses others, and imports and webhooks leave them out, unless a superadmin let a webhook add tags. An import's preview offers to add a file's new tags first.
 
 ## Sending to a tag
 

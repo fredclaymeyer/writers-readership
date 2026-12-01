@@ -39,5 +39,5 @@ Contacts added by the [sending API](/docs/the-sending-api) are left out, as they
 The confirmation before it starts says how many will be picked, and if fewer are left than you asked for. Afterwards, the campaign's page says what it led to: how many opened, clicked, unsubscribed or complained.
 
 ::: note
-While complaints across all centers' e-mail are too high, nobody is picked: the campaign goes to its lists and tags only, and its page says why. A campaign going only to another list isn't started then.
+While complaints across all workspaces' e-mail are too high, nobody is picked: the campaign goes to its lists and tags only, and its page says why. A campaign going only to another list isn't started then.
 :::

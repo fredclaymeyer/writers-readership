@@ -7,7 +7,7 @@ where: /admin/subscribers/import Contacts → Import
 needs: subscribers:import
 ---
 
-Moving from another system, you bring its history too: when each person agreed, and who unsubscribed or bounced there. Your center then treats them as if it had happened here. Start with [importing contacts](/docs/importing-contacts).
+Moving from another system, you bring its history too: when each person agreed, and who unsubscribed or bounced there. Your workspace then treats them as if it had happened here. Start with [importing contacts](/docs/importing-contacts).
 
 ## Keeping the consent dates
 
@@ -25,7 +25,7 @@ A record is kept only when it's good:
 
 A row without a good record is still imported, without one. Someone who already has a consent record keeps theirs. Someone you already have, without one, gets the file's only if [[ui import.overwriteUserInfo]] is on.
 
-Your center notes which import each record came from. Other columns, such as Mailchimp's `OPTIN_TIME`, aren't read: put the date in the attributes.
+Your workspace notes which import each record came from. Other columns, such as Mailchimp's `OPTIN_TIME`, aren't read: put the date in the attributes.
 
 ::: warn
 A consent record says the person agreed. Keep only dates the other system really recorded.
@@ -43,7 +43,7 @@ Everyone in the file is blocklisted. Contacts you already have are only blocklis
 |---|---|
 | [[ui "An admin's choice"]] | An admin's blocklisting, which an admin can undo |
 | [[ui "They unsubscribed themselves"]] | Their own unsubscribe: only they can subscribe again, by signing up and confirming |
-| [[ui "Their address bounced"]] | A bounce, in this center only. An admin can still enable one on purpose |
+| [[ui "Their address bounced"]] | A bounce, in this workspace only. An admin can still enable one on purpose |
 
 Give the date it happened in the attributes, as `unsubscribed_at` or `bounced_at`, written as consent dates are. Without one, it's dated the day of the import. The preview says how many are dated each way.
 

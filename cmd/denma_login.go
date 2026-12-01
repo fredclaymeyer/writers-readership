@@ -354,7 +354,7 @@ func (a *App) DenmaLoginCenters(c echo.Context) error {
 			}
 		}
 	}
-	return c.Render(http.StatusOK, "denma-login-centers", denmaLoginPage{Title: "Choose a center", Centers: ms})
+	return c.Render(http.StatusOK, "denma-login-centers", denmaLoginPage{Title: "Choose a workspace", Centers: ms})
 }
 
 // DenmaForgot e-mails a person a link to set a new password, and has the hub do so for a superadmin.
