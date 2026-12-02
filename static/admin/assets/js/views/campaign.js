@@ -39,7 +39,7 @@ function toLocalInput(iso) {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
-function component(camp, sel) {
+function component(camp, sel, writingURL) {
   const c = camp || {};
   const isNew = !c.id;
 
@@ -61,6 +61,7 @@ function component(camp, sel) {
     ...denmaHistory({ kind: 'campaign', id() { return this.form.id; }, canRestore() { return this.canEdit; } }), // denma
     ...denmaEditing({ kind: 'campaign', id() { return this.form.id; }, editable() { return this.canEdit; } }), // denma
     isNew,
+    writingNote: '',
     activeTab: 'campaign',
     contentReady: false,
     editorReady: false,
@@ -314,6 +315,21 @@ function component(camp, sel) {
         attribs: p.attribs,
         media: p.media,
       };
+
+      if (writingURL) {
+        const body = document.createElement('div');
+        for (const paragraph of this.writingNote.trim().split(/\n\s*\n/).filter(Boolean)) {
+          const el = document.createElement('p');
+          el.textContent = paragraph;
+          body.append(el);
+        }
+        const link = document.createElement('a');
+        link.href = writingURL;
+        link.textContent = c.name;
+        body.appendChild(document.createElement('p')).appendChild(link);
+        data.body = body.innerHTML.replaceAll('{', '&#123;');
+        data.template_id = p.template_id;
+      }
 
       const d = await api('campaigns', '/campaigns', 'POST', data);
       this._saved = true;

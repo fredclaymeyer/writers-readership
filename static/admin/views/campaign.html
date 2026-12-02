@@ -10,11 +10,12 @@
 	window._lists = {{ ToJSON $d.AllLists }};
 	window._templates = {{ ToJSON $d.Templates }};
 	const _camp = {{ ToJSON $c }};
+	const _writingURL = {{ $d.WritingURL }};
 	const _sel = {{ ToJSON $d.SelectedListIDs }};
 	window._denmaPlainAuto = {{ $d.DenmaPlainAuto }}; // denma
 </script>
 
-<section class="campaign" x-data="campaignView(_camp, _sel)" @keydown.ctrl.s.window.prevent="onSaveShortcut" @keydown.meta.s.window.prevent="onSaveShortcut">
+<section class="campaign" x-data="campaignView(_camp, _sel, _writingURL)" @keydown.ctrl.s.window.prevent="onSaveShortcut" @keydown.meta.s.window.prevent="onSaveShortcut">
 	{{- $showActions := and (not $isNew) $canManage -}}
 	{{- $showPreview := not $isNew -}}
 	{{- $showRight := or $showActions $showPreview -}}
@@ -27,7 +28,7 @@
 					{{ template "avatar" dict "Seed" $seed "Name" $c.Name }}
 				{{- end }}
 				<h1 class="page-title"{{ if not $isNew }} title="{{ $c.Name }}"{{ end }}>{{/* denma: the full name when it's cut short */}}
-					{{- if $isNew }}{{ .L.T "campaigns.newCampaign" }}
+					{{- if $d.WritingURL }}Email my readers{{ else if $isNew }}{{ .L.T "campaigns.newCampaign" }}
 					{{- else }}{{ $c.Name }}{{ end }}
 				</h1>
 				{{- if not $isNew }}
@@ -52,7 +53,15 @@
 
 	{{- with $d.DenmaFailures }}{{ template "denma-send-failures" dict "Root" $ "F" . "Campaign" $c "CanResend" (and $canManage $canSend) }}{{ end }}{{/* denma: cmd/denma_retries.go */}}
 
-	{{- if $isNew }}
+	{{- if $d.WritingURL }}
+		<form class="form" @submit.prevent="isLoading('campaigns') || onCreate('content')">
+			<label data-field>Subject <input required maxlength="200" x-model="form.subject"></label>
+			<label data-field>Personal note <textarea rows="5" x-model="writingNote"></textarea></label>
+			<p><a href="{{ $d.WritingURL }}">{{ $c.Name }}</a></p>
+			{{ template "list-selector" dict "Root" . "Model" "form.lists" "ListID" "writing-lists" "Label" "globals.terms.lists" "Placeholder" "campaigns.sendToLists" "Disabled" "!canEdit" }}
+			<button type="submit" data-variant="primary" :disabled="isLoading('campaigns')">Save and open draft</button>
+		</form>
+	{{- else if $isNew }}
 		<div role="tablist">
 			<a role="tab" aria-selected="true">{{ Icon "mail" }} {{ .L.Tc "globals.terms.campaign" 1 }}</a>
 			<a role="tab" href="#" data-cy="tab-new-content" @click.prevent="isLoading('campaigns') || onCreate('content')">{{ Icon "file-text" }} {{ .L.T "campaigns.content" }}</a>{{/* denma: saves it as a draft first (cmd/denma_drafts.go) */}}

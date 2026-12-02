@@ -75,6 +75,7 @@ type campaignsView struct {
 
 // campaignView is the admin page view for creating/editing a single campaign.
 type campaignView struct {
+	WritingURL string
 	adminView
 
 	IsNew           bool
@@ -121,6 +122,30 @@ func (a *App) ViewNewCampaign(c echo.Context) error {
 		DenmaReplyTo:    a.denmaReplyTo(),      // denma
 		DenmaAttachMB:   a.denmaAttachMB(),     // denma
 		DenmaAttachTab:  a.denmaAttachTab(nil), // denma
+	}
+
+	if raw := c.QueryParam("writing_url"); raw != "" {
+		page, err := url.Parse(raw)
+		site, siteErr := url.Parse(denmaContactOf(a.ko.String("denma.center")).Website)
+		title := strings.Join(strings.Fields(c.QueryParam("writing_title")), " ")
+		if err != nil || siteErr != nil || page.Scheme != "https" || page.Host == "" ||
+			page.User != nil || !strings.EqualFold(page.Host, site.Host) ||
+			!strings.HasPrefix(page.Path+"/", strings.TrimRight(site.Path, "/")+"/") ||
+			title == "" || len([]rune(title)) > 200 || len(raw) > 3000 {
+			return echo.NewHTTPError(http.StatusBadRequest, "Check that this writer’s website is set in Readership under Config → General, then open the piece again from WordPress.")
+		}
+		data.WritingURL = page.String()
+		data.Campaign.Name = title
+		data.Campaign.Subject = strings.ReplaceAll(title, "{{", "{ {")
+		data.Campaign.ContentType = models.CampaignContentTypeRichtext
+		if len(selIDs) == 0 {
+			for _, l := range allLists {
+				if l.Name == "Newsletter" && l.Type == "public" {
+					data.SelectedListIDs = []int{l.ID}
+					break
+				}
+			}
+		}
 	}
 
 	return c.Render(http.StatusOK, "admin-campaign", data)
