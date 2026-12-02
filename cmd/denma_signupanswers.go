@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/knadh/listmonk/models"
 	"github.com/labstack/echo/v4"
 	"github.com/lib/pq"
 )
@@ -23,25 +22,14 @@ func (a *App) denmaSignupDomain(email string) error {
 	return nil
 }
 
-// denmaSubFormLists is a public sign-up's lists: double opt-in ones it names, else public ones.
+// denmaSubFormLists is a public sign-up's lists: active public lists, optionally limited to the requested UUIDs.
 func (a *App) denmaSubFormLists(uuids []string) []string {
 	out := []string{}
-	if err := a.db.Select(&out, `SELECT uuid::TEXT FROM lists WHERE optin = 'double' AND CASE
-		WHEN CARDINALITY($1::TEXT[]) > 0 THEN uuid::TEXT IN (SELECT LOWER(u) FROM UNNEST($1::TEXT[]) u)
-		ELSE type = 'public' AND status = 'active' END ORDER BY id`, pq.StringArray(uuids)); err != nil {
+	if err := a.db.Select(&out, `SELECT uuid::TEXT FROM lists WHERE type = 'public' AND status = 'active'
+		AND (COALESCE(CARDINALITY($1::TEXT[]), 0) = 0 OR uuid::TEXT IN (SELECT LOWER(u) FROM UNNEST($1::TEXT[]) u))
+		ORDER BY id`, pq.StringArray(uuids)); err != nil {
 		a.log.Printf("denma: error reading the lists for a public sign-up: %v", err)
 		return nil
-	}
-	return out
-}
-
-// denmaDoubleOptin is the double opt-in lists of lists, which a public sign-up joins.
-func denmaDoubleOptin(lists []models.List) []models.List {
-	out := lists[:0]
-	for _, l := range lists {
-		if l.Optin == models.ListOptinDouble {
-			out = append(out, l)
-		}
 	}
 	return out
 }

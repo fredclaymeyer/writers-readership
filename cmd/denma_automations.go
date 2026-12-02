@@ -488,7 +488,7 @@ func denmaDefaultAutomation(db *sqlx.DB) error {
 		return err
 	}
 	if err := tx.Get(&news, `INSERT INTO lists (uuid, name, type, optin, tags, description)
-		VALUES ($1, 'Newsletter', 'public', 'double', '{}', 'Everyone who has signed up and confirmed.')
+		VALUES ($1, 'Newsletter', 'public', 'single', '{}', 'Readers who have signed up for the newsletter.')
 		RETURNING id`, uuid.Must(uuid.NewV4()).String()); err != nil {
 		return err
 	}
