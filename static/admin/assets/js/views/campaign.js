@@ -144,7 +144,11 @@ function component(camp, sel, writerLetter) {
         }
       });
       if (!isNew && new URLSearchParams(location.search).get('preview') === '1') {
-        this.$nextTick(() => this.onPreviewContent());
+        // The draft is already saved. Preview the stored email directly.
+        this.$nextTick(() => {
+          this.$refs.previewFrame.src = `${urls.api}/campaigns/${this.form.id}/preview`;
+          this.$refs.previewDialog.showModal();
+        });
       }
       this.denmaUnsavedInit(); // denma: denma-unsaved.js
       this.denmaEditingStart(); // denma: denma-versions.js

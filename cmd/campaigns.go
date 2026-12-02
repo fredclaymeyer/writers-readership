@@ -136,7 +136,7 @@ func (a *App) ViewNewCampaign(c echo.Context) error {
 			return echo.NewHTTPError(http.StatusBadRequest, "Check that this writer’s website is set in Readership under Config → General, then open the piece again from WordPress.")
 		}
 		data.WriterLetter = true
-		data.Campaign.Body = fmt.Sprintf(`<p><br></p><p><a href="%s">Read %s</a></p>`, template.HTMLEscapeString(page.String()), template.HTMLEscapeString(title))
+		data.Campaign.Body = fmt.Sprintf(`<p><br></p><p><a href="%s">%s</a></p>`, template.HTMLEscapeString(page.String()), template.HTMLEscapeString(title))
 		data.Campaign.Name = title
 		data.Campaign.Subject = strings.ReplaceAll(title, "{{", "{ {")
 	}
