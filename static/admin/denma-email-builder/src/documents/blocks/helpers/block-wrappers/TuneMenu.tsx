@@ -7,7 +7,7 @@ import { TEditorBlock } from '../../../editor/core';
 import { resetDocument, setSelectedBlockId, useDocument } from '../../../editor/EditorContext';
 import { ColumnsContainerProps } from '../../ColumnsContainer/ColumnsContainerPropsSchema';
 
-import { beginBlockDrag, endBlockDrag } from '../blockDrag';
+import { BlockDragContext } from '../blockDrag';
 
 const sx: SxProps = {
   position: 'absolute',
@@ -23,6 +23,7 @@ type Props = {
 };
 export default function TuneMenu({ blockId }: Props) {
   const document = useDocument();
+  const drag = React.useContext(BlockDragContext);
 
   const handleDeleteClick = () => {
     const filterChildrenIds = (childrenIds: string[] | null | undefined) => {
@@ -249,9 +250,8 @@ export default function TuneMenu({ blockId }: Props) {
     <Paper sx={sx} onClick={(ev) => ev.stopPropagation()}>
       <Stack>
         <Tooltip title="Drag to reorder" placement="left-start">
-          <IconButton draggable aria-label="Drag to reorder" sx={{ cursor: 'grab' }}
-            onDragStart={(e) => { e.stopPropagation(); beginBlockDrag(blockId, e.dataTransfer); }}
-            onDragEnd={endBlockDrag}>
+          <IconButton aria-label="Drag to reorder" sx={{ cursor: 'grab', touchAction: 'none' }}
+            onPointerDown={(event) => drag(blockId, event)}>
             <DragIndicatorOutlined fontSize="small" />
           </IconButton>
         </Tooltip>

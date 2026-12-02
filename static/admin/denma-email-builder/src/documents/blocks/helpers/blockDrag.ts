@@ -1,15 +1,3 @@
-let moving: string | null = null;
+import { createContext, PointerEvent } from 'react';
 
-export function beginBlockDrag(id: string, transfer: DataTransfer) {
-  moving = id;
-  transfer.effectAllowed = 'move';
-  transfer.setData('application/x-readership-block', id);
-}
-
-export function movingBlock(transfer: DataTransfer) {
-  return transfer.types.includes('application/x-readership-block') ? moving : null;
-}
-
-export function endBlockDrag() {
-  moving = null;
-}
+export const BlockDragContext = createContext<(id: string, event: PointerEvent<HTMLButtonElement>) => void>(() => {});

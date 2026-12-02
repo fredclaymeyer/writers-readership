@@ -4,7 +4,7 @@ import { TEditorBlock } from '../../../editor/core';
 import EditorBlock from '../../../editor/EditorBlock';
 
 import { useDocument } from '../../../editor/EditorContext';
-import { movingBlock, endBlockDrag } from '../blockDrag';
+import { BlockDragContext } from '../blockDrag';
 
 import AddBlockButton from './AddBlockMenu';
 
@@ -25,21 +25,44 @@ export type EditorChildrenIdsProps = {
 export default function EditorChildrenIds({ childrenIds, onChange }: EditorChildrenIdsProps) {
   const document = useDocument();
   const [marker, setMarker] = React.useState('');
-  React.useEffect(() => {
-    const clear = () => setMarker('');
-    window.addEventListener('dragend', clear);
-    return () => window.removeEventListener('dragend', clear);
-  }, []);
-
-  const dropPosition = (event: React.DragEvent, childId: string) => {
-    const id = movingBlock(event.dataTransfer);
-    if (!id || !childrenIds?.includes(id) || id === childId) return null;
-    const rect = event.currentTarget.getBoundingClientRect();
-    const after = event.clientY >= rect.top + rect.height / 2;
+  const nodes = React.useRef(new Map<string, HTMLDivElement>());
+  const drag = (id: string, event: React.PointerEvent<HTMLButtonElement>) => {
+    if (event.button !== 0 || !childrenIds?.includes(id)) return;
     event.preventDefault();
     event.stopPropagation();
-    event.dataTransfer.dropEffect = 'move';
-    return { id, after };
+    const handle = event.currentTarget;
+    const pointer = event.pointerId;
+    handle.setPointerCapture(pointer);
+    const targetAt = (e: PointerEvent) => {
+      for (const [target, node] of nodes.current) {
+        if (target === id) continue;
+        const rect = node.getBoundingClientRect();
+        if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+          return { target, after: e.clientY >= (rect.top + rect.bottom) / 2 };
+        }
+      }
+      return null;
+    };
+    const move = (e: PointerEvent) => {
+      if (e.pointerId !== pointer) return;
+      const pos = targetAt(e);
+      setMarker(pos ? pos.target + (pos.after ? '-after' : '-before') : '');
+    };
+    const finish = (e: PointerEvent) => {
+      if (e.pointerId !== pointer) return;
+      handle.removeEventListener('pointermove', move);
+      handle.removeEventListener('pointerup', finish);
+      handle.removeEventListener('lostpointercapture', finish);
+      setMarker('');
+      const pos = e.type === 'pointerup' && targetAt(e);
+      if (!pos) return;
+      const ordered = childrenIds.filter((child) => child !== id);
+      ordered.splice(ordered.indexOf(pos.target) + Number(pos.after), 0, id);
+      onChange({ blockId: id, block: document[id], childrenIds: ordered });
+    };
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('pointerup', finish);
+    handle.addEventListener('lostpointercapture', finish);
   };
 
   const appendBlock = (block: TEditorBlock) => {
@@ -67,36 +90,20 @@ export default function EditorChildrenIds({ childrenIds, onChange }: EditorChild
   }
 
   return (
-    <>
+    <BlockDragContext.Provider value={drag}>
       {childrenIds.map((childId, i) => (
         <Fragment key={childId}>
           <AddBlockButton onSelect={(block) => insertBlock(block, i)} />
           <div
             style={{ boxShadow: marker === childId + '-before' ? 'inset 0 3px #1664d9' :
               marker === childId + '-after' ? 'inset 0 -3px #1664d9' : undefined }}
-            onDragOver={(event) => {
-              const position = dropPosition(event, childId);
-              if (position) setMarker(childId + (position.after ? '-after' : '-before'));
-            }}
-            onDragLeave={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setMarker('');
-            }}
-            onDrop={(event) => {
-              const position = dropPosition(event, childId);
-              if (!position) return;
-              const { id, after } = position;
-              const ordered = childrenIds.filter((child) => child !== id);
-              ordered.splice(ordered.indexOf(childId) + Number(after), 0, id);
-              setMarker('');
-              endBlockDrag();
-              onChange({ blockId: id, block: document[id], childrenIds: ordered });
-            }}
+            ref={(node) => { if (node) nodes.current.set(childId, node); else nodes.current.delete(childId); }}
           >
             <EditorBlock id={childId} />
           </div>
         </Fragment>
       ))}
       <AddBlockButton onSelect={appendBlock} />
-    </>
+    </BlockDragContext.Provider>
   );
 }
