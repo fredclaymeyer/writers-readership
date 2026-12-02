@@ -2,9 +2,31 @@
 {{ define "denma-sidebar" }}
 {{- $u := .Data.Profile }}
 {{- $p := .Data.PageID }}
-<nav class="denma-menu">
+{{- $workspace := DenmaInCenter }}
+{{- $preview := and $workspace (eq $u.UserRole.ID 1) }}
+<nav class="denma-menu"{{ if $preview }}
+	x-data="{ writerMenu: false, switchMenu() { this.writerMenu = !this.writerMenu; sessionStorage.setItem('readership-writer-menu', this.writerMenu ? '1' : '0'); } }"
+	x-init="const requested = new URLSearchParams(location.search).get('writer_view'); if (requested === '1') sessionStorage.setItem('readership-writer-menu', '1'); writerMenu = sessionStorage.getItem('readership-writer-menu') === '1'"{{ end }}>
 	{{- if eq $p "docs" }}{{ template "denma-docs-nav" . }}{{ else }}{{/* the docs' contents (partials/denma/docs.html) */}}
-	<ul>
+	{{- if $workspace }}
+	<ul aria-label="Writer menu"{{ if $preview }} x-cloak x-show="writerMenu"{{ end }}>
+		<li class="denma-menu-place">{{ .SiteName }}</li>
+		{{- if Can $u "campaigns:manage" "campaigns:manage_all" }}
+		<li><a href="{{ URI "/admin/campaigns/new" }}?letter=1" {{ IsNav $p "campaigns.new" }}>{{ template "denma-icon" "plus" }}<span>Write a letter</span></a></li>
+		{{- end }}
+		{{- if Can $u "campaigns:get" "campaigns:get_all" }}
+		<li><a href="{{ URI "/admin/campaigns" }}" {{ IsNav $p "campaigns.all" }}>{{ template "denma-icon" "email-outline" }}<span>My letters</span></a></li>
+		{{- end }}
+		{{- if Can $u "subscribers:get" "subscribers:get_all" }}
+		<li><a href="{{ URI "/admin/subscribers" }}?status=subscribed" {{ IsNav $p "subscribers.subscribed" }}>{{ template "denma-icon" "account-multiple" }}<span>My readers</span></a></li>
+		{{- end }}
+		{{- if DenmaPublicForms }}
+		<li><a href="{{ URI "/subscription/form" }}">{{ template "denma-icon" "newspaper-variant-outline" }}<span>Public signup form</span></a></li>
+		{{- end }}
+	</ul>
+	{{- end }}
+	{{- if or (not $workspace) $preview }}
+	<ul{{ if $preview }} x-cloak x-show="!writerMenu"{{ end }}>
 		{{- if DenmaHubURL }}{{/* the center or hub shown (cmd/denma_place.go) */}}
 		<li class="denma-menu-place" data-testid="place-name">{{ .SiteName }}</li>
 		{{- end }}
@@ -195,6 +217,10 @@
 		</li>
 		{{- end }}
 	</ul>
+	{{- end }}
+	{{- if $preview }}
+	<button class="outline small writer-menu-toggle" type="button" @click="switchMenu()" x-text="writerMenu ? 'Show admin menu' : 'Preview writer menu'"></button>
+	{{- end }}
 	{{- end }}
 
 	{{- /* Phones: Refresh, Docs and the user's items, as in 6.2.0's menu. */}}

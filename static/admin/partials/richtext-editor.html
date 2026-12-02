@@ -2,7 +2,7 @@
 {{- $root := .Root -}}
 {{- $L := $root.L -}}
 {{- $f := "richtext-icons.svg" -}}
-<richtext-editor {{ if .Disabled }}disabled{{ end }} @input="form.body = $event.target.value">
+<richtext-editor {{ if .Disabled }}disabled{{ end }} @input.self="form.body = $el.value">
 	<textarea data-rte-source hidden>{{ .Body }}</textarea>
 
 	<div class="rte-toolbar" role="toolbar" aria-label="{{ $L.T "campaigns.editor.toolbar" }}">
@@ -161,7 +161,7 @@
 		</ot-dropdown>
 	</div>
 
-	<div class="rte-content" data-rte-content x-ignore></div>{{/* denma: x-ignore (cmd/denma_csp.go) */}}
+	<div class="rte-content" data-rte-content {{ if .WriterLetter }}role="textbox" aria-label="Letter body" aria-multiline="true"{{ end }} x-ignore></div>{{/* denma: x-ignore (cmd/denma_csp.go) */}}
 
 	<div class="rte-statusbar">
 		<span data-rte-path class="rte-path"></span>

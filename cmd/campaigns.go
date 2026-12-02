@@ -75,7 +75,7 @@ type campaignsView struct {
 
 // campaignView is the admin page view for creating/editing a single campaign.
 type campaignView struct {
-	WritingURL string
+	WriterLetter bool
 	adminView
 
 	IsNew           bool
@@ -124,6 +124,7 @@ func (a *App) ViewNewCampaign(c echo.Context) error {
 		DenmaAttachTab:  a.denmaAttachTab(nil), // denma
 	}
 
+	data.WriterLetter = c.QueryParam("letter") == "1"
 	if raw := c.QueryParam("writing_url"); raw != "" {
 		page, err := url.Parse(raw)
 		site, siteErr := url.Parse(denmaContactOf(a.ko.String("denma.center")).Website)
@@ -134,9 +135,12 @@ func (a *App) ViewNewCampaign(c echo.Context) error {
 			title == "" || len([]rune(title)) > 200 || len(raw) > 3000 {
 			return echo.NewHTTPError(http.StatusBadRequest, "Check that this writer’s website is set in Readership under Config → General, then open the piece again from WordPress.")
 		}
-		data.WritingURL = page.String()
+		data.WriterLetter = true
+		data.Campaign.Body = fmt.Sprintf(`<p><br></p><p><a href="%s">Read %s</a></p>`, template.HTMLEscapeString(page.String()), template.HTMLEscapeString(title))
 		data.Campaign.Name = title
 		data.Campaign.Subject = strings.ReplaceAll(title, "{{", "{ {")
+	}
+	if data.WriterLetter {
 		data.Campaign.ContentType = models.CampaignContentTypeRichtext
 		if len(selIDs) == 0 {
 			for _, l := range allLists {

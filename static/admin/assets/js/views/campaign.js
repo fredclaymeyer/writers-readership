@@ -39,7 +39,7 @@ function toLocalInput(iso) {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
-function component(camp, sel, writingURL) {
+function component(camp, sel, writerLetter) {
   const c = camp || {};
   const isNew = !c.id;
 
@@ -61,7 +61,7 @@ function component(camp, sel, writingURL) {
     ...denmaHistory({ kind: 'campaign', id() { return this.form.id; }, canRestore() { return this.canEdit; } }), // denma
     ...denmaEditing({ kind: 'campaign', id() { return this.form.id; }, editable() { return this.canEdit; } }), // denma
     isNew,
-    writingNote: '',
+    creatingLetter: false,
     activeTab: 'campaign',
     contentReady: false,
     editorReady: false,
@@ -143,6 +143,9 @@ function component(camp, sel, writingURL) {
           this.onPickMedia(e.data.media);
         }
       });
+      if (!isNew && new URLSearchParams(location.search).get('preview') === '1') {
+        this.$nextTick(() => this.onPreviewContent());
+      }
       this.denmaUnsavedInit(); // denma: denma-unsaved.js
       this.denmaEditingStart(); // denma: denma-versions.js
       this.denmaDripLoad(); // denma: denma-drip.js
@@ -292,6 +295,7 @@ function component(camp, sel, writingURL) {
     },
 
     async onCreate(tab) {
+      if (writerLetter && (this.creatingLetter || !this.$refs.letterSubject.reportValidity())) return;
       const p = this._payload();
       if (!p) {
         return;
@@ -316,24 +320,22 @@ function component(camp, sel, writingURL) {
         media: p.media,
       };
 
-      if (writingURL) {
-        const body = document.createElement('div');
-        for (const paragraph of this.writingNote.trim().split(/\n\s*\n/).filter(Boolean)) {
-          const el = document.createElement('p');
-          el.textContent = paragraph;
-          body.append(el);
-        }
-        const link = document.createElement('a');
-        link.href = writingURL;
-        link.textContent = c.name;
-        body.appendChild(document.createElement('p')).appendChild(link);
-        data.body = body.innerHTML.replaceAll('{', '&#123;');
+      if (writerLetter) {
+        data.name = p.subject.trim();
+        data.body = (p.body || '').replaceAll('{', '&#123;');
         data.template_id = p.template_id;
       }
 
-      const d = await api('campaigns', '/campaigns', 'POST', data);
+      if (writerLetter) this.creatingLetter = true;
+      let d;
+      try {
+        d = await api('campaigns', '/campaigns', 'POST', data);
+      } finally {
+        this.creatingLetter = false;
+      }
       this._saved = true;
-      u.redirect(`${urls.admin}/campaigns/${d.id}#tab=${typeof tab === 'string' ? tab : 'content'}`, { message: i18n.ts('globals.messages.created', { name: d.name }) }); // denma: the tab clicked
+      const destination = tab === 'preview' ? '?preview=1#tab=content' : `#tab=${typeof tab === 'string' ? tab : 'content'}`;
+      u.redirect(`${urls.admin}/campaigns/${d.id}${destination}`, { message: i18n.ts('globals.messages.created', { name: d.name }) }); // denma: the tab clicked
     },
 
     async onSave() {

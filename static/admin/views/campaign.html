@@ -10,12 +10,12 @@
 	window._lists = {{ ToJSON $d.AllLists }};
 	window._templates = {{ ToJSON $d.Templates }};
 	const _camp = {{ ToJSON $c }};
-	const _writingURL = {{ $d.WritingURL }};
+	const _writerLetter = {{ $d.WriterLetter }};
 	const _sel = {{ ToJSON $d.SelectedListIDs }};
 	window._denmaPlainAuto = {{ $d.DenmaPlainAuto }}; // denma
 </script>
 
-<section class="campaign" x-data="campaignView(_camp, _sel, _writingURL)" @keydown.ctrl.s.window.prevent="onSaveShortcut" @keydown.meta.s.window.prevent="onSaveShortcut">
+<section class="campaign" x-data="campaignView(_camp, _sel, _writerLetter)" @keydown.ctrl.s.window.prevent="onSaveShortcut" @keydown.meta.s.window.prevent="onSaveShortcut">
 	{{- $showActions := and (not $isNew) $canManage -}}
 	{{- $showPreview := not $isNew -}}
 	{{- $showRight := or $showActions $showPreview -}}
@@ -28,7 +28,7 @@
 					{{ template "avatar" dict "Seed" $seed "Name" $c.Name }}
 				{{- end }}
 				<h1 class="page-title"{{ if not $isNew }} title="{{ $c.Name }}"{{ end }}>{{/* denma: the full name when it's cut short */}}
-					{{- if $d.WritingURL }}Email my readers{{ else if $isNew }}{{ .L.T "campaigns.newCampaign" }}
+					{{- if $d.WriterLetter }}Email my readers{{ else if $isNew }}{{ .L.T "campaigns.newCampaign" }}
 					{{- else }}{{ $c.Name }}{{ end }}
 				</h1>
 				{{- if not $isNew }}
@@ -53,14 +53,19 @@
 
 	{{- with $d.DenmaFailures }}{{ template "denma-send-failures" dict "Root" $ "F" . "Campaign" $c "CanResend" (and $canManage $canSend) }}{{ end }}{{/* denma: cmd/denma_retries.go */}}
 
-	{{- if $d.WritingURL }}
-		<form class="form" @submit.prevent="isLoading('campaigns') || onCreate('content')">
-			<label data-field>Subject <input required maxlength="200" x-model="form.subject"></label>
-			<label data-field>Personal note <textarea rows="5" x-model="writingNote"></textarea></label>
-			<p><a href="{{ $d.WritingURL }}">{{ $c.Name }}</a></p>
-			{{ template "list-selector" dict "Root" . "Model" "form.lists" "ListID" "writing-lists" "Label" "globals.terms.lists" "Placeholder" "campaigns.sendToLists" "Disabled" "!canEdit" }}
-			<button type="submit" data-variant="primary" :disabled="isLoading('campaigns')">Save and open draft</button>
-		</form>
+	{{- if $d.WriterLetter }}
+		<div class="writer-compose">
+			<label data-field>Subject <input x-ref="letterSubject" required maxlength="200" placeholder="Subject of your letter" x-model="form.subject"></label>
+			{{ template "list-selector" dict "Root" . "Model" "form.lists" "ListID" "writing-lists" "LabelText" "Send to" "Placeholder" "campaigns.sendToLists" "Disabled" "!canEdit" }}
+			<article class="writer-paper" aria-label="Letter">
+				<header><small>From</small><strong>{{ .SiteName }}</strong></header>
+				{{ template "richtext-editor" dict "Root" . "Body" $c.Body "WriterLetter" true }}
+			</article>
+			<div class="writer-actions">
+				<button type="button" data-variant="primary" @click="onCreate('preview')" :disabled="isLoading('campaigns')">Save draft and preview</button>
+				<span>You can review the email before sending.</span>
+			</div>
+		</div>
 	{{- else if $isNew }}
 		<div role="tablist">
 			<a role="tab" aria-selected="true">{{ Icon "mail" }} {{ .L.Tc "globals.terms.campaign" 1 }}</a>
@@ -137,7 +142,7 @@
 </section>
 
 <script type="module" src="{{ URI "/admin/static/js/views/campaign.js" }}?v={{ .AssetVersion }}" defer></script>
-{{- if not $isNew }}
+{{- if or (not $isNew) $d.WriterLetter }}
 	<link href="{{ URI "/admin/static/richtext.css" }}?v={{ .AssetVersion }}" rel="stylesheet" type="text/css" />
 	<script type="module" src="{{ URI "/admin/static/js/code-editor.js" }}?v={{ .AssetVersion }}" defer></script>
 	<script type="module" src="{{ URI "/admin/static/js/richtext-editor.js" }}?v={{ .AssetVersion }}" defer></script>

@@ -1730,3 +1730,17 @@ section.users {
         }
     }
 }
+
+/* The letter uses the workspace's campaign template when previewed and sent. */
+.writer-compose { max-width: 48rem; margin: 0 auto; }
+.writer-compose > [data-field] { margin-block-end: 1rem; }
+.writer-paper { border: 1px solid var(--border); border-radius: var(--radius-medium); background: var(--card); }
+.writer-paper > header { display: flex; align-items: baseline; gap: .65rem; margin: 0 1.25rem; padding-block: 1.15rem; border-bottom: 1px solid var(--border); }
+.writer-paper > header small, .writer-actions span { color: var(--muted-foreground); }
+.writer-paper > header strong { font-family: Georgia, serif; font-size: 1.35rem; }
+.writer-compose .rte-content { min-height: 13rem; padding: 1rem 1.5rem; font-size: 1rem; line-height: 1.6; }
+.writer-compose .rte-toolbar .rte-group > :not([data-cmd="undo"], [data-cmd="redo"], [data-cmd="bold"], [data-cmd="italic"], [data-cmd="ul"], [data-cmd="ol"], [data-cmd="link"]) { display: none; }
+.writer-compose .rte-group:not(:has([data-cmd="undo"], [data-cmd="bold"], [data-cmd="ul"], [data-cmd="link"])), .writer-compose .rte-path { display: none; }
+.writer-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-block: 1.25rem; }
+.writer-actions span { font-size: .875rem; }
+.writer-menu-toggle { margin: .8rem 1rem; }
