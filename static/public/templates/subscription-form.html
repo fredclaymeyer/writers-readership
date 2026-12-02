@@ -1,28 +1,20 @@
+{{ define "writer-signup-head" }}
+<!doctype html>
+<html lang="{{ .L.T "_.code" }}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Letters from {{ .SiteName }}</title>
+<link rel="stylesheet" href="{{ .RootURL }}/public/static/writer-signup.css?v={{ .AssetVersion }}">
+</head><body><main>
+<h1>Letters from {{ .SiteName }}</h1>
+{{ end }}
+
 {{ define "subscription-form" }}
-{{ template "header" . }}
-<section>
-    <h2>{{ L.T "public.subTitle" }}</h2>
-
-    <form method="post" action="" class="form">
-        <div>
-            <p>
-                <label for="email">{{ L.T "subscribers.email" }}</label>
-                <input id="email" name="email" required="true" type="email" placeholder="{{ L.T "subscribers.email" }}" autofocus="true" >
-
-                <input name="nonce" class="nonce" value="" />
-            </p>
-            {{- /* denma: first and last names (cmd/denma_names.go) */}}
-            <p>
-                <label for="first_name">First name</label>
-                <input id="first_name" name="first_name" type="text" maxlength="100" autocomplete="given-name" >
-            </p>
-            <p>
-                <label for="last_name">Last name</label>
-                <input id="last_name" name="last_name" type="text" maxlength="100" autocomplete="family-name" >
-            </p>
-
-            {{- /* denma: lists are internal, so none are shown: signing up here joins the center's public lists (cmd/denma_signupanswers.go). */}}
-
+{{ template "writer-signup-head" . }}
+<p>Receive new writing by email.</p>
+<form method="post">
+    <label for="email">Email address</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+    <div hidden><label>Leave empty <input name="nonce" tabindex="-1" autocomplete="off"></label></div>
             {{ if .Data.Captcha.Enabled }}
                 <div class="captcha">
                     {{ if eq .Data.Captcha.Provider "hcaptcha" }}
@@ -34,18 +26,16 @@
                     {{ end }}
                 </div>
             {{ end }}
-            <p>
-                <button type="submit" class="button">{{ L.T "public.sub" }}</button>
 
-                {{ if .EnablePublicArchive }}
-                    <p class="right">
-                        <a href="{{ .RootURL }}/archive">{{ L.T "public.archiveTitle" }}</a>
-                    </p>
-                {{ end }}
-            </p>
-        </div>
-    </form>
-</section>
+    <button type="submit">Subscribe</button>
+</form>
+{{ if .EnablePublicArchive }}<p><a href="{{ .RootURL }}/archive">Read past letters</a></p>{{ end }}
+</main></body></html>
+{{ end }}
 
-{{ template "footer" .}}
+{{ define "writer-signup-message" }}
+{{ template "writer-signup-head" . }}
+<p role="status">{{ .Data.Message }}</p>
+<p><a href="{{ .RootURL }}/subscription/form">Back to signup</a></p>
+</main></body></html>
 {{ end }}

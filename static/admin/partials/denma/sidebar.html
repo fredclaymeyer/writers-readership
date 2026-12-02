@@ -20,13 +20,14 @@
 		{{- if Can $u "subscribers:get" "subscribers:get_all" }}
 		<li><a href="{{ URI "/admin/subscribers" }}?status=subscribed" {{ IsNav $p "subscribers.subscribed" }}>{{ template "denma-icon" "account-multiple" }}<span>My readers</span></a></li>
 		{{- end }}
-		{{- if DenmaPublicForms }}
-		<li><a href="{{ URI "/subscription/form" }}">{{ template "denma-icon" "newspaper-variant-outline" }}<span>Public signup form</span></a></li>
-		{{- end }}
+
 	</ul>
 	<button class="outline small writer-menu-toggle" type="button" aria-controls="detailed-menu" :aria-expanded="String(more)" @click="toggleMore()" x-text="more ? 'Show fewer tools' : 'Show more tools'">Show more tools</button>
 	{{- end }}
 	<ul{{ if $workspace }} id="detailed-menu" aria-label="More tools" x-cloak x-show="more"{{ end }}>
+		{{- if and $workspace DenmaPublicForms }}
+		<li><a href="{{ URI "/subscription/form" }}">{{ template "denma-icon" "newspaper-variant-outline" }}<span>Standalone signup page</span></a></li>
+		{{- end }}
 		{{- if and DenmaHubURL (not $workspace) }}{{/* the center or hub shown (cmd/denma_place.go) */}}
 		<li class="denma-menu-place" data-testid="place-name">{{ .SiteName }}</li>
 		{{- end }}

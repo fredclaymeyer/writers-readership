@@ -330,6 +330,22 @@ function component(camp, sel, writerLetter) {
         data.template_id = p.template_id;
       }
 
+      if (writerLetter && tab === 'layout') {
+        // Start with the writer's exact rich text, including a linked WordPress piece.
+        const text = data.body || '<p></p>';
+        const footer = '<p>{{ CenterName }}<br>{{ CenterAddress }}<br>{{ CenterWebsite }} · {{ CenterEmail }}</p>{{ CenterFooter }}';
+        const padding = { top: 16, right: 24, bottom: 16, left: 24 };
+        const source = {
+          root: { type: 'EmailLayout', data: { childrenIds: ['letter', 'footer'], fontFamily: 'SYSTEM_SANS', canvasColor: '#ffffff', backdropColor: '#ffffff' } },
+          letter: { type: 'Text', data: { style: { padding }, props: { format: 'html', text } } },
+          footer: { type: 'Html', data: { style: { padding, fontSize: 12 }, props: { contents: footer } } },
+        };
+        data.content_type = 'visual';
+        data.template_id = null;
+        data.body_source = JSON.stringify(source);
+        data.body = text + footer;
+        tab = 'content';
+      }
       if (writerLetter) this.creatingLetter = true;
       let d;
       try {

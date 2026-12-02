@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Writers.com Readership
  * Description: Start a newsletter draft from a published piece of writing.
- * Version: 1.0.0
+ * Version: 1.1.0
  */
 namespace WritersCom\Readership;
 
@@ -59,3 +59,5 @@ add_action( 'enqueue_block_editor_assets', function () {
 	wp_enqueue_script( 'writers-readership-editor', plugins_url( 'editor.js', __FILE__ ), array( 'wp-plugins', 'wp-editor', 'wp-element', 'wp-data', 'wp-components' ), '1.0.0', true );
 	wp_add_inline_script( 'writers-readership-editor', 'window.writersReadershipCompose = ' . wp_json_encode( 'https://readership.writers.com/c/' . rawurlencode( workspace() ) . '/admin/campaigns/new' ) . ';', 'before' );
 } );
+
+require_once __DIR__ . '/signup.php';

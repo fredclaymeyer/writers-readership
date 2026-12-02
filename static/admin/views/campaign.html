@@ -57,13 +57,13 @@
 		<div class="writer-compose">
 			<label data-field>Subject <input x-ref="letterSubject" required maxlength="200" placeholder="Subject of your letter" x-model="form.subject"></label>
 			{{ template "list-selector" dict "Root" . "Model" "form.lists" "ListID" "writing-lists" "LabelText" "Send to" "Placeholder" "campaigns.sendToLists" "Disabled" "!canEdit" }}
+			<p class="writer-from">From <span x-text="form.from_email">{{ .SiteName }}</span></p>
 			<article class="writer-paper" aria-label="Letter">
-				<header><small>From</small><strong>{{ .SiteName }}</strong></header>
 				{{ template "richtext-editor" dict "Root" . "Body" $c.Body "WriterLetter" true }}
 			</article>
 			<div class="writer-actions">
 				<button type="button" data-variant="primary" @click="onCreate('preview')" :disabled="isLoading('campaigns')">Save draft and preview</button>
-				<span>You can review the email before sending.</span>
+				<button type="button" class="outline" @click="onCreate('layout')" :disabled="isLoading('campaigns')">Open layout builder</button>
 			</div>
 		</div>
 	{{- else if $isNew }}

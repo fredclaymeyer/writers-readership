@@ -531,20 +531,20 @@ func (a *App) confirmOptinSubscription(c echo.Context, subUUID string, listUUIDs
 // HTML subscription forms.
 func (a *App) SubscriptionFormPage(c echo.Context) error {
 	if !a.cfg.EnablePublicSubPage {
-		return c.Render(http.StatusNotFound, tplMessage,
+		return c.Render(http.StatusNotFound, "writer-signup-message",
 			makeMsgTpl(a.i18n.T("public.errorTitle"), "", a.i18n.Ts("public.invalidFeature")))
 	}
 
 	// Get all public lists from the DB.
 	lists, err := a.core.GetLists(models.ListTypePublic, models.ListStatusActive, true, nil)
 	if err != nil {
-		return c.Render(http.StatusInternalServerError, tplMessage,
+		return c.Render(http.StatusInternalServerError, "writer-signup-message",
 			makeMsgTpl(a.i18n.T("public.errorTitle"), "", a.i18n.Ts("public.errorFetchingLists")))
 	}
 
 	// There are no public lists available for subscription.
 	if len(lists) == 0 {
-		return c.Render(http.StatusInternalServerError, tplMessage,
+		return c.Render(http.StatusInternalServerError, "writer-signup-message",
 			makeMsgTpl(a.i18n.T("public.errorTitle"), "", a.i18n.Ts("public.noListsAvailable")))
 	}
 
@@ -590,12 +590,12 @@ func (a *App) SubscriptionForm(c echo.Context) error {
 		case captcha.ProviderAltcha:
 			val = c.FormValue("altcha")
 		default:
-			return c.Render(http.StatusBadRequest, tplMessage,
+			return c.Render(http.StatusBadRequest, "writer-signup-message",
 				makeMsgTpl(a.i18n.T("public.errorTitle"), "", a.i18n.T("public.invalidCaptcha")))
 		}
 
 		if val == "" {
-			return c.Render(http.StatusBadRequest, tplMessage,
+			return c.Render(http.StatusBadRequest, "writer-signup-message",
 				makeMsgTpl(a.i18n.T("public.errorTitle"), "", a.i18n.T("public.invalidCaptcha")))
 		}
 
@@ -605,7 +605,7 @@ func (a *App) SubscriptionForm(c echo.Context) error {
 		}
 
 		if !ok {
-			return c.Render(http.StatusBadRequest, tplMessage,
+			return c.Render(http.StatusBadRequest, "writer-signup-message",
 				makeMsgTpl(a.i18n.T("public.errorTitle"), "", a.i18n.T("public.invalidCaptcha")))
 		}
 	}
@@ -617,7 +617,7 @@ func (a *App) SubscriptionForm(c echo.Context) error {
 			return err
 		}
 
-		return c.Render(e.Code, tplMessage, makeMsgTpl(a.i18n.T("public.errorTitle"), "", fmt.Sprintf("%s", e.Message)))
+		return c.Render(e.Code, "writer-signup-message", makeMsgTpl(a.i18n.T("public.errorTitle"), "", fmt.Sprintf("%s", e.Message)))
 	}
 
 	// Redirect to a custom page if a trusted '?next' is set.
@@ -636,7 +636,7 @@ func (a *App) SubscriptionForm(c echo.Context) error {
 		msg = "public.subOptinPending"
 	}
 
-	return c.Render(http.StatusOK, tplMessage, makeMsgTpl(a.i18n.T("public.subTitle"), "", a.i18n.Ts(msg)))
+	return c.Render(http.StatusOK, "writer-signup-message", makeMsgTpl(a.i18n.T("public.subTitle"), "", a.i18n.Ts(msg)))
 }
 
 // PublicSubscription handles subscription requests coming from public

@@ -1,11 +1,13 @@
 import React from 'react';
 
-import { ArrowDownwardOutlined, ArrowUpwardOutlined, ContentCopyOutlined, DeleteOutlined } from '@mui/icons-material';
+import { ArrowDownwardOutlined, ArrowUpwardOutlined, ContentCopyOutlined, DeleteOutlined, DragIndicatorOutlined } from '@mui/icons-material';
 import { IconButton, Paper, Stack, SxProps, Tooltip } from '@mui/material';
 
 import { TEditorBlock } from '../../../editor/core';
 import { resetDocument, setSelectedBlockId, useDocument } from '../../../editor/EditorContext';
 import { ColumnsContainerProps } from '../../ColumnsContainer/ColumnsContainerPropsSchema';
+
+import { beginBlockDrag, endBlockDrag } from '../blockDrag';
 
 const sx: SxProps = {
   position: 'absolute',
@@ -246,6 +248,13 @@ export default function TuneMenu({ blockId }: Props) {
   return (
     <Paper sx={sx} onClick={(ev) => ev.stopPropagation()}>
       <Stack>
+        <Tooltip title="Drag to reorder" placement="left-start">
+          <IconButton draggable aria-label="Drag to reorder" sx={{ cursor: 'grab' }}
+            onDragStart={(e) => { e.stopPropagation(); beginBlockDrag(blockId, e.dataTransfer); }}
+            onDragEnd={endBlockDrag}>
+            <DragIndicatorOutlined fontSize="small" />
+          </IconButton>
+        </Tooltip>
         <Tooltip title="Move up" placement="left-start">
           <IconButton onClick={() => handleMoveClick('up')} sx={{ color: 'text.primary' }}>
             <ArrowUpwardOutlined fontSize="small" />

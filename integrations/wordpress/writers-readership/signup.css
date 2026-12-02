@@ -1,0 +1,4 @@
+.writer-signup form, .writer-signup-preview { display:flex; flex-wrap:wrap; align-items:flex-end; gap:.75rem; max-width:34rem; }
+.writer-signup .writer-signup-label { flex:1 1 14rem; display:grid; gap:.4rem; font:inherit; }
+.writer-signup input[type=email] { box-sizing:border-box; width:100%; min-height:3rem; font:inherit; padding:.55em .75em; color:inherit; background:transparent; border:1px solid currentColor; border-radius:.2rem; }
+.writer-signup .wp-element-button { min-height:3rem; cursor:pointer; padding:.55em 1.25em; }
