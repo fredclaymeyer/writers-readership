@@ -58,6 +58,7 @@ export default function EmailLayoutSidebarFields({ data, setData }: EmailLayoutS
         onChange={(borderRadius) => updateData({ ...data, borderRadius })}
       />
       <NullableFontFamily
+        layout
         label="Font family"
         defaultValue={data.fontFamily ?? 'MODERN_SANS'}
         onChange={(fontFamily) => updateData({ ...data, fontFamily })}

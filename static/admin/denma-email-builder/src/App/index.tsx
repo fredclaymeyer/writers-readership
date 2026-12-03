@@ -1,3 +1,5 @@
+import { fontURLs } from '../documents/blocks/helpers/fontFamily';
+import { useDocument } from '../documents/editor/EditorContext';
 import { Stack, useTheme } from '@mui/material';
 import React from 'react';
 
@@ -31,6 +33,11 @@ export interface AppProps {
   height?: string,
 }
 
+function SelectedFonts() {
+  const urls = fontURLs(useDocument());
+  return <>{urls.map(url => <link key={url} rel="stylesheet" href={url} />)}</>;
+}
+
 export default function App(props: AppProps) {
   const inspectorDrawerOpen = useInspectorDrawerOpen();
   const samplesDrawerOpen = useSamplesDrawerOpen();
@@ -55,6 +62,7 @@ export default function App(props: AppProps) {
 
   return (
     <>
+      <SelectedFonts />
       <InspectorDrawer />
 
       <Stack

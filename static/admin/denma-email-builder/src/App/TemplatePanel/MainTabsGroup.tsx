@@ -23,6 +23,7 @@ export default function MainTabsGroup() {
   return (
     <Tabs value={selectedMainTab} onChange={handleChange}>
       <Tab
+        aria-label="Editor"
         value="editor"
         label={
           <Tooltip title="Edit">
@@ -31,6 +32,7 @@ export default function MainTabsGroup() {
         }
       />
       <Tab
+        aria-label="Preview"
         value="preview"
         label={
           <Tooltip title="Preview">
@@ -39,6 +41,7 @@ export default function MainTabsGroup() {
         }
       />
       <Tab
+        aria-label="Html"
         value="html"
         label={
           <Tooltip title="HTML output">
@@ -47,6 +50,7 @@ export default function MainTabsGroup() {
         }
       />
       <Tab
+        aria-label="Json"
         value="json"
         label={
           <Tooltip title="JSON output">

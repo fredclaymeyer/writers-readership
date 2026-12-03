@@ -52,3 +52,9 @@ Every campaign and automation e-mail needs your workspace's footer. A new visual
 ## Previewing
 
 [[ui campaigns.preview]] above the campaign shows it as it's sent, with its tags filled in and the footer, and a [test](/docs/testing-and-sending) shows it in your own inbox.
+
+## Choosing a font
+
+In **Styles**, use **Font family** to choose a font for the whole letter. Select a heading, paragraph, or button and use **Inspect** to change that block alone. **Match email settings** returns the block to the main font.
+
+Type a name to search. Email fonts appear first. Google Fonts load when selected, and supporting mail apps may fetch them from Google. Other inboxes display a built-in font instead. Under **Preview**, turn on **Preview fallback fonts** to check line breaks and spacing with the substitutes. Switching the preview leaves the original letter unchanged. The exact result still depends on your reader's device.

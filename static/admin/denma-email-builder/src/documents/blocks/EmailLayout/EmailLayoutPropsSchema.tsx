@@ -1,3 +1,4 @@
+import { FONT_FAMILY_NAMES } from '../helpers/fontFamily';
 import { z } from 'zod';
 
 const COLOR_SCHEMA = z
@@ -7,18 +8,7 @@ const COLOR_SCHEMA = z
   .optional();
 
 const FONT_FAMILY_SCHEMA = z
-  .enum([
-    'MODERN_SANS',
-    'BOOK_SANS',
-    'ORGANIC_SANS',
-    'GEOMETRIC_SANS',
-    'HEAVY_SANS',
-    'ROUNDED_SANS',
-    'MODERN_SERIF',
-    'BOOK_SERIF',
-    'MONOSPACE',
-    'SYSTEM_SANS',
-  ])
+  .enum(FONT_FAMILY_NAMES)
   .nullable()
   .optional();
 

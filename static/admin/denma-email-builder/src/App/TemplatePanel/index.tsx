@@ -1,9 +1,10 @@
 import React from 'react';
 
 import { MonitorOutlined, PhoneIphoneOutlined } from '@mui/icons-material';
-import { Box, Stack, SxProps, ToggleButton, ToggleButtonGroup, Tooltip } from '@mui/material';
+import { Box, FormControlLabel, Switch, Stack, SxProps, ToggleButton, ToggleButtonGroup, Tooltip } from '@mui/material';
 import { Reader } from '@usewaypoint/email-builder';
 
+import { fallbackPreview, fontURLs } from '../../documents/blocks/helpers/fontFamily';
 import EditorBlock from '../../documents/editor/EditorBlock';
 import {
   setSelectedScreenSize,
@@ -21,6 +22,7 @@ import MainTabsGroup from './MainTabsGroup';
 
 export default function TemplatePanel() {
   const document = useDocument();
+  const [useFallback, setUseFallback] = React.useState(false);
   const selectedMainTab = useSelectedMainTab();
   const selectedScreenSize = useSelectedScreenSize();
 
@@ -59,9 +61,20 @@ export default function TemplatePanel() {
         );
       case 'preview':
         return (
-          <Box sx={mainBoxSx}>
-            <Reader document={document} rootBlockId="root" />
-          </Box>
+          <>
+            {fontURLs(document).length > 0 && (
+              <Box sx={{ px: 2, py: 1, bgcolor: 'white', borderBottom: 1, borderColor: 'divider' }}>
+                <FormControlLabel
+                  label="Preview fallback fonts"
+                  control={<Switch size="small" checked={useFallback}
+                    onChange={(_, enabled) => setUseFallback(enabled)} />}
+                />
+              </Box>
+            )}
+            <Box sx={mainBoxSx}>
+              <Reader document={useFallback ? fallbackPreview(document) : document} rootBlockId="root" />
+            </Box>
+          </>
         );
       case 'html':
         return <HtmlPanel />;

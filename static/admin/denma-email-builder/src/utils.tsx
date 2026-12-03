@@ -1,3 +1,4 @@
+import { fontURLs } from './documents/blocks/helpers/fontFamily';
 import { renderToStaticMarkup } from '@usewaypoint/email-builder';
 import { TEditorConfiguration } from './documents/editor/core';
 import { postProcessForOutlook } from './outlook';
@@ -70,7 +71,10 @@ export function renderHtmlWithMeta(
   const output = applyImageEmbeds(rendered, embedURLs);
   const head = options.outlook ? `${VIEWPORT_META}${MSO_DOCUMENT_SETTINGS}` : VIEWPORT_META;
 
-  return injectHeadContents(output, head);
+  const fonts = fontURLs(document).map(url =>
+    `<!--[if !mso]><!--><link rel="stylesheet" href="${escapeHtmlAttribute(url)}"><!--<![endif]-->`
+  ).join('');
+  return injectHeadContents(output, head + fonts);
 }
 
 function escapeRegExp(s: string): string {
