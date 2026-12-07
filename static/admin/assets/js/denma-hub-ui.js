@@ -173,13 +173,13 @@ export function centerTable(key = 'name', dir = 'asc', perPage = 50) {
       const n = this.tblRows().length;
       const of = n < this.rows.length ? ` (of ${this.rows.length})` : '';
       if (n === 0) {
-        return this.rows.length ? `No center matches${of}.` : '';
+        return this.rows.length ? `No workspace matches${of}.` : '';
       }
       const page = Math.min(this.tbl.page, this.tblPages());
       const from = (page - 1) * this.tbl.perPage + 1;
       const to = Math.min(n, page * this.tbl.perPage);
       const range = n > this.tbl.perPage ? `${from}–${to} of ` : '';
-      return `${range}${n.toLocaleString()} center${n === 1 ? '' : 's'}${of}`;
+      return `${range}${n.toLocaleString()} workspace${n === 1 ? '' : 's'}${of}`;
     },
 
     // Sorts by k: first in direction first, then the other way.

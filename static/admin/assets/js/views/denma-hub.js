@@ -22,16 +22,23 @@ const SES_STATUS = { HEALTHY: 'Healthy', PROBATION: 'Under review', SHUTDOWN: 'S
 
 // sesNote says how the SES account stands, and whether it's sending.
 function sesNote(r) {
-  if (!r) {
-    return '';
+  let t = '';
+  if (r?.available || r?.status) {
+    const status = SES_STATUS[r.status] || r.status || 'Status unknown';
+    t = `Amazon SES account: ${status}${!r.sending_enabled && r.status !== 'SHUTDOWN' ? ', sending paused' : ''}.`;
   }
-  if (!r.available) {
-    return `Amazon SES's own figures aren't shown${r.reason ? ` (${r.reason.replace(/\.$/, '')})` : ''}; the complaint rate is worked out from the workspaces' emails, as SES counts them.`;
+  if (!r?.available) {
+    return `${t} Amazon SES rates are unavailable. Readership uses its own records to estimate the account’s complaint rate.`.trim();
   }
-  let t = `Amazon SES account: ${SES_STATUS[r.status] || r.status || 'status not given'}${r.sending_enabled ? '' : ', sending paused'}.`;
+  if (r.bounce_rate != null) {
+    t += ` Amazon SES bounce rate: ${s.fmt(r.bounce_rate, 'pct2')}.`;
+  }
+  if (r.complaint_rate == null) {
+    t += ' Amazon SES has not reported a complaint rate yet.';
+  }
   if (r.at) {
     const at = new Date(r.at);
-    t += ` Its rates were last updated ${s.fmtDate(at)}, ${s.fmtTime(at)}.`;
+    t += ` Last update: ${s.fmtDate(at)}, ${s.fmtTime(at)}.`;
   }
   return t;
 }
@@ -107,12 +114,13 @@ function component() {
       this.seq += 1;
       const { seq } = this;
       this.busy = true;
+      this.ses = null;
       this.p = p;
 
       // SES's figures come in on their own, so a slow answer doesn't hold up the rest.
       s.getJSON('/denma/hub/ses').catch(() => null).then((r) => {
         if (seq !== this.seq) return;
-        this.ses = r;
+        this.ses = r || { available: false };
         if (this.centers.length) this.render(); // otherwise the figures' render shows it
       });
       try {
@@ -166,13 +174,13 @@ function component() {
           health: s.health(r.complaint_rate, s.BOUNCE_METRICS[4][4]),
         });
       }
-      this.sesNote = sesNote(r);
-      this.sesAlert = !!(r && r.available && ((r.status && r.status !== 'HEALTHY') || !r.sending_enabled));
+      this.sesNote = r ? sesNote(r) : '';
+      this.sesAlert = !!(r && (r.available || r.status) && ((r.status && r.status !== 'HEALTHY') || !r.sending_enabled));
 
       const days = this.p ? s.periodDays(this.p) : 0;
       const subs = list.reduce((n, c) => n + (c.subscribers || 0), 0);
       const sending = list.filter((c) => c.cur && c.cur.campaigns > 0).length;
-      const who = this.selected ? '' : ` from ${sending} of ${plural(list.length, 'center', 'centers')}`;
+      const who = this.selected ? '' : ` from ${sending} of ${plural(list.length, 'workspace', 'workspaces')}`;
       this.note = `${plural(cur.campaigns, 'campaign', 'campaigns')}${who} in this period, compared with the previous ${plural(days, 'day', 'days')}. ${subs.toLocaleString()} contacts in all.`;
       const unlinked = total(list, 'cur').unlinked;
       if (unlinked) {
@@ -186,8 +194,8 @@ function component() {
       const failed = this.centers.filter((c) => c.error && c.status !== 'disabled' && !c.starting).length;
       const starting = this.centers.filter((c) => c.starting).length;
       const text = [];
-      if (failed) text.push(`${plural(failed, 'center', 'centers')} didn't start.`);
-      if (starting) text.push(`${plural(starting, 'center is', 'centers are')} still starting.`);
+      if (failed) text.push(`${plural(failed, 'workspace', 'workspaces')} didn't start.`);
+      if (starting) text.push(`${plural(starting, 'workspace is', 'workspaces are')} still starting.`);
       this.problems = {
         text: text.join(' '),
         url: `${urls.admin}/centers?status=${failed ? 'error' : 'starting'}`,

@@ -28,7 +28,7 @@
 					<span>Last 24 hours: <strong>{{ FormatNumber $daily.Sent }}</strong> of the daily limit of {{ FormatNumber $daily.Limit }}{{ if not $daily.FreesAt.IsZero }}. Campaigns and automations have reached their {{ FormatNumber $daily.CampaignLimit }} and wait until about {{ $daily.FreesAt.Format "15:04" }}; confirmations and password resets still go{{ end }}.</span>
 					<progress value="{{ $daily.Sent }}" max="{{ $daily.Limit }}"></progress>
 				{{- else }}
-					<span>Last 24 hours: <strong>{{ FormatNumber $daily.Sent }}</strong> e-mails, all centers. No daily limit is set (<a href="{{ URI "/admin/settings" }}#tab=performance">Settings → Performance</a>).</span>
+					<span>Last 24 hours: <strong>{{ FormatNumber $daily.Sent }}</strong> {{ if eq $daily.Sent 1 }}email{{ else }}emails{{ end }} across all workspaces. Readership has no daily limit set (<a href="{{ URI "/admin/settings" }}#tab=performance">Settings → Performance</a>).</span>
 				{{- end }}
 			</p>
 		</article>
@@ -40,7 +40,7 @@
 			<div class="denma-stat-grid denma-cols-6" :class="{ 'is-busy': busy }">
 				{{ template "denma-stat-cells" "bounce" }}
 			</div>
-			<p class="denma-stat-note">All workspaces send through the same mail servers. Amazon SES judges bounce and complaint rates across all of them together.
+			<p class="denma-stat-note">Amazon SES measures bounces and complaints across all workspaces combined.
 				<span :class="{ 'denma-ses-alert': sesAlert }" x-text="sesNote" data-testid="hub-ses"></span></p>
 		</article>
 	</div>

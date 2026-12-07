@@ -6,7 +6,9 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"log"
 	"net/http"
+	"os"
 	"time"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
@@ -117,8 +119,10 @@ func (a *App) DenmaHubSES(c echo.Context) error {
 		r, err = denmaCachedFor("ses|reputation", denmaSESReputationTTL, read)
 	}
 	if err != nil {
-		a.log.Printf("denma: error reading the SES account's figures: %v", err)
-		return c.JSON(http.StatusOK, okResp{resp{Reason: "Amazon SES's figures couldn't be read."}})
+		// The standard app logger also broadcasts errors to the browser.
+		// Keep AWS diagnostics on the server. The dashboard explains the fallback.
+		log.New(denmaRedactLog{os.Stderr}, "Readership: ", log.LstdFlags).Printf("SES reputation unavailable: %v", err)
+		return c.JSON(http.StatusOK, okResp{resp{denmaSESReputation: r, Reason: "Amazon SES rates are temporarily unavailable."}})
 	}
 	return c.JSON(http.StatusOK, okResp{resp{denmaSESReputation: r, Available: true}})
 }

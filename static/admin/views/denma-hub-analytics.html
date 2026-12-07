@@ -3,7 +3,7 @@
 {{/* denma: the hub's Analytics page: every center's audience growth and mailbox providers (cmd/denma_hub_analytics.go). */}}
 <section class="denma-hub denma-dash" x-data="denmaHubAnalytics" x-cloak>
 	<header class="page-header">
-		<h1 class="page-title" x-text="selected ? `Analytics: ${selected.name}` : 'Analytics: all centers'">Analytics</h1>
+		<h1 class="page-title" x-text="selected ? `Analytics: ${selected.name}` : 'Analytics: all workspaces'">Analytics</h1>
 	</header>
 
 	<div class="vstack gap-6">
@@ -83,7 +83,7 @@
 				<table data-testid="hub-analytics-centers">
 					<thead>
 						<tr>
-							{{ template "denma-th" dict "Key" "name" "Label" "Center" }}
+							{{ template "denma-th" dict "Key" "name" "Label" "Workspace" }}
 							{{ template "denma-th" dict "Key" "active" "Label" "Active" "First" "desc" "Class" "num" }}
 							{{ template "denma-th" dict "Key" "added" "Label" "New" "First" "desc" "Class" "num" }}
 							{{ template "denma-th" dict "Key" "unsub" "Label" "Unsubscribed" "First" "desc" "Class" "num" }}

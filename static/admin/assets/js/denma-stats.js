@@ -211,11 +211,11 @@ export async function measure(campaigns, p) {
 
 // [key, label, format, description, health bands [watch from, at risk from]], after Amazon SES.
 export const BOUNCE_METRICS = [
-  ['hard', 'Hard bounces', 'count', "Permanent failures (address doesn't exist). listmonk blocklists these addresses."],
+  ['hard', 'Hard bounces', 'count', "Permanent failures (address doesn't exist). Readership blocklists these addresses."],
   ['hardRate', 'Hard bounce rate', 'pct2', 'Hard bounces as a share of sends. Amazon SES reviews accounts at 5% and can pause sending at 10%.', [0.02, 0.05]],
-  ['soft', 'Soft bounces', 'count', 'Temporary failures (mailbox full, server busy). listmonk records these but keeps sending.'],
-  ['complaint', 'Complaints', 'count', 'People who marked an email as spam. listmonk blocklists them.'],
-  ['complaintRate', 'Complaint rate', 'pct2', "Complaints as a share of emails to Outlook, Hotmail, Yahoo, AOL and Comcast, which report them (Gmail doesn't), as Amazon SES counts them. It should be under 0.1%.", [0.0005, 0.001]],
+  ['soft', 'Soft bounces', 'count', 'Temporary failures (mailbox full, server busy). Readership records these but keeps sending.'],
+  ['complaint', 'Complaints', 'count', 'People who marked an email as spam. Readership blocklists them.'],
+  ['complaintRate', 'Complaint rate', 'pct2', "Complaints as a share of emails to Outlook, Hotmail, Yahoo, AOL, and Comcast, which report them (Gmail doesn't), as Amazon SES counts them. It should be under 0.1%.", [0.0005, 0.001]],
   ['gmailSpam', 'Gmail complaint rate', 'pct2', "Gmail users who reported the workspace's mail as spam, as a share of its mail in their inboxes, averaged over this period's days. Postmaster Tools can be 2 to 4 days behind. It should be under 0.1%.", [0.001, 0.003]],
 ];
 
